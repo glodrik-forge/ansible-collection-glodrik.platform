@@ -1,0 +1,154 @@
+# SPDX-FileCopyrightText: 2026 René Koch
+# SPDX-License-Identifier: GPL-3.0-or-later
+---
+argument_specs:
+  main:
+    short_description: Validation of role glodrik_configuration
+    description:
+      - Configures Glodrik as code, from variables and from files in git repositories
+    author:
+      - René Koch
+    options:
+      # defaults/main.yml
+      glodrik_configuration_url:
+        type: "str"
+        required: false
+        description: "Glodrik's address"
+      glodrik_configuration_token:
+        type: "str"
+        required: false
+        description: "Personal API token of the user who configures Glodrik"
+      glodrik_configuration_validate_certs:
+        type: "bool"
+        required: false
+        description: "Check Glodrik's TLS certificate"
+      glodrik_configuration_ca_path:
+        type: "str"
+        required: false
+        description: "PEM file with the CA certificates to trust besides the system's"
+      glodrik_configuration_timeout:
+        type: "int"
+        required: false
+        description: "Seconds to wait for an answer of Glodrik"
+      glodrik_configuration_no_log:
+        type: "bool"
+        required: false
+        description: "Hide the output of tasks with secrets"
+      glodrik_configuration_organization:
+        type: "str"
+        required: true
+        description: "Organization of everything that names no other"
+      glodrik_configuration_team:
+        type: "str"
+        required: false
+        description: "Team of everything that names no other"
+      glodrik_configuration_directories:
+        type: "list"
+        required: false
+        description: "Directories with configuration files"
+      glodrik_configuration_update_secrets:
+        type: "bool"
+        required: false
+        description: "Set secrets again that are set already"
+      glodrik_configuration_sync:
+        type: "bool"
+        required: false
+        description: "Sync new projects, inventory sources and remote sources"
+      glodrik_configuration_remove_unlisted:
+        type: "list"
+        required: false
+        description: "Kinds of objects to remove if they aren't in the configuration"
+      glodrik_configuration_settings:
+        type: "dict"
+        required: false
+        description: "Settings of the whole installation"
+      glodrik_configuration_organizations:
+        type: "list"
+        required: false
+        description: "Organizations to manage"
+      glodrik_configuration_teams:
+        type: "list"
+        required: false
+        description: "Teams to manage"
+      glodrik_configuration_users:
+        type: "list"
+        required: false
+        description: "Users to manage"
+      glodrik_configuration_user_groups:
+        type: "list"
+        required: false
+        description: "Groups of users to manage"
+      glodrik_configuration_credentials:
+        type: "list"
+        required: false
+        description: "Credentials to manage"
+      glodrik_configuration_execution_environments:
+        type: "list"
+        required: false
+        description: "Execution environments to manage"
+      glodrik_configuration_gateways:
+        type: "list"
+        required: false
+        description: "Gateways to manage"
+      glodrik_configuration_notifiers:
+        type: "list"
+        required: false
+        description: "Notifiers to manage"
+      glodrik_configuration_namespaces:
+        type: "list"
+        required: false
+        description: "Namespaces of the Library to manage"
+      glodrik_configuration_library_files:
+        type: "list"
+        required: false
+        description: "Tarballs of collections and roles to publish in the Library"
+      glodrik_configuration_remote_sources:
+        type: "list"
+        required: false
+        description: "Remote sources of the Library to manage"
+      glodrik_configuration_projects:
+        type: "list"
+        required: false
+        description: "Projects to manage"
+      glodrik_configuration_inventories:
+        type: "list"
+        required: false
+        description: "Inventories to manage"
+      glodrik_configuration_inventory_hosts:
+        type: "list"
+        required: false
+        description: "Hosts of inventories to manage"
+      glodrik_configuration_inventory_groups:
+        type: "list"
+        required: false
+        description: "Groups of inventories to manage"
+      glodrik_configuration_inventory_sources:
+        type: "list"
+        required: false
+        description: "Sources of inventories to manage"
+      glodrik_configuration_folders:
+        type: "list"
+        required: false
+        description: "Folders for templates to manage"
+      glodrik_configuration_templates:
+        type: "list"
+        required: false
+        description: "Templates to manage"
+      glodrik_configuration_schedules:
+        type: "list"
+        required: false
+        description: "Schedules to manage"
+      glodrik_configuration_notification_subscriptions:
+        type: "list"
+        required: false
+        description: "What notifiers notify about"
+      glodrik_configuration_grants:
+        type: "list"
+        required: false
+        description: "Roles of users and groups, and what teams share"
+      # vars/main.yml
+      glodrik_configuration_lists:
+        type: "dict"
+        required: false
+        description: "The variables' values, as the files in the directories have them"
+...

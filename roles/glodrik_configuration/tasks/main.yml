@@ -1,0 +1,276 @@
+# SPDX-FileCopyrightText: 2026 René Koch
+# SPDX-License-Identifier: GPL-3.0-or-later
+---
+
+- name: Read the configuration
+  ansible.builtin.set_fact:
+    _glodrik_configuration_config: >-
+      {{ lookup('glodrik.platform.config', glodrik_configuration_directories, config=glodrik_configuration_lists,
+      organization=glodrik_configuration_organization, team=glodrik_configuration_team) }}
+  no_log: "{{ glodrik_configuration_no_log }}"
+  tags:
+    - always
+
+- name: Include tasks for settings
+  ansible.builtin.include_tasks:
+    file: settings.yml
+    apply:
+      tags:
+        - settings
+  tags:
+    - settings
+
+- name: Include tasks for organizations and teams
+  ansible.builtin.include_tasks:
+    file: organizations.yml
+    apply:
+      tags:
+        - organizations
+  tags:
+    - organizations
+
+- name: Include tasks for users and groups
+  ansible.builtin.include_tasks:
+    file: users.yml
+    apply:
+      tags:
+        - users
+  tags:
+    - users
+
+- name: Include tasks for credentials
+  ansible.builtin.include_tasks:
+    file: credentials.yml
+    apply:
+      tags:
+        - credentials
+  tags:
+    - credentials
+
+- name: Include tasks for roles on credentials
+  ansible.builtin.include_tasks:
+    file: grants.yml
+    apply:
+      tags:
+        - credentials
+        - grants
+  vars:
+    _glodrik_configuration_scope_types:
+      - credential
+  tags:
+    - credentials
+    - grants
+
+- name: Include tasks for execution environments
+  ansible.builtin.include_tasks:
+    file: execution_environments.yml
+    apply:
+      tags:
+        - execution_environments
+  tags:
+    - execution_environments
+
+- name: Include tasks for roles on execution environments
+  ansible.builtin.include_tasks:
+    file: grants.yml
+    apply:
+      tags:
+        - execution_environments
+        - grants
+  vars:
+    _glodrik_configuration_scope_types:
+      - execution_environment
+  tags:
+    - execution_environments
+    - grants
+
+- name: Include tasks for gateways
+  ansible.builtin.include_tasks:
+    file: gateways.yml
+    apply:
+      tags:
+        - gateways
+  tags:
+    - gateways
+
+- name: Include tasks for roles on gateways
+  ansible.builtin.include_tasks:
+    file: grants.yml
+    apply:
+      tags:
+        - gateways
+        - grants
+  vars:
+    _glodrik_configuration_scope_types:
+      - gateway
+  tags:
+    - gateways
+    - grants
+
+- name: Include tasks for notifiers
+  ansible.builtin.include_tasks:
+    file: notifiers.yml
+    apply:
+      tags:
+        - notifiers
+  tags:
+    - notifiers
+
+- name: Include tasks for defaults of organizations and teams
+  ansible.builtin.include_tasks:
+    file: defaults.yml
+    apply:
+      tags:
+        - defaults
+  tags:
+    - defaults
+
+- name: Include tasks for the Library
+  ansible.builtin.include_tasks:
+    file: library.yml
+    apply:
+      tags:
+        - library
+  tags:
+    - library
+
+- name: Include tasks for roles on namespaces of the Library
+  ansible.builtin.include_tasks:
+    file: grants.yml
+    apply:
+      tags:
+        - library
+        - grants
+  vars:
+    _glodrik_configuration_scope_types:
+      - namespace
+  tags:
+    - library
+    - grants
+
+- name: Include tasks for remote sources of the Library
+  ansible.builtin.include_tasks:
+    file: remote_sources.yml
+    apply:
+      tags:
+        - library
+        - remote_sources
+  vars:
+    _glodrik_configuration_sources: >-
+      {{ _glodrik_configuration_config['remote_sources'] | rejectattr('project', 'defined') }}
+  tags:
+    - library
+    - remote_sources
+
+- name: Include tasks for projects
+  ansible.builtin.include_tasks:
+    file: projects.yml
+    apply:
+      tags:
+        - projects
+  tags:
+    - projects
+
+- name: Include tasks for roles on projects
+  ansible.builtin.include_tasks:
+    file: grants.yml
+    apply:
+      tags:
+        - projects
+        - grants
+  vars:
+    _glodrik_configuration_scope_types:
+      - project
+  tags:
+    - projects
+    - grants
+
+- name: Include tasks for remote sources of the Library with a project
+  ansible.builtin.include_tasks:
+    file: remote_sources.yml
+    apply:
+      tags:
+        - library
+        - remote_sources
+  vars:
+    _glodrik_configuration_sources: >-
+      {{ _glodrik_configuration_config['remote_sources'] | selectattr('project', 'defined') }}
+  tags:
+    - library
+    - remote_sources
+
+- name: Include tasks for inventories
+  ansible.builtin.include_tasks:
+    file: inventories.yml
+    apply:
+      tags:
+        - inventories
+  tags:
+    - inventories
+
+- name: Include tasks for roles on inventories
+  ansible.builtin.include_tasks:
+    file: grants.yml
+    apply:
+      tags:
+        - inventories
+        - grants
+  vars:
+    _glodrik_configuration_scope_types:
+      - inventory
+  tags:
+    - inventories
+    - grants
+
+- name: Include tasks for templates
+  ansible.builtin.include_tasks:
+    file: templates.yml
+    apply:
+      tags:
+        - templates
+  tags:
+    - templates
+
+- name: Include tasks for schedules
+  ansible.builtin.include_tasks:
+    file: schedules.yml
+    apply:
+      tags:
+        - schedules
+  tags:
+    - schedules
+
+- name: Include tasks for notification subscriptions
+  ansible.builtin.include_tasks:
+    file: notification_subscriptions.yml
+    apply:
+      tags:
+        - notification_subscriptions
+  tags:
+    - notification_subscriptions
+
+- name: Include tasks for roles on organizations, teams, folders and templates
+  ansible.builtin.include_tasks:
+    file: grants.yml
+    apply:
+      tags:
+        - grants
+  vars:
+    _glodrik_configuration_scope_types:
+      - organization
+      - team
+      - folder
+      - template
+  tags:
+    - grants
+
+- name: Include tasks for removal
+  ansible.builtin.include_tasks:
+    file: remove.yml
+    apply:
+      tags:
+        - remove
+  tags:
+    - remove
+
+...

@@ -1,0 +1,224 @@
+# SPDX-FileCopyrightText: 2026 René Koch
+# SPDX-License-Identifier: GPL-3.0-or-later
+---
+organizations:
+  - name: Collection test
+    description: Made by the system test of glodrik.platform
+    galaxy_credentials: [library, Hub]
+    default_credential: Servers
+    default_execution_environment: Default
+users:
+  - username: collection-test
+    full_name: Collection test
+    password: "{{ test_password }}"
+teams:
+  - name: Linux
+    default_credential: Servers
+  - name: Web
+user_groups:
+  - name: Admins
+    members: [collection-test]
+credentials:
+  - name: Servers
+    kind: ssh
+    username: ansible
+    password: "{{ test_password }}"
+  - name: Servers
+    team: Linux
+    kind: ssh
+    username: linux
+    password: "{{ test_password }}"
+  - name: Shared
+    team: Linux
+    kind: ssh
+    username: deploy
+    password: "{{ test_password }}"
+  - name: Deployment
+    team: Linux
+    kind: environment
+    environment:
+      - name: API_KEY
+        value: "{{ test_password }}"
+  - name: Windows
+    kind: ssh
+    platform: windows
+    username: ansible@example.com
+    password: "{{ test_password }}"
+    connection:
+      type: psrp
+      auth: kerberos
+  - name: Vault
+    kind: vault
+    password: "{{ test_password }}"
+  - name: Hub
+    kind: galaxy
+    url: https://hub.example.com/api/
+    password: "{{ test_password }}"
+  - name: Registry
+    kind: registry
+    url: https://registry.example.com
+    username: puller
+    password: "{{ test_password }}"
+  - name: Mail
+    kind: smtp
+    url: smtp+insecure://relay.example.com:25
+execution_environments:
+  - name: Default
+    image: registry.example.com/ee:1
+    registry_credential: Registry
+gateways:
+  - name: outer
+    address: outer.example.com
+  - name: inner
+    address: inner.example.com
+    via: outer
+notifiers:
+  - name: Mail
+    kind: email
+    credential: Mail
+    sender: glodrik@example.com
+    recipients: [ops@example.com]
+    timezone: Europe/Vienna
+namespaces:
+  - name: collection_test
+    description: Own content
+projects:
+  - name: Playbooks
+    team: Linux
+    url: https://git.example.com/linux/playbooks.git
+remote_sources:
+  - name: Galaxy
+    kind: galaxy
+    url: https://galaxy.ansible.com
+    collections:
+      - name: community.general
+        version: ">=9.0.0"
+  - name: Own roles
+    team: Linux
+    kind: git
+    project: Playbooks
+    roles: [{name: collection_test.web}]
+inventories:
+  - name: Servers
+    team: Linux
+    variables:
+      ntp:
+        servers: [ntp1.example.com, ntp2.example.com]
+        pool: null
+inventory_hosts:
+  - name: web1
+    inventory: Servers
+    team: Linux
+    address: 192.0.2.10
+    port: 2200
+    gateway: inner
+    credential: Servers
+  - name: web2
+    inventory: Servers
+    team: Linux
+inventory_groups:
+  - name: frontend
+    inventory: Servers
+    team: Linux
+    hosts: [web1]
+  - name: web
+    inventory: Servers
+    team: Linux
+    hosts: [web2]
+    children: [frontend]
+inventory_sources:
+  - name: Git
+    inventory: Servers
+    team: Linux
+    project: Playbooks
+    path: inventory/
+folders:
+  - path: Empty
+    team: Linux
+  - path: Empty/Folder
+    team: Linux
+  - path: Maintenance
+    team: Linux
+  - path: Maintenance/Patching
+    team: Linux
+templates:
+  - name: Update servers
+    team: Linux
+    folder: Maintenance/Patching
+    project: Playbooks
+    playbook: update.yml
+    inventory: Servers
+    limit: web
+    vault_credentials: [Vault]
+    application_credentials: [Deployment]
+    prompts: [limit]
+    extra_vars:
+      reboot: true
+    survey: >-
+      {{ {'name': 'Updates', 'spec': [{'question_name': 'Ring', 'variable': 'ring', 'type': 'multiplechoice',
+      'choices': ['test', 'production'], 'default': 'test', 'required': true, 'min': 0, 'max': 1024}]}
+      | glodrik.platform.from_aap_survey }}
+  # Uses the other team's credential: it must be shared before.
+  - name: Deploy
+    team: Web
+    project: Playbooks
+    playbook: deploy.yml
+    inventory: Servers
+    limit: web
+    credential: Shared
+schedules:
+  - name: First Sunday
+    template: Maintenance/Patching/Update servers
+    team: Linux
+    timezone: Europe/Vienna
+    rule:
+      frequency: months
+      times: ["03:00"]
+      weekdays_of_month:
+        - nth: 1
+          weekday: sun
+    limit: web2
+    survey:
+      ring: production
+  - name: Hourly
+    inventory: Servers
+    inventory_source: Git
+    team: Linux
+    timezone: UTC
+    rule:
+      frequency: hours
+      interval: 2
+    enabled: false
+notification_subscriptions:
+  - notifier: Mail
+    events: [failed]
+  - notifier: Mail
+    scope_type: folder
+    scope_name: Maintenance
+    scope_team: Linux
+    events: [failed, not_started]
+grants:
+  - group: Admins
+    role: viewer
+  - scope_type: team
+    scope_name: Linux
+    group: Admins
+    role: admin
+  - scope_type: template
+    scope_name: Maintenance/Patching/Update servers
+    scope_team: Linux
+    user: collection-test
+    role: operator
+  - scope_type: credential
+    scope_name: Shared
+    scope_team: Linux
+    share_with: Web
+  - scope_type: project
+    scope_name: Playbooks
+    scope_team: Linux
+    share_with: Web
+  - scope_type: inventory
+    scope_name: Servers
+    scope_team: Linux
+    share_with: Web
+...

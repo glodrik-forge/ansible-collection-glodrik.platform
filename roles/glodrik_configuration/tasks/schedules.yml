@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 René Koch
+# SPDX-License-Identifier: GPL-3.0-or-later
+---
+
+- name: Create schedules
+  glodrik.platform.schedule:
+    organization: "{{ item['organization'] }}"
+    team: "{{ item['team'] | default(omit) }}"
+    inventory: "{{ item['inventory'] | default(omit) }}"
+    name: "{{ item['name'] }}"
+    update_secrets: "{{ item['update_secrets'] | default(glodrik_configuration_update_secrets) }}"
+    new_name: "{{ item['new_name'] | default(omit) }}"
+    template: "{{ item['template'] | default(omit) }}"
+    project: "{{ item['project'] | default(omit) }}"
+    inventory_source: "{{ item['inventory_source'] | default(omit) }}"
+    remote_source: "{{ item['remote_source'] | default(omit) }}"
+    description: "{{ item['description'] | default(omit) }}"
+    enabled: "{{ item['enabled'] | default(omit) }}"
+    timezone: "{{ item['timezone'] | default(omit) }}"
+    rule: "{{ item['rule'] | default(omit) }}"
+    overlap: "{{ item['overlap'] | default(omit) }}"
+    limit: "{{ item['limit'] | default(omit) }}"
+    extra_vars: "{{ item['extra_vars'] | default(omit) }}"
+    survey: "{{ item['survey'] | default(omit) }}"
+    credential: "{{ item['credential'] | default(omit) }}"
+    vault_credentials: "{{ item['vault_credentials'] | default(omit) }}"
+    application_credentials: "{{ item['application_credentials'] | default(omit) }}"
+    execution_environment: "{{ item['execution_environment'] | default(omit) }}"
+    branch: "{{ item['branch'] | default(omit) }}"
+    glodrik_url: "{{ glodrik_configuration_url | default(omit, true) }}"
+    glodrik_token: "{{ glodrik_configuration_token | default(omit, true) }}"
+    validate_certs: "{{ glodrik_configuration_validate_certs }}"
+    ca_path: "{{ glodrik_configuration_ca_path | default(omit, true) }}"
+    timeout: "{{ glodrik_configuration_timeout }}"
+  loop: "{{ _glodrik_configuration_config['schedules'] }}"
+  loop_control:
+    label: "{{ item['name'] }}"
+  no_log: "{{ glodrik_configuration_no_log }}"
+
+...

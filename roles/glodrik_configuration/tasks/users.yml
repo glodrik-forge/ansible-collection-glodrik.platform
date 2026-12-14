@@ -1,0 +1,42 @@
+# SPDX-FileCopyrightText: 2026 René Koch
+# SPDX-License-Identifier: GPL-3.0-or-later
+---
+
+- name: Create users
+  glodrik.platform.user:
+    username: "{{ item['username'] }}"
+    full_name: "{{ item['full_name'] | default(omit) }}"
+    email: "{{ item['email'] | default(omit) }}"
+    is_admin: "{{ item['is_admin'] | default(omit) }}"
+    disabled: "{{ item['disabled'] | default(omit) }}"
+    password: "{{ item['password'] | default(omit) }}"
+    update_password: "{{ item['update_password'] | default(omit) }}"
+    glodrik_url: "{{ glodrik_configuration_url | default(omit, true) }}"
+    glodrik_token: "{{ glodrik_configuration_token | default(omit, true) }}"
+    validate_certs: "{{ glodrik_configuration_validate_certs }}"
+    ca_path: "{{ glodrik_configuration_ca_path | default(omit, true) }}"
+    timeout: "{{ glodrik_configuration_timeout }}"
+  loop: "{{ _glodrik_configuration_config['users'] }}"
+  loop_control:
+    label: "{{ item['username'] }}"
+  no_log: "{{ glodrik_configuration_no_log }}"
+
+- name: Create groups of users
+  glodrik.platform.user_group:
+    organization: "{{ item['organization'] }}"
+    name: "{{ item['name'] }}"
+    new_name: "{{ item['new_name'] | default(omit) }}"
+    description: "{{ item['description'] | default(omit) }}"
+    directory_groups: "{{ item['directory_groups'] | default(omit) }}"
+    members: "{{ item['members'] | default(omit) }}"
+    append: "{{ item['append'] | default(omit) }}"
+    glodrik_url: "{{ glodrik_configuration_url | default(omit, true) }}"
+    glodrik_token: "{{ glodrik_configuration_token | default(omit, true) }}"
+    validate_certs: "{{ glodrik_configuration_validate_certs }}"
+    ca_path: "{{ glodrik_configuration_ca_path | default(omit, true) }}"
+    timeout: "{{ glodrik_configuration_timeout }}"
+  loop: "{{ _glodrik_configuration_config['user_groups'] }}"
+  loop_control:
+    label: "{{ item['name'] }}"
+
+...

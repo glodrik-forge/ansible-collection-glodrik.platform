@@ -1,0 +1,162 @@
+# SPDX-FileCopyrightText: 2026 René Koch
+# SPDX-License-Identifier: GPL-3.0-or-later
+---
+# Every pull request and every push to main; `ci-ok` is the one check to require.
+# tests/system needs a real Glodrik and doesn't run here.
+name: CI
+
+"on":
+  pull_request:
+    types: [opened, synchronize, reopened]
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+
+permissions: {}
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+env:
+  # yamllint disable rule:line-length
+  GITLEAKS_IMAGE: ghcr.io/gitleaks/gitleaks:v8.30.1@sha256:b109bc5f8f76a38196a3e413704fc5b9e3c32360bce4e4b603bd6f45b3721dbb
+  # yamllint enable rule:line-length
+
+jobs:
+  secrets:
+    name: Secrets
+    runs-on: ubuntu-26.04
+    permissions:
+      contents: read
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: gitleaks
+        run: >-
+          podman run --rm -v "$PWD:/repo:ro" "$GITLEAKS_IMAGE"
+          git /repo --config /repo/.gitleaks.toml --no-banner --redact
+
+  lint:
+    name: Linters
+    runs-on: ubuntu-26.04
+    permissions:
+      contents: read
+    timeout-minutes: 10
+    container:
+      image: quay.io/hummingbird/python:3.15-builder
+      options: --user 0
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Prepare the container
+        working-directory: /
+        run: |
+          dnf -y -q install git-core tar gzip libstdc++ libatomic
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the linters
+        id: linters
+        run: |
+          python3 -m venv /opt/lint
+          /opt/lint/bin/pip install --quiet --require-hashes -r requirements-lint.txt
+          echo /opt/lint/bin >> "$GITHUB_PATH"
+      # Each runs although another failed: one look shows everything.
+      - name: reuse
+        if: ${{ !cancelled() && steps.linters.outcome == 'success' }}
+        run: reuse lint
+      - name: antsibull-changelog
+        if: ${{ !cancelled() && steps.linters.outcome == 'success' }}
+        run: antsibull-changelog lint
+      - name: Versions
+        if: ${{ !cancelled() }}
+        run: python3 .github/scripts/release.py check
+      - name: actionlint
+        if: ${{ !cancelled() && steps.linters.outcome == 'success' }}
+        run: actionlint
+      - name: zizmor
+        if: ${{ !cancelled() && steps.linters.outcome == 'success' }}
+        run: zizmor --offline .github
+      - name: ruff check
+        if: ${{ !cancelled() && steps.linters.outcome == 'success' }}
+        run: ruff check .
+      - name: ruff format
+        if: ${{ !cancelled() && steps.linters.outcome == 'success' }}
+        run: ruff format --check .
+      - name: yamllint
+        if: ${{ !cancelled() && steps.linters.outcome == 'success' }}
+        run: yamllint .
+      - name: ansible-lint
+        if: ${{ !cancelled() && steps.linters.outcome == 'success' }}
+        run: |
+          mkdir -p /opt/collections/ansible_collections/glodrik
+          ln -s "$GITHUB_WORKSPACE" /opt/collections/ansible_collections/glodrik/platform
+          ANSIBLE_COLLECTIONS_PATH=/opt/collections ansible-lint
+      - name: The role's documentation
+        if: ${{ !cancelled() && steps.linters.outcome == 'success' }}
+        run: python3 .github/scripts/role_docs.py check
+
+  # ansible-test wants the collection at ansible_collections/<namespace>/<name>. The supported ansible-core
+  # versions must pass; devel shows what's coming.
+  tests:
+    name: Tests (ansible-core ${{ matrix.ansible }})
+    runs-on: ubuntu-26.04
+    permissions:
+      contents: read
+    timeout-minutes: 30
+    continue-on-error: ${{ matrix.ansible == 'devel' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        ansible: ["2.20", "2.21", "2.22", devel]
+        python: ["3.14"]
+        include:
+          - ansible: "2.16"  # the one in Ansible Automation Platform; it needs an older Python
+            python: "3.12"
+            skip: --skip-test future-import-boilerplate --skip-test metaclass-boilerplate  # for Python 2
+    defaults:
+      run:
+        shell: bash
+        working-directory: ansible_collections/glodrik/platform
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+          path: ansible_collections/glodrik/platform
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install ansible-core
+        env:
+          ANSIBLE: ${{ matrix.ansible }}
+        run: |
+          source=https://github.com/ansible/ansible/archive/devel.tar.gz
+          test "$ANSIBLE" = devel || source="ansible-core~=$ANSIBLE.0"
+          pip install --quiet "$source"
+      - name: ansible-test sanity
+        env:
+          SKIP: ${{ matrix.skip }}
+        run: |
+          read -ra skip <<< "$SKIP"
+          ansible-test sanity --docker default --color "${skip[@]}"
+      - name: ansible-test units
+        run: ansible-test units --docker default --color
+
+  ci-ok:
+    name: ci-ok
+    needs: [secrets, lint, tests]
+    if: always()
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    steps:
+      - name: Every job passed
+        env:
+          FAILED: ${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}
+        run: test "$FAILED" = false
+...

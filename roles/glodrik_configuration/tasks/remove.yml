@@ -1,0 +1,339 @@
+# SPDX-FileCopyrightText: 2026 René Koch
+# SPDX-License-Identifier: GPL-3.0-or-later
+---
+
+- name: Read what exists
+  glodrik.platform.export:
+    organization: "{{ glodrik_configuration_organization }}"
+    team: "{{ glodrik_configuration_team | default(omit, true) }}"
+    kinds: "{{ glodrik_configuration_remove_unlisted }}"
+    glodrik_url: "{{ glodrik_configuration_url | default(omit, true) }}"
+    glodrik_token: "{{ glodrik_configuration_token | default(omit, true) }}"
+    validate_certs: "{{ glodrik_configuration_validate_certs }}"
+    ca_path: "{{ glodrik_configuration_ca_path | default(omit, true) }}"
+    timeout: "{{ glodrik_configuration_timeout }}"
+  register: _glodrik_configuration_existing
+  when: glodrik_configuration_remove_unlisted | length > 0
+
+- name: Collect what to remove
+  ansible.builtin.set_fact:
+    _glodrik_configuration_removals: >-
+      {{ _glodrik_configuration_config
+      | glodrik.platform.unlisted(_glodrik_configuration_existing['config'] | default({}),
+      glodrik_configuration_organization, glodrik_configuration_remove_unlisted) }}
+  no_log: "{{ glodrik_configuration_no_log }}"
+
+- name: Remove notification subscriptions
+  glodrik.platform.notification_subscription:
+    organization: "{{ item['organization'] }}"
+    notifier: "{{ item['notifier'] }}"
+    scope_type: "{{ item['scope_type'] | default(omit) }}"
+    scope_name: "{{ item['scope_name'] | default(omit) }}"
+    scope_team: "{{ item['scope_team'] | default(omit) }}"
+    state: absent
+    glodrik_url: "{{ glodrik_configuration_url | default(omit, true) }}"
+    glodrik_token: "{{ glodrik_configuration_token | default(omit, true) }}"
+    validate_certs: "{{ glodrik_configuration_validate_certs }}"
+    ca_path: "{{ glodrik_configuration_ca_path | default(omit, true) }}"
+    timeout: "{{ glodrik_configuration_timeout }}"
+  loop: "{{ _glodrik_configuration_removals['notification_subscriptions'] }}"
+  loop_control:
+    label: "{{ item['notifier'] }}"
+
+- name: Remove schedules
+  glodrik.platform.schedule:
+    organization: "{{ item['organization'] }}"
+    team: "{{ item['team'] | default(omit) }}"
+    inventory: "{{ item['inventory'] | default(omit) }}"
+    name: "{{ item['name'] }}"
+    template: "{{ item['template'] | default(omit) }}"
+    project: "{{ item['project'] | default(omit) }}"
+    inventory_source: "{{ item['inventory_source'] | default(omit) }}"
+    remote_source: "{{ item['remote_source'] | default(omit) }}"
+    state: absent
+    glodrik_url: "{{ glodrik_configuration_url | default(omit, true) }}"
+    glodrik_token: "{{ glodrik_configuration_token | default(omit, true) }}"
+    validate_certs: "{{ glodrik_configuration_validate_certs }}"
+    ca_path: "{{ glodrik_configuration_ca_path | default(omit, true) }}"
+    timeout: "{{ glodrik_configuration_timeout }}"
+  loop: "{{ _glodrik_configuration_removals['schedules'] }}"
+  loop_control:
+    label: "{{ item['name'] }}"
+  no_log: "{{ glodrik_configuration_no_log }}"
+
+- name: Remove templates
+  glodrik.platform.template:
+    organization: "{{ item['organization'] }}"
+    team: "{{ item['team'] }}"
+    name: "{{ item['name'] }}"
+    folder: "{{ item['folder'] | default(omit) }}"
+    state: absent
+    glodrik_url: "{{ glodrik_configuration_url | default(omit, true) }}"
+    glodrik_token: "{{ glodrik_configuration_token | default(omit, true) }}"
+    validate_certs: "{{ glodrik_configuration_validate_certs }}"
+    ca_path: "{{ glodrik_configuration_ca_path | default(omit, true) }}"
+    timeout: "{{ glodrik_configuration_timeout }}"
+  loop: "{{ _glodrik_configuration_removals['templates'] }}"
+  loop_control:
+    label: "{{ item['name'] }}"
+
+- name: Remove folders
+  glodrik.platform.folder:
+    organization: "{{ item['organization'] }}"
+    team: "{{ item['team'] }}"
+    path: "{{ item['path'] }}"
+    state: absent
+    glodrik_url: "{{ glodrik_configuration_url | default(omit, true) }}"
+    glodrik_token: "{{ glodrik_configuration_token | default(omit, true) }}"
+    validate_certs: "{{ glodrik_configuration_validate_certs }}"
+    ca_path: "{{ glodrik_configuration_ca_path | default(omit, true) }}"
+    timeout: "{{ glodrik_configuration_timeout }}"
+  loop: "{{ _glodrik_configuration_removals['folders'] }}"
+  loop_control:
+    label: "{{ item['path'] }}"
+
+- name: Remove inventory sources
+  glodrik.platform.inventory_source:
+    organization: "{{ item['organization'] }}"
+    team: "{{ item['team'] | default(omit) }}"
+    inventory: "{{ item['inventory'] }}"
+    name: "{{ item['name'] }}"
+    state: absent
+    glodrik_url: "{{ glodrik_configuration_url | default(omit, true) }}"
+    glodrik_token: "{{ glodrik_configuration_token | default(omit, true) }}"
+    validate_certs: "{{ glodrik_configuration_validate_certs }}"
+    ca_path: "{{ glodrik_configuration_ca_path | default(omit, true) }}"
+    timeout: "{{ glodrik_configuration_timeout }}"
+  loop: "{{ _glodrik_configuration_removals['inventory_sources'] }}"
+  loop_control:
+    label: "{{ item['inventory'] }}: {{ item['name'] }}"
+
+- name: Remove groups of hosts
+  glodrik.platform.inventory_group:
+    organization: "{{ item['organization'] }}"
+    team: "{{ item['team'] | default(omit) }}"
+    inventory: "{{ item['inventory'] }}"
+    name: "{{ item['name'] }}"
+    state: absent
+    glodrik_url: "{{ glodrik_configuration_url | default(omit, true) }}"
+    glodrik_token: "{{ glodrik_configuration_token | default(omit, true) }}"
+    validate_certs: "{{ glodrik_configuration_validate_certs }}"
+    ca_path: "{{ glodrik_configuration_ca_path | default(omit, true) }}"
+    timeout: "{{ glodrik_configuration_timeout }}"
+  loop: "{{ _glodrik_configuration_removals['inventory_groups'] }}"
+  loop_control:
+    label: "{{ item['inventory'] }}: {{ item['name'] }}"
+
+- name: Remove hosts
+  glodrik.platform.inventory_host:
+    organization: "{{ item['organization'] }}"
+    team: "{{ item['team'] | default(omit) }}"
+    inventory: "{{ item['inventory'] }}"
+    name: "{{ item['name'] }}"
+    state: absent
+    glodrik_url: "{{ glodrik_configuration_url | default(omit, true) }}"
+    glodrik_token: "{{ glodrik_configuration_token | default(omit, true) }}"
+    validate_certs: "{{ glodrik_configuration_validate_certs }}"
+    ca_path: "{{ glodrik_configuration_ca_path | default(omit, true) }}"
+    timeout: "{{ glodrik_configuration_timeout }}"
+  loop: "{{ _glodrik_configuration_removals['inventory_hosts'] }}"
+  loop_control:
+    label: "{{ item['inventory'] }}: {{ item['name'] }}"
+
+- name: Remove inventories
+  glodrik.platform.inventory:
+    organization: "{{ item['organization'] }}"
+    team: "{{ item['team'] | default(omit) }}"
+    name: "{{ item['name'] }}"
+    state: absent
+    glodrik_url: "{{ glodrik_configuration_url | default(omit, true) }}"
+    glodrik_token: "{{ glodrik_configuration_token | default(omit, true) }}"
+    validate_certs: "{{ glodrik_configuration_validate_certs }}"
+    ca_path: "{{ glodrik_configuration_ca_path | default(omit, true) }}"
+    timeout: "{{ glodrik_configuration_timeout }}"
+  loop: "{{ _glodrik_configuration_removals['inventories'] }}"
+  loop_control:
+    label: "{{ item['name'] }}"
+
+- name: Remove remote sources of the Library
+  glodrik.platform.library_remote_source:
+    organization: "{{ item['organization'] }}"
+    team: "{{ item['team'] | default(omit) }}"
+    name: "{{ item['name'] }}"
+    state: absent
+    glodrik_url: "{{ glodrik_configuration_url | default(omit, true) }}"
+    glodrik_token: "{{ glodrik_configuration_token | default(omit, true) }}"
+    validate_certs: "{{ glodrik_configuration_validate_certs }}"
+    ca_path: "{{ glodrik_configuration_ca_path | default(omit, true) }}"
+    timeout: "{{ glodrik_configuration_timeout }}"
+  loop: "{{ _glodrik_configuration_removals['remote_sources'] }}"
+  loop_control:
+    label: "{{ item['name'] }}"
+
+- name: Remove projects
+  glodrik.platform.project:
+    organization: "{{ item['organization'] }}"
+    team: "{{ item['team'] | default(omit) }}"
+    name: "{{ item['name'] }}"
+    state: absent
+    glodrik_url: "{{ glodrik_configuration_url | default(omit, true) }}"
+    glodrik_token: "{{ glodrik_configuration_token | default(omit, true) }}"
+    validate_certs: "{{ glodrik_configuration_validate_certs }}"
+    ca_path: "{{ glodrik_configuration_ca_path | default(omit, true) }}"
+    timeout: "{{ glodrik_configuration_timeout }}"
+  loop: "{{ _glodrik_configuration_removals['projects'] }}"
+  loop_control:
+    label: "{{ item['name'] }}"
+
+- name: Remove namespaces of the Library
+  glodrik.platform.library_namespace:
+    organization: "{{ item['organization'] }}"
+    team: "{{ item['team'] | default(omit) }}"
+    name: "{{ item['name'] }}"
+    state: absent
+    glodrik_url: "{{ glodrik_configuration_url | default(omit, true) }}"
+    glodrik_token: "{{ glodrik_configuration_token | default(omit, true) }}"
+    validate_certs: "{{ glodrik_configuration_validate_certs }}"
+    ca_path: "{{ glodrik_configuration_ca_path | default(omit, true) }}"
+    timeout: "{{ glodrik_configuration_timeout }}"
+  loop: "{{ _glodrik_configuration_removals['namespaces'] }}"
+  loop_control:
+    label: "{{ item['name'] }}"
+
+- name: Remove notifiers
+  glodrik.platform.notifier:
+    organization: "{{ item['organization'] }}"
+    team: "{{ item['team'] | default(omit) }}"
+    name: "{{ item['name'] }}"
+    state: absent
+    glodrik_url: "{{ glodrik_configuration_url | default(omit, true) }}"
+    glodrik_token: "{{ glodrik_configuration_token | default(omit, true) }}"
+    validate_certs: "{{ glodrik_configuration_validate_certs }}"
+    ca_path: "{{ glodrik_configuration_ca_path | default(omit, true) }}"
+    timeout: "{{ glodrik_configuration_timeout }}"
+  loop: "{{ _glodrik_configuration_removals['notifiers'] }}"
+  loop_control:
+    label: "{{ item['name'] }}"
+  no_log: "{{ glodrik_configuration_no_log }}"
+
+- name: Remove gateways
+  glodrik.platform.gateway:
+    organization: "{{ item['organization'] }}"
+    team: "{{ item['team'] | default(omit) }}"
+    name: "{{ item['name'] }}"
+    state: absent
+    glodrik_url: "{{ glodrik_configuration_url | default(omit, true) }}"
+    glodrik_token: "{{ glodrik_configuration_token | default(omit, true) }}"
+    validate_certs: "{{ glodrik_configuration_validate_certs }}"
+    ca_path: "{{ glodrik_configuration_ca_path | default(omit, true) }}"
+    timeout: "{{ glodrik_configuration_timeout }}"
+  loop: "{{ _glodrik_configuration_removals['gateways'] }}"
+  loop_control:
+    label: "{{ item['name'] }}"
+
+- name: Remove execution environments
+  glodrik.platform.execution_environment:
+    organization: "{{ item['organization'] }}"
+    team: "{{ item['team'] | default(omit) }}"
+    name: "{{ item['name'] }}"
+    state: absent
+    glodrik_url: "{{ glodrik_configuration_url | default(omit, true) }}"
+    glodrik_token: "{{ glodrik_configuration_token | default(omit, true) }}"
+    validate_certs: "{{ glodrik_configuration_validate_certs }}"
+    ca_path: "{{ glodrik_configuration_ca_path | default(omit, true) }}"
+    timeout: "{{ glodrik_configuration_timeout }}"
+  loop: "{{ _glodrik_configuration_removals['execution_environments'] }}"
+  loop_control:
+    label: "{{ item['name'] }}"
+
+- name: Remove grants
+  glodrik.platform.grant:
+    organization: "{{ item['organization'] }}"
+    scope_type: "{{ item['scope_type'] | default(omit) }}"
+    scope_name: "{{ item['scope_name'] | default(omit) }}"
+    scope_team: "{{ item['scope_team'] | default(omit) }}"
+    user: "{{ item['user'] | default(omit) }}"
+    group: "{{ item['group'] | default(omit) }}"
+    share_with: "{{ item['share_with'] | default(omit) }}"
+    state: absent
+    glodrik_url: "{{ glodrik_configuration_url | default(omit, true) }}"
+    glodrik_token: "{{ glodrik_configuration_token | default(omit, true) }}"
+    validate_certs: "{{ glodrik_configuration_validate_certs }}"
+    ca_path: "{{ glodrik_configuration_ca_path | default(omit, true) }}"
+    timeout: "{{ glodrik_configuration_timeout }}"
+  loop: "{{ _glodrik_configuration_removals['grants'] }}"
+  loop_control:
+    label: "{{ item['group'] | default(item['user'] | default(item['share_with'])) }}"
+
+- name: Remove credentials
+  glodrik.platform.credential:
+    organization: "{{ item['organization'] }}"
+    team: "{{ item['team'] | default(omit) }}"
+    name: "{{ item['name'] }}"
+    state: absent
+    glodrik_url: "{{ glodrik_configuration_url | default(omit, true) }}"
+    glodrik_token: "{{ glodrik_configuration_token | default(omit, true) }}"
+    validate_certs: "{{ glodrik_configuration_validate_certs }}"
+    ca_path: "{{ glodrik_configuration_ca_path | default(omit, true) }}"
+    timeout: "{{ glodrik_configuration_timeout }}"
+  loop: "{{ _glodrik_configuration_removals['credentials'] }}"
+  loop_control:
+    label: "{{ item['name'] }}"
+  no_log: "{{ glodrik_configuration_no_log }}"
+
+- name: Remove groups of users
+  glodrik.platform.user_group:
+    organization: "{{ item['organization'] }}"
+    name: "{{ item['name'] }}"
+    state: absent
+    glodrik_url: "{{ glodrik_configuration_url | default(omit, true) }}"
+    glodrik_token: "{{ glodrik_configuration_token | default(omit, true) }}"
+    validate_certs: "{{ glodrik_configuration_validate_certs }}"
+    ca_path: "{{ glodrik_configuration_ca_path | default(omit, true) }}"
+    timeout: "{{ glodrik_configuration_timeout }}"
+  loop: "{{ _glodrik_configuration_removals['user_groups'] }}"
+  loop_control:
+    label: "{{ item['name'] }}"
+
+- name: Remove users
+  glodrik.platform.user:
+    username: "{{ item['username'] }}"
+    state: absent
+    glodrik_url: "{{ glodrik_configuration_url | default(omit, true) }}"
+    glodrik_token: "{{ glodrik_configuration_token | default(omit, true) }}"
+    validate_certs: "{{ glodrik_configuration_validate_certs }}"
+    ca_path: "{{ glodrik_configuration_ca_path | default(omit, true) }}"
+    timeout: "{{ glodrik_configuration_timeout }}"
+  loop: "{{ _glodrik_configuration_removals['users'] }}"
+  loop_control:
+    label: "{{ item['username'] }}"
+  no_log: "{{ glodrik_configuration_no_log }}"
+
+- name: Remove teams
+  glodrik.platform.team:
+    organization: "{{ item['organization'] }}"
+    name: "{{ item['name'] }}"
+    state: absent
+    glodrik_url: "{{ glodrik_configuration_url | default(omit, true) }}"
+    glodrik_token: "{{ glodrik_configuration_token | default(omit, true) }}"
+    validate_certs: "{{ glodrik_configuration_validate_certs }}"
+    ca_path: "{{ glodrik_configuration_ca_path | default(omit, true) }}"
+    timeout: "{{ glodrik_configuration_timeout }}"
+  loop: "{{ _glodrik_configuration_removals['teams'] }}"
+  loop_control:
+    label: "{{ item['name'] }}"
+
+- name: Remove organizations
+  glodrik.platform.organization:
+    name: "{{ item['name'] }}"
+    state: absent
+    glodrik_url: "{{ glodrik_configuration_url | default(omit, true) }}"
+    glodrik_token: "{{ glodrik_configuration_token | default(omit, true) }}"
+    validate_certs: "{{ glodrik_configuration_validate_certs }}"
+    ca_path: "{{ glodrik_configuration_ca_path | default(omit, true) }}"
+    timeout: "{{ glodrik_configuration_timeout }}"
+  loop: "{{ _glodrik_configuration_removals['organizations'] }}"
+  loop_control:
+    label: "{{ item['name'] }}"
+
+...

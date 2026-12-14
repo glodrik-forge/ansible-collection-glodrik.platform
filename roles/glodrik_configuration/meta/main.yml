@@ -1,0 +1,16 @@
+# SPDX-FileCopyrightText: 2026 René Koch
+# SPDX-License-Identifier: GPL-3.0-or-later
+---
+galaxy_info:
+  role_name: glodrik_configuration
+  namespace: glodrik
+  author: René Koch
+  description: Configures Glodrik as code, from variables and from files in git repositories
+  license: GPL-3.0-or-later
+  min_ansible_version: "2.16"
+  platforms:
+    - name: EL
+      versions:
+        - all
+dependencies: []
+...

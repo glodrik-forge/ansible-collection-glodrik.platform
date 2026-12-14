@@ -1,0 +1,42 @@
+# SPDX-FileCopyrightText: 2026 René Koch
+# SPDX-License-Identifier: GPL-3.0-or-later
+---
+
+- name: Create namespaces of the Library
+  glodrik.platform.library_namespace:
+    organization: "{{ item['organization'] }}"
+    team: "{{ item['team'] | default(omit) }}"
+    name: "{{ item['name'] }}"
+    new_team: "{{ item['new_team'] | default(omit) }}"
+    description: "{{ item['description'] | default(omit) }}"
+    links: "{{ item['links'] | default(omit) }}"
+    avatar: "{{ item['avatar'] | default(omit) }}"
+    glodrik_url: "{{ glodrik_configuration_url | default(omit, true) }}"
+    glodrik_token: "{{ glodrik_configuration_token | default(omit, true) }}"
+    validate_certs: "{{ glodrik_configuration_validate_certs }}"
+    ca_path: "{{ glodrik_configuration_ca_path | default(omit, true) }}"
+    timeout: "{{ glodrik_configuration_timeout }}"
+  loop: "{{ _glodrik_configuration_config['namespaces'] }}"
+  loop_control:
+    label: "{{ item['name'] }}"
+
+- name: Publish collections and roles
+  glodrik.platform.library_publish:
+    organization: "{{ item['organization'] }}"
+    name: "{{ item['name'] | default(omit) }}"
+    path: "{{ item['path'] }}"
+    kind: "{{ item['kind'] | default(omit) }}"
+    namespace: "{{ item['namespace'] | default(omit) }}"
+    version: "{{ item['version'] | default(omit) }}"
+    wait: "{{ item['wait'] | default(omit) }}"
+    wait_timeout: "{{ item['wait_timeout'] | default(omit) }}"
+    glodrik_url: "{{ glodrik_configuration_url | default(omit, true) }}"
+    glodrik_token: "{{ glodrik_configuration_token | default(omit, true) }}"
+    validate_certs: "{{ glodrik_configuration_validate_certs }}"
+    ca_path: "{{ glodrik_configuration_ca_path | default(omit, true) }}"
+    timeout: "{{ glodrik_configuration_timeout }}"
+  loop: "{{ _glodrik_configuration_config['library_files'] }}"
+  loop_control:
+    label: "{{ item['path'] | basename }}"
+
+...

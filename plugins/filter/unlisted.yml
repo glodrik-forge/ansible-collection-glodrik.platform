@@ -1,0 +1,49 @@
+# SPDX-FileCopyrightText: 2026 René Koch
+# SPDX-License-Identifier: GPL-3.0-or-later
+---
+DOCUMENTATION:
+  name: unlisted
+  short_description: Find what to remove from Glodrik
+  version_added: "1.0.0"
+  description:
+    - Compares a configuration with what exists and returns what to remove.
+    - That is every entry with C(state=absent), and for O(kinds) everything that isn't in the configuration.
+    - Fails if the configuration has no entry at all of one of O(kinds).
+  author:
+    - René Koch (@scrat14)
+  positional: existing, organization, kinds
+  options:
+    _input:
+      description:
+        - The configuration, as P(glodrik.platform.config#lookup) returns it.
+      type: dict
+      required: true
+    existing:
+      description:
+        - What exists, as M(glodrik.platform.export) returns it in RV(glodrik.platform.export#module:config).
+      type: dict
+      required: true
+    organization:
+      description:
+        - The name of the exported organization.
+      type: str
+      required: true
+    kinds:
+      description:
+        - The kinds to compare, such as C(templates).
+      type: list
+      elements: str
+      required: true
+
+EXAMPLES: |
+  - name: Show the templates that aren't in the repository
+    ansible.builtin.debug:
+      msg: "{{ (config | glodrik.platform.unlisted(glodrik_export.config, 'Platform', ['templates'])).templates }}"
+    vars:
+      config: "{{ lookup('glodrik.platform.config', 'glodrik_config', organization='Platform', team='Linux') }}"
+
+RETURN:
+  _value:
+    description: A dict with a list for each kind, in the order to remove them.
+    type: dict
+...

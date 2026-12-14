@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 René Koch
+# SPDX-License-Identifier: GPL-3.0-or-later
+---
+requires_ansible: ">=2.16.0"
+action_groups:
+  glodrik:
+    - api_token
+    - credential
+    - execution_environment
+    - export
+    - folder
+    - gateway
+    - grant
+    - inventory
+    - inventory_group
+    - inventory_host
+    - inventory_source
+    - job_cancel
+    - job_launch
+    - job_wait
+    - library_collection
+    - library_namespace
+    - library_publish
+    - library_remote_source
+    - notification_subscription
+    - notifier
+    - object_info
+    - organization
+    - project
+    - report_token
+    - schedule
+    - settings
+    - sync
+    - team
+    - template
+    - user
+    - user_group
+    - webhook_secret
+    - worker
+...

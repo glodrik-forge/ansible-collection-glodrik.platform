@@ -1,0 +1,118 @@
+# SPDX-FileCopyrightText: 2026 René Koch
+# SPDX-License-Identifier: GPL-3.0-or-later
+---
+
+- name: Create inventories
+  glodrik.platform.inventory:
+    organization: "{{ item['organization'] }}"
+    team: "{{ item['team'] | default(omit) }}"
+    name: "{{ item['name'] }}"
+    new_name: "{{ item['new_name'] | default(omit) }}"
+    new_team: "{{ item['new_team'] | default(omit) }}"
+    description: "{{ item['description'] | default(omit) }}"
+    variables: "{{ item['variables'] | default(omit) }}"
+    glodrik_url: "{{ glodrik_configuration_url | default(omit, true) }}"
+    glodrik_token: "{{ glodrik_configuration_token | default(omit, true) }}"
+    validate_certs: "{{ glodrik_configuration_validate_certs }}"
+    ca_path: "{{ glodrik_configuration_ca_path | default(omit, true) }}"
+    timeout: "{{ glodrik_configuration_timeout }}"
+  loop: "{{ _glodrik_configuration_config['inventories'] }}"
+  loop_control:
+    label: "{{ item['name'] }}"
+
+- name: Create hosts
+  glodrik.platform.inventory_host:
+    organization: "{{ item['organization'] }}"
+    team: "{{ item['team'] | default(omit) }}"
+    inventory: "{{ item['inventory'] }}"
+    name: "{{ item['name'] }}"
+    new_name: "{{ item['new_name'] | default(omit) }}"
+    address: "{{ item['address'] | default(omit) }}"
+    port: "{{ item['port'] | default(omit) }}"
+    variables: "{{ item['variables'] | default(omit) }}"
+    credential: "{{ item['credential'] | default(omit) }}"
+    gateway: "{{ item['gateway'] | default(omit) }}"
+    glodrik_url: "{{ glodrik_configuration_url | default(omit, true) }}"
+    glodrik_token: "{{ glodrik_configuration_token | default(omit, true) }}"
+    validate_certs: "{{ glodrik_configuration_validate_certs }}"
+    ca_path: "{{ glodrik_configuration_ca_path | default(omit, true) }}"
+    timeout: "{{ glodrik_configuration_timeout }}"
+  loop: "{{ _glodrik_configuration_config['inventory_hosts'] }}"
+  loop_control:
+    label: "{{ item['inventory'] }}: {{ item['name'] }}"
+
+- name: Create groups of hosts
+  glodrik.platform.inventory_group:
+    organization: "{{ item['organization'] }}"
+    team: "{{ item['team'] | default(omit) }}"
+    inventory: "{{ item['inventory'] }}"
+    name: "{{ item['name'] }}"
+    new_name: "{{ item['new_name'] | default(omit) }}"
+    hosts: "{{ item['hosts'] | default(omit) }}"
+    children: "{{ item['children'] | default(omit) }}"
+    append: "{{ item['append'] | default(omit) }}"
+    variables: "{{ item['variables'] | default(omit) }}"
+    priority: "{{ item['priority'] | default(omit) }}"
+    credential: "{{ item['credential'] | default(omit) }}"
+    gateway: "{{ item['gateway'] | default(omit) }}"
+    glodrik_url: "{{ glodrik_configuration_url | default(omit, true) }}"
+    glodrik_token: "{{ glodrik_configuration_token | default(omit, true) }}"
+    validate_certs: "{{ glodrik_configuration_validate_certs }}"
+    ca_path: "{{ glodrik_configuration_ca_path | default(omit, true) }}"
+    timeout: "{{ glodrik_configuration_timeout }}"
+  loop: "{{ _glodrik_configuration_config['inventory_groups'] }}"
+  loop_control:
+    label: "{{ item['inventory'] }}: {{ item['name'] }}"
+
+- name: Create inventory sources
+  glodrik.platform.inventory_source:
+    organization: "{{ item['organization'] }}"
+    team: "{{ item['team'] | default(omit) }}"
+    inventory: "{{ item['inventory'] }}"
+    name: "{{ item['name'] }}"
+    path: "{{ item['path'] | default(omit) }}"
+    new_name: "{{ item['new_name'] | default(omit) }}"
+    description: "{{ item['description'] | default(omit) }}"
+    kind: "{{ item['kind'] | default(omit) }}"
+    project: "{{ item['project'] | default(omit) }}"
+    options: "{{ item['options'] | default(omit) }}"
+    credentials: "{{ item['credentials'] | default(omit) }}"
+    vault_credentials: "{{ item['vault_credentials'] | default(omit) }}"
+    execution_environment: "{{ item['execution_environment'] | default(omit) }}"
+    proxy_credential: "{{ item['proxy_credential'] | default(omit) }}"
+    ca_credential: "{{ item['ca_credential'] | default(omit) }}"
+    sync_after_project: "{{ item['sync_after_project'] | default(omit) }}"
+    keep_if_unread: "{{ item['keep_if_unread'] | default(omit) }}"
+    update_on_launch: "{{ item['update_on_launch'] | default(omit) }}"
+    update_cache_seconds: "{{ item['update_cache_seconds'] | default(omit) }}"
+    timeout_seconds: "{{ item['timeout_seconds'] | default(omit) }}"
+    position: "{{ item['position'] | default(omit) }}"
+    glodrik_url: "{{ glodrik_configuration_url | default(omit, true) }}"
+    glodrik_token: "{{ glodrik_configuration_token | default(omit, true) }}"
+    validate_certs: "{{ glodrik_configuration_validate_certs }}"
+    ca_path: "{{ glodrik_configuration_ca_path | default(omit, true) }}"
+    timeout: "{{ glodrik_configuration_timeout }}"
+  register: _glodrik_configuration_inventory_sources
+  loop: "{{ _glodrik_configuration_config['inventory_sources'] }}"
+  loop_control:
+    label: "{{ item['inventory'] }}: {{ item['name'] }}"
+
+- name: Sync new inventory sources
+  glodrik.platform.sync:
+    organization: "{{ item['item']['organization'] }}"
+    team: "{{ item['item']['team'] | default(omit) }}"
+    inventory: "{{ item['item']['inventory'] }}"
+    inventory_source: "{{ item['item']['name'] }}"
+    glodrik_url: "{{ glodrik_configuration_url | default(omit, true) }}"
+    glodrik_token: "{{ glodrik_configuration_token | default(omit, true) }}"
+    validate_certs: "{{ glodrik_configuration_validate_certs }}"
+    ca_path: "{{ glodrik_configuration_ca_path | default(omit, true) }}"
+    timeout: "{{ glodrik_configuration_timeout }}"
+  loop: "{{ _glodrik_configuration_inventory_sources['results'] }}"
+  loop_control:
+    label: "{{ item['item']['name'] }}"
+  when:
+    - glodrik_configuration_sync | bool
+    - not item['object']['synced_at'] | default(false)
+
+...

@@ -1,0 +1,41 @@
+# SPDX-FileCopyrightText: 2026 René Koch
+# SPDX-License-Identifier: GPL-3.0-or-later
+# The glodrik.platform collection: Glodrik's configuration as code.
+---
+namespace: glodrik
+name: platform
+version: 1.0.0
+readme: README.md
+authors:
+  - Glodrik
+description: Modules and a role that configure Glodrik as code
+license:
+  - GPL-3.0-or-later
+tags:
+  - tools
+  - glodrik
+  - automation
+  - iac
+dependencies: {}
+repository: https://github.com/glodrik-forge/ansible-collection-glodrik.platform
+documentation: https://github.com/glodrik-forge/ansible-collection-glodrik.platform#readme
+issues: https://github.com/glodrik-forge/ansible-collection-glodrik.platform/issues
+homepage: https://glodrik.com
+build_ignore:
+  - .github
+  - .gitignore
+  - .gitleaks.toml
+  - .yamllint
+  - .ansible-lint
+  - .ruff_cache
+  - .ansible
+  - LICENSES
+  - REUSE.toml
+  - renovate.json
+  - requirements-lint.in
+  - requirements-lint.txt
+  - ruff.toml
+  - changelogs/fragments
+  - tests
+  - '*.tar.gz'
+...

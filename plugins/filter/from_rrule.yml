@@ -1,0 +1,37 @@
+# SPDX-FileCopyrightText: 2026 René Koch
+# SPDX-License-Identifier: GPL-3.0-or-later
+---
+DOCUMENTATION:
+  name: from_rrule
+  short_description: Turn a schedule's rrule into a rule for Glodrik
+  version_added: "1.0.0"
+  description:
+    - Turns the C(rrule) of a schedule in AWX or Ansible Automation Platform into the time zone and rule for
+      M(glodrik.platform.schedule).
+    - Fails for rules that Glodrik can't express, such as exceptions, several rules, yearly ones and a number of runs.
+  author:
+    - René Koch (@scrat14)
+  options:
+    _input:
+      description:
+        - The rule, such as C(DTSTART;TZID=Europe/Vienna:20270103T030000 RRULE:FREQ=DAILY;INTERVAL=1).
+      type: str
+      required: true
+
+EXAMPLES: |
+  - name: Use a schedule from Ansible Automation Platform
+    vars:
+      aap_rule: "{{ aap_schedule.rrule | glodrik.platform.from_rrule }}"
+    glodrik.platform.schedule:
+      organization: Platform
+      team: Linux
+      template: Update servers
+      name: Nightly
+      timezone: "{{ aap_rule.timezone }}"
+      rule: "{{ aap_rule.rule }}"
+
+RETURN:
+  _value:
+    description: A dict with C(timezone) and C(rule).
+    type: dict
+...

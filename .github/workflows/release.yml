@@ -1,0 +1,86 @@
+# SPDX-FileCopyrightText: 2026 René Koch
+# SPDX-License-Identifier: GPL-3.0-or-later
+---
+# A release, run by hand with RELEASE_VERSION: waits for an approval (environment "release"), writes the version and
+# the changelog, commits and tags them, builds the collection and makes the GitHub release with it.
+# The release commit goes to main with the environment's deploy key (secret DEPLOY_KEY), which main's ruleset lets
+# bypass the pull request and checks; the workflow's own token can't.
+name: Release
+run-name: Release ${{ inputs.RELEASE_VERSION }}
+
+"on":
+  workflow_dispatch:
+    inputs:
+      RELEASE_VERSION:
+        description: The new version, such as 1.0.2
+        type: string
+        required: true
+
+permissions: {}
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Release
+    runs-on: ubuntu-26.04
+    environment: release
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      checks: read
+    defaults:
+      run:
+        shell: bash
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RELEASE_VERSION: ${{ inputs.RELEASE_VERSION }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Only main, and only with a green CI
+        run: |
+          test "$GITHUB_REF" = refs/heads/main || { echo "::error::Releases are made from main."; exit 1; }
+          green=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/check-runs?check_name=ci-ok" \
+          --jq '[.check_runs[] | select(.conclusion == "success")] | length')
+          test "$green" -gt 0 || { echo "::error::ci-ok isn't green for $GITHUB_SHA."; exit 1; }
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.15"
+      - name: Write the version and the changelog
+        run: |
+          python3 .github/scripts/release.py set "$RELEASE_VERSION"
+          python -m venv "$RUNNER_TEMP/lint"
+          "$RUNNER_TEMP/lint/bin/pip" install --quiet --require-hashes -r requirements-lint.txt
+          "$RUNNER_TEMP/lint/bin/python" .github/scripts/role_docs.py write --release
+          "$RUNNER_TEMP/lint/bin/antsibull-changelog" release --version="$RELEASE_VERSION"
+      - name: Commit, tag and push
+        env:
+          DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}
+        run: |
+          test -n "$DEPLOY_KEY" || { echo "::error::The environment release lacks DEPLOY_KEY."; exit 1; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Released version $RELEASE_VERSION"
+          git tag "$RELEASE_VERSION"
+          # GitHub's published host key (docs: "GitHub's SSH key fingerprints"), not whatever answers.
+          ssh="$RUNNER_TEMP/ssh"
+          mkdir -m 700 "$ssh"
+          (umask 077 && printf '%s\n' "$DEPLOY_KEY" > "$ssh/key")
+          echo "github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl" \
+          > "$ssh/known_hosts"
+          export GIT_SSH_COMMAND="ssh -i $ssh/key -o IdentitiesOnly=yes -o UserKnownHostsFile=$ssh/known_hosts"
+          git push --atomic "git@github.com:$GITHUB_REPOSITORY.git" HEAD:refs/heads/main "refs/tags/$RELEASE_VERSION"
+          rm -rf "$ssh"
+      - name: Build the collection and make the release
+        run: |
+          "$RUNNER_TEMP/lint/bin/ansible-galaxy" collection build --output-path "$RUNNER_TEMP/dist"
+          python3 .github/scripts/release.py notes "$RELEASE_VERSION" > "$RUNNER_TEMP/notes.md"
+          gh release create "$RELEASE_VERSION" --verify-tag --latest --title "glodrik.platform $RELEASE_VERSION" \
+          --notes-file "$RUNNER_TEMP/notes.md" "$RUNNER_TEMP/dist/glodrik-platform-$RELEASE_VERSION.tar.gz"
+...

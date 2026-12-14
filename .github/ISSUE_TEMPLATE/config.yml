@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: 2026 René Koch
+# SPDX-License-Identifier: GPL-3.0-or-later
+---
+blank_issues_enabled: true
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/glodrik-forge/ansible-collection-glodrik.platform/security/policy
+    about: Follow the private reporting instructions for vulnerabilities.
+  - name: Installation and first configuration
+    url: https://github.com/glodrik-forge/ansible-collection-glodrik.platform#readme
+    about: See how to configure Glodrik with the modules and the role.
+...

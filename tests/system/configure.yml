@@ -1,0 +1,17 @@
+# SPDX-FileCopyrightText: 2026 René Koch
+# SPDX-License-Identifier: GPL-3.0-or-later
+---
+- name: Configure Glodrik
+  hosts: localhost
+  gather_facts: false
+  vars:
+    test_password: not-a-secret-12345
+    glodrik_configuration_organization: Collection test
+    glodrik_configuration_directories:
+      - files
+    glodrik_configuration_update_secrets: false
+    glodrik_configuration_sync: false
+    glodrik_configuration_no_log: false
+  roles:
+    - glodrik.platform.glodrik_configuration
+...

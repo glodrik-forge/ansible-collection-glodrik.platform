@@ -1,0 +1,68 @@
+# SPDX-FileCopyrightText: 2026 René Koch
+# SPDX-License-Identifier: GPL-3.0-or-later
+---
+
+- name: Create folders
+  glodrik.platform.folder:
+    organization: "{{ item['organization'] }}"
+    team: "{{ item['team'] }}"
+    path: "{{ item['path'] }}"
+    new_path: "{{ item['new_path'] | default(omit) }}"
+    glodrik_url: "{{ glodrik_configuration_url | default(omit, true) }}"
+    glodrik_token: "{{ glodrik_configuration_token | default(omit, true) }}"
+    validate_certs: "{{ glodrik_configuration_validate_certs }}"
+    ca_path: "{{ glodrik_configuration_ca_path | default(omit, true) }}"
+    timeout: "{{ glodrik_configuration_timeout }}"
+  loop: "{{ _glodrik_configuration_config['folders'] }}"
+  loop_control:
+    label: "{{ item['path'] }}"
+
+- name: Create the folders of templates
+  glodrik.platform.folder:
+    organization: "{{ item['organization'] }}"
+    team: "{{ item['team'] }}"
+    path: "{{ item['folder'] }}"
+    glodrik_url: "{{ glodrik_configuration_url | default(omit, true) }}"
+    glodrik_token: "{{ glodrik_configuration_token | default(omit, true) }}"
+    validate_certs: "{{ glodrik_configuration_validate_certs }}"
+    ca_path: "{{ glodrik_configuration_ca_path | default(omit, true) }}"
+    timeout: "{{ glodrik_configuration_timeout }}"
+  loop: "{{ _glodrik_configuration_config['templates'] | selectattr('folder', 'defined') | selectattr('folder') }}"
+  loop_control:
+    label: "{{ item['folder'] }}"
+
+- name: Create templates
+  glodrik.platform.template:
+    organization: "{{ item['organization'] }}"
+    team: "{{ item['team'] }}"
+    inventory: "{{ item['inventory'] | default(omit) }}"
+    name: "{{ item['name'] }}"
+    folder: "{{ item['folder'] | default(omit) }}"
+    new_name: "{{ item['new_name'] | default(omit) }}"
+    new_folder: "{{ item['new_folder'] | default(omit) }}"
+    description: "{{ item['description'] | default(omit) }}"
+    project: "{{ item['project'] | default(omit) }}"
+    playbook: "{{ item['playbook'] | default(omit) }}"
+    branch: "{{ item['branch'] | default(omit) }}"
+    limit: "{{ item['limit'] | default(omit) }}"
+    credential: "{{ item['credential'] | default(omit) }}"
+    vault_credentials: "{{ item['vault_credentials'] | default(omit) }}"
+    application_credentials: "{{ item['application_credentials'] | default(omit) }}"
+    execution_environment: "{{ item['execution_environment'] | default(omit) }}"
+    prompts: "{{ item['prompts'] | default(omit) }}"
+    delegate_hosts: "{{ item['delegate_hosts'] | default(omit) }}"
+    strict_scope: "{{ item['strict_scope'] | default(omit) }}"
+    allow_simultaneous: "{{ item['allow_simultaneous'] | default(omit) }}"
+    extra_vars: "{{ item['extra_vars'] | default(omit) }}"
+    survey: "{{ item['survey'] | default(omit) }}"
+    timeout_seconds: "{{ item['timeout_seconds'] | default(omit) }}"
+    glodrik_url: "{{ glodrik_configuration_url | default(omit, true) }}"
+    glodrik_token: "{{ glodrik_configuration_token | default(omit, true) }}"
+    validate_certs: "{{ glodrik_configuration_validate_certs }}"
+    ca_path: "{{ glodrik_configuration_ca_path | default(omit, true) }}"
+    timeout: "{{ glodrik_configuration_timeout }}"
+  loop: "{{ _glodrik_configuration_config['templates'] }}"
+  loop_control:
+    label: "{{ item['name'] }}"
+
+...

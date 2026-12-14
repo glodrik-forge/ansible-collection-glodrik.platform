@@ -1,0 +1,24 @@
+# SPDX-FileCopyrightText: 2026 René Koch
+# SPDX-License-Identifier: GPL-3.0-or-later
+---
+name: Ask a question
+description: Ask for help using or understanding the glodrik.platform collection.
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+      description: Tell us what you want to understand or accomplish.
+    validations:
+      required: true
+  - type: textarea
+    id: tried
+    attributes:
+      label: What you have tried
+      description: Include a short, redacted example or link to the documentation you followed.
+  - type: input
+    id: environment
+    attributes:
+      label: Relevant context
+      description: The collection, ansible-core and Glodrik versions, plus where ansible-playbook runs.
+...

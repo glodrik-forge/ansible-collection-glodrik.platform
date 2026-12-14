@@ -1,0 +1,8 @@
+# Files that can't carry license lines of their own, or don't need them. Source files always do.
+version = 1
+
+[[annotations]]
+path = ["**/*.md", ".gitignore", "renovate.json", "requirements-lint.txt", "changelogs/changelog.yaml", "roles/*/.docsible"]
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 René Koch"
+SPDX-License-Identifier = "GPL-3.0-or-later"

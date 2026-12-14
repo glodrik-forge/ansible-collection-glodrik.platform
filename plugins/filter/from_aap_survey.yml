@@ -1,0 +1,33 @@
+# SPDX-FileCopyrightText: 2026 René Koch
+# SPDX-License-Identifier: GPL-3.0-or-later
+---
+DOCUMENTATION:
+  name: from_aap_survey
+  short_description: Turn a survey of AWX into one for Glodrik
+  version_added: "1.0.0"
+  description:
+    - Turns the C(survey_spec) of a job template in AWX or Ansible Automation Platform into a survey for
+      M(glodrik.platform.template), with all questions on one page.
+    - Defaults of password questions are left out, as AWX returns them encrypted.
+  author:
+    - René Koch (@scrat14)
+  options:
+    _input:
+      description:
+        - The C(survey_spec), a dict with C(name), C(description) and C(spec).
+      type: dict
+      required: true
+
+EXAMPLES: |
+  - name: Use a survey from Ansible Automation Platform
+    glodrik.platform.template:
+      organization: Platform
+      team: Linux
+      name: Create a server
+      survey: "{{ aap_template.survey_spec | glodrik.platform.from_aap_survey }}"
+
+RETURN:
+  _value:
+    description: The survey. An empty dict if there are no questions.
+    type: dict
+...

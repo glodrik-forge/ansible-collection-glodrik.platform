@@ -1,0 +1,25 @@
+# SPDX-FileCopyrightText: 2026 René Koch
+# SPDX-License-Identifier: GPL-3.0-or-later
+---
+
+- name: Create execution environments
+  glodrik.platform.execution_environment:
+    organization: "{{ item['organization'] }}"
+    team: "{{ item['team'] | default(omit) }}"
+    name: "{{ item['name'] }}"
+    new_name: "{{ item['new_name'] | default(omit) }}"
+    new_team: "{{ item['new_team'] | default(omit) }}"
+    description: "{{ item['description'] | default(omit) }}"
+    image: "{{ item['image'] | default(omit) }}"
+    pull: "{{ item['pull'] | default(omit) }}"
+    registry_credential: "{{ item['registry_credential'] | default(omit) }}"
+    glodrik_url: "{{ glodrik_configuration_url | default(omit, true) }}"
+    glodrik_token: "{{ glodrik_configuration_token | default(omit, true) }}"
+    validate_certs: "{{ glodrik_configuration_validate_certs }}"
+    ca_path: "{{ glodrik_configuration_ca_path | default(omit, true) }}"
+    timeout: "{{ glodrik_configuration_timeout }}"
+  loop: "{{ _glodrik_configuration_config['execution_environments'] }}"
+  loop_control:
+    label: "{{ item['name'] }}"
+
+...

@@ -1,0 +1,43 @@
+# SPDX-FileCopyrightText: 2026 René Koch
+# SPDX-License-Identifier: GPL-3.0-or-later
+---
+
+- name: Configure settings
+  glodrik.platform.settings:
+    public_url: "{{ _glodrik_configuration_values['public_url'] | default(omit) }}"
+    date_format: "{{ _glodrik_configuration_values['date_format'] | default(omit) }}"
+    oidc_issuer: "{{ _glodrik_configuration_values['oidc_issuer'] | default(omit) }}"
+    oidc_client_id: "{{ _glodrik_configuration_values['oidc_client_id'] | default(omit) }}"
+    oidc_client_secret: "{{ _glodrik_configuration_values['oidc_client_secret'] | default(omit) }}"
+    oidc_name: "{{ _glodrik_configuration_values['oidc_name'] | default(omit) }}"
+    oidc_scopes: "{{ _glodrik_configuration_values['oidc_scopes'] | default(omit) }}"
+    oidc_username_claim: "{{ _glodrik_configuration_values['oidc_username_claim'] | default(omit) }}"
+    oidc_groups_claim: "{{ _glodrik_configuration_values['oidc_groups_claim'] | default(omit) }}"
+    oidc_admin_groups: "{{ _glodrik_configuration_values['oidc_admin_groups'] | default(omit) }}"
+    oidc_link_by_name: "{{ _glodrik_configuration_values['oidc_link_by_name'] | default(omit) }}"
+    oidc_ca: "{{ _glodrik_configuration_values['oidc_ca'] | default(omit) }}"
+    cert_validity_hours: "{{ _glodrik_configuration_values['cert_validity_hours'] | default(omit) }}"
+    worker_offline_seconds: "{{ _glodrik_configuration_values['worker_offline_seconds'] | default(omit) }}"
+    no_worker_timeout_seconds: "{{ _glodrik_configuration_values['no_worker_timeout_seconds'] | default(omit) }}"
+    test_run_max_mb: "{{ _glodrik_configuration_values['test_run_max_mb'] | default(omit) }}"
+    library_max_mb: "{{ _glodrik_configuration_values['library_max_mb'] | default(omit) }}"
+    event_retention_days: "{{ _glodrik_configuration_values['event_retention_days'] | default(omit) }}"
+    commit_retention_days: "{{ _glodrik_configuration_values['commit_retention_days'] | default(omit) }}"
+    mask_patterns: "{{ _glodrik_configuration_values['mask_patterns'] | default(omit) }}"
+    otlp_endpoint: "{{ _glodrik_configuration_values['otlp_endpoint'] | default(omit) }}"
+    otlp_headers: "{{ _glodrik_configuration_values['otlp_headers'] | default(omit) }}"
+    metrics_retention_15s_days: "{{ _glodrik_configuration_values['metrics_retention_15s_days'] | default(omit) }}"
+    metrics_retention_1m_days: "{{ _glodrik_configuration_values['metrics_retention_1m_days'] | default(omit) }}"
+    metrics_retention_1h_days: "{{ _glodrik_configuration_values['metrics_retention_1h_days'] | default(omit) }}"
+    update_secrets: "{{ glodrik_configuration_update_secrets }}"
+    glodrik_url: "{{ glodrik_configuration_url | default(omit, true) }}"
+    glodrik_token: "{{ glodrik_configuration_token | default(omit, true) }}"
+    validate_certs: "{{ glodrik_configuration_validate_certs }}"
+    ca_path: "{{ glodrik_configuration_ca_path | default(omit, true) }}"
+    timeout: "{{ glodrik_configuration_timeout }}"
+  vars:
+    _glodrik_configuration_values: "{{ _glodrik_configuration_config['settings'] }}"
+  no_log: "{{ glodrik_configuration_no_log }}"
+  when: _glodrik_configuration_values | length > 0
+
+...

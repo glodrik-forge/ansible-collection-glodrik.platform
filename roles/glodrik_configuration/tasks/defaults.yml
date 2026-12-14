@@ -1,0 +1,37 @@
+# SPDX-FileCopyrightText: 2026 René Koch
+# SPDX-License-Identifier: GPL-3.0-or-later
+---
+
+- name: Set defaults of organizations
+  glodrik.platform.organization:
+    name: "{{ item['name'] }}"
+    galaxy_credentials: "{{ item['galaxy_credentials'] | default(omit) }}"
+    default_credential: "{{ item['default_credential'] | default(omit) }}"
+    default_vault_credentials: "{{ item['default_vault_credentials'] | default(omit) }}"
+    default_execution_environment: "{{ item['default_execution_environment'] | default(omit) }}"
+    glodrik_url: "{{ glodrik_configuration_url | default(omit, true) }}"
+    glodrik_token: "{{ glodrik_configuration_token | default(omit, true) }}"
+    validate_certs: "{{ glodrik_configuration_validate_certs }}"
+    ca_path: "{{ glodrik_configuration_ca_path | default(omit, true) }}"
+    timeout: "{{ glodrik_configuration_timeout }}"
+  loop: "{{ _glodrik_configuration_config['organizations'] }}"
+  loop_control:
+    label: "{{ item['name'] }}"
+
+- name: Set defaults of teams
+  glodrik.platform.team:
+    organization: "{{ item['organization'] }}"
+    name: "{{ item['name'] }}"
+    default_credential: "{{ item['default_credential'] | default(omit) }}"
+    default_vault_credentials: "{{ item['default_vault_credentials'] | default(omit) }}"
+    default_execution_environment: "{{ item['default_execution_environment'] | default(omit) }}"
+    glodrik_url: "{{ glodrik_configuration_url | default(omit, true) }}"
+    glodrik_token: "{{ glodrik_configuration_token | default(omit, true) }}"
+    validate_certs: "{{ glodrik_configuration_validate_certs }}"
+    ca_path: "{{ glodrik_configuration_ca_path | default(omit, true) }}"
+    timeout: "{{ glodrik_configuration_timeout }}"
+  loop: "{{ _glodrik_configuration_config['teams'] }}"
+  loop_control:
+    label: "{{ item['name'] }}"
+
+...

@@ -1,0 +1,174 @@
+# SPDX-FileCopyrightText: 2026 René Koch
+# SPDX-License-Identifier: GPL-3.0-or-later
+---
+
+# title: Glodrik's address
+# required: false
+# description: Such as https://glodrik.example.com. Defaults to the GLODRIK_URL environment variable.
+glodrik_configuration_url: "{{ lookup('ansible.builtin.env', 'GLODRIK_URL') }}"
+
+# title: Personal API token of the user who configures Glodrik
+# required: false
+# description: Defaults to the GLODRIK_TOKEN environment variable.
+glodrik_configuration_token: "{{ lookup('ansible.builtin.env', 'GLODRIK_TOKEN') }}"
+
+# title: Check Glodrik's TLS certificate
+# required: false
+glodrik_configuration_validate_certs: true
+
+# title: PEM file with the CA certificates to trust besides the system's
+# required: false
+glodrik_configuration_ca_path: ""
+
+# title: Seconds to wait for an answer of Glodrik
+# required: false
+glodrik_configuration_timeout: 30
+
+# title: Hide the output of tasks with secrets
+# required: false
+glodrik_configuration_no_log: true
+
+# title: Organization of everything that names no other
+# required: true
+# description: Entries may have an organization of their own.
+glodrik_configuration_organization: ""
+
+# title: Team of everything that names no other
+# required: false
+# description: For a team's own repository. An entry with an empty team belongs to the organization.
+glodrik_configuration_team: ""
+
+# title: Directories with configuration files
+# required: false
+# description: All YAML files in them and below them are read. Relative paths are searched for next to the
+#   playbook. A file has the same lists as the variables below, without their prefix.
+glodrik_configuration_directories: []
+
+# title: Set secrets again that are set already
+# required: false
+# description: Glodrik never returns secrets, so tasks with a secret always report a change. With false, secrets
+#   are only set where there is none yet.
+glodrik_configuration_update_secrets: true
+
+# title: Sync new projects, inventory sources and remote sources
+# required: false
+# description: Projects need their first sync before templates can run.
+glodrik_configuration_sync: true
+
+# title: Kinds of objects to remove if they aren't in the configuration
+# required: false
+# description: Such as templates and schedules. Compares with everything the team has, or without a team the whole
+#   organization. Fails for a kind that the configuration has no entry of.
+glodrik_configuration_remove_unlisted: []
+
+# title: Settings of the whole installation
+# required: false
+# description: The options of the module settings.
+glodrik_configuration_settings: {}
+
+# title: Organizations to manage
+# required: false
+# description: The options of the module organization.
+glodrik_configuration_organizations: []
+
+# title: Teams to manage
+# required: false
+# description: The options of the module team.
+glodrik_configuration_teams: []
+
+# title: Users to manage
+# required: false
+# description: The options of the module user.
+glodrik_configuration_users: []
+
+# title: Groups of users to manage
+# required: false
+# description: The options of the module user_group.
+glodrik_configuration_user_groups: []
+
+# title: Credentials to manage
+# required: false
+# description: The options of the module credential.
+glodrik_configuration_credentials: []
+
+# title: Execution environments to manage
+# required: false
+# description: The options of the module execution_environment.
+glodrik_configuration_execution_environments: []
+
+# title: Gateways to manage
+# required: false
+# description: The options of the module gateway. A gateway that others are reached through comes before them.
+glodrik_configuration_gateways: []
+
+# title: Notifiers to manage
+# required: false
+# description: The options of the module notifier.
+glodrik_configuration_notifiers: []
+
+# title: Namespaces of the Library to manage
+# required: false
+# description: The options of the module library_namespace.
+glodrik_configuration_namespaces: []
+
+# title: Tarballs of collections and roles to publish in the Library
+# required: false
+# description: The options of the module library_publish.
+glodrik_configuration_library_files: []
+
+# title: Remote sources of the Library to manage
+# required: false
+# description: The options of the module library_remote_source.
+glodrik_configuration_remote_sources: []
+
+# title: Projects to manage
+# required: false
+# description: The options of the module project.
+glodrik_configuration_projects: []
+
+# title: Inventories to manage
+# required: false
+# description: The options of the module inventory.
+glodrik_configuration_inventories: []
+
+# title: Hosts of inventories to manage
+# required: false
+# description: The options of the module inventory_host.
+glodrik_configuration_inventory_hosts: []
+
+# title: Groups of inventories to manage
+# required: false
+# description: The options of the module inventory_group. Child groups come before their parents.
+glodrik_configuration_inventory_groups: []
+
+# title: Sources of inventories to manage
+# required: false
+# description: The options of the module inventory_source.
+glodrik_configuration_inventory_sources: []
+
+# title: Folders for templates to manage
+# required: false
+# description: The options of the module folder. Folders of templates are created without being listed.
+glodrik_configuration_folders: []
+
+# title: Templates to manage
+# required: false
+# description: The options of the module template.
+glodrik_configuration_templates: []
+
+# title: Schedules to manage
+# required: false
+# description: The options of the module schedule.
+glodrik_configuration_schedules: []
+
+# title: What notifiers notify about
+# required: false
+# description: The options of the module notification_subscription.
+glodrik_configuration_notification_subscriptions: []
+
+# title: Roles of users and groups, and what teams share
+# required: false
+# description: The options of the module grant.
+glodrik_configuration_grants: []
+
+...

@@ -1,0 +1,28 @@
+# SPDX-FileCopyrightText: 2026 René Koch
+# SPDX-License-Identifier: GPL-3.0-or-later
+---
+- name: Export the configuration and apply it again
+  hosts: localhost
+  gather_facts: false
+  vars:
+    glodrik_configuration_organization: Collection test
+    glodrik_configuration_directories:
+      - "{{ test_directory }}"
+    glodrik_configuration_update_secrets: false
+    glodrik_configuration_sync: false
+    glodrik_configuration_no_log: false
+  pre_tasks:
+    - name: Export
+      glodrik.platform.export:
+        organization: Collection test
+      register: test_export
+
+    - name: Write the export
+      ansible.builtin.copy:
+        content: "{{ test_export['config'] | to_nice_yaml(indent=2, sort_keys=false) }}"
+        dest: "{{ test_directory }}/export.yml"
+        mode: "0600"
+      changed_when: false
+  roles:
+    - glodrik.platform.glodrik_configuration
+...

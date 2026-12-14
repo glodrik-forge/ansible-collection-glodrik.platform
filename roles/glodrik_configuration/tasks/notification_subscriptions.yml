@@ -1,0 +1,22 @@
+# SPDX-FileCopyrightText: 2026 René Koch
+# SPDX-License-Identifier: GPL-3.0-or-later
+---
+
+- name: Attach notifiers
+  glodrik.platform.notification_subscription:
+    organization: "{{ item['organization'] }}"
+    notifier: "{{ item['notifier'] }}"
+    scope_type: "{{ item['scope_type'] | default(omit) }}"
+    scope_name: "{{ item['scope_name'] | default(omit) }}"
+    scope_team: "{{ item['scope_team'] | default(omit) }}"
+    events: "{{ item['events'] | default(omit) }}"
+    glodrik_url: "{{ glodrik_configuration_url | default(omit, true) }}"
+    glodrik_token: "{{ glodrik_configuration_token | default(omit, true) }}"
+    validate_certs: "{{ glodrik_configuration_validate_certs }}"
+    ca_path: "{{ glodrik_configuration_ca_path | default(omit, true) }}"
+    timeout: "{{ glodrik_configuration_timeout }}"
+  loop: "{{ _glodrik_configuration_config['notification_subscriptions'] }}"
+  loop_control:
+    label: "{{ item['notifier'] }}"
+
+...

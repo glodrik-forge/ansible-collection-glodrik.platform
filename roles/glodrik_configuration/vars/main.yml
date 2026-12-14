@@ -1,0 +1,31 @@
+# SPDX-FileCopyrightText: 2026 René Koch
+# SPDX-License-Identifier: GPL-3.0-or-later
+---
+
+# title: The variables' values, as the files in the directories have them
+# required: false
+glodrik_configuration_lists:
+  settings: "{{ glodrik_configuration_settings }}"
+  organizations: "{{ glodrik_configuration_organizations }}"
+  users: "{{ glodrik_configuration_users }}"
+  teams: "{{ glodrik_configuration_teams }}"
+  user_groups: "{{ glodrik_configuration_user_groups }}"
+  credentials: "{{ glodrik_configuration_credentials }}"
+  execution_environments: "{{ glodrik_configuration_execution_environments }}"
+  gateways: "{{ glodrik_configuration_gateways }}"
+  notifiers: "{{ glodrik_configuration_notifiers }}"
+  namespaces: "{{ glodrik_configuration_namespaces }}"
+  library_files: "{{ glodrik_configuration_library_files }}"
+  remote_sources: "{{ glodrik_configuration_remote_sources }}"
+  projects: "{{ glodrik_configuration_projects }}"
+  inventories: "{{ glodrik_configuration_inventories }}"
+  inventory_hosts: "{{ glodrik_configuration_inventory_hosts }}"
+  inventory_groups: "{{ glodrik_configuration_inventory_groups }}"
+  inventory_sources: "{{ glodrik_configuration_inventory_sources }}"
+  folders: "{{ glodrik_configuration_folders }}"
+  templates: "{{ glodrik_configuration_templates }}"
+  schedules: "{{ glodrik_configuration_schedules }}"
+  notification_subscriptions: "{{ glodrik_configuration_notification_subscriptions }}"
+  grants: "{{ glodrik_configuration_grants }}"
+
+...

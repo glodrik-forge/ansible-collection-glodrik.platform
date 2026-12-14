@@ -1,0 +1,32 @@
+# SPDX-FileCopyrightText: 2026 René Koch
+# SPDX-License-Identifier: GPL-3.0-or-later
+---
+
+- name: Create notifiers
+  glodrik.platform.notifier:
+    organization: "{{ item['organization'] }}"
+    team: "{{ item['team'] | default(omit) }}"
+    name: "{{ item['name'] }}"
+    new_name: "{{ item['new_name'] | default(omit) }}"
+    new_team: "{{ item['new_team'] | default(omit) }}"
+    update_secrets: "{{ item['update_secrets'] | default(glodrik_configuration_update_secrets) }}"
+    description: "{{ item['description'] | default(omit) }}"
+    kind: "{{ item['kind'] | default(omit) }}"
+    credential: "{{ item['credential'] | default(omit) }}"
+    sender: "{{ item['sender'] | default(omit) }}"
+    recipients: "{{ item['recipients'] | default(omit) }}"
+    notify_launcher: "{{ item['notify_launcher'] | default(omit) }}"
+    webhook_url: "{{ item['webhook_url'] | default(omit) }}"
+    timezone: "{{ item['timezone'] | default(omit) }}"
+    include_output: "{{ item['include_output'] | default(omit) }}"
+    glodrik_url: "{{ glodrik_configuration_url | default(omit, true) }}"
+    glodrik_token: "{{ glodrik_configuration_token | default(omit, true) }}"
+    validate_certs: "{{ glodrik_configuration_validate_certs }}"
+    ca_path: "{{ glodrik_configuration_ca_path | default(omit, true) }}"
+    timeout: "{{ glodrik_configuration_timeout }}"
+  loop: "{{ _glodrik_configuration_config['notifiers'] }}"
+  loop_control:
+    label: "{{ item['name'] }}"
+  no_log: "{{ glodrik_configuration_no_log }}"
+
+...

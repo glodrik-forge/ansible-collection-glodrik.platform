@@ -1,0 +1,58 @@
+# SPDX-FileCopyrightText: 2026 René Koch
+# SPDX-License-Identifier: GPL-3.0-or-later
+---
+
+- name: Create projects
+  glodrik.platform.project:
+    organization: "{{ item['organization'] }}"
+    team: "{{ item['team'] | default(omit) }}"
+    name: "{{ item['name'] }}"
+    path: "{{ item['path'] | default(omit) }}"
+    new_name: "{{ item['new_name'] | default(omit) }}"
+    new_team: "{{ item['new_team'] | default(omit) }}"
+    description: "{{ item['description'] | default(omit) }}"
+    kind: "{{ item['kind'] | default(omit) }}"
+    url: "{{ item['url'] | default(omit) }}"
+    branch: "{{ item['branch'] | default(omit) }}"
+    credential: "{{ item['credential'] | default(omit) }}"
+    update_on_launch: "{{ item['update_on_launch'] | default(omit) }}"
+    update_cache_seconds: "{{ item['update_cache_seconds'] | default(omit) }}"
+    allow_branch_override: "{{ item['allow_branch_override'] | default(omit) }}"
+    sync_on_push: "{{ item['sync_on_push'] | default(omit) }}"
+    track_submodules: "{{ item['track_submodules'] | default(omit) }}"
+    lfs: "{{ item['lfs'] | default(omit) }}"
+    skip_tls_verify: "{{ item['skip_tls_verify'] | default(omit) }}"
+    proxy_direct: "{{ item['proxy_direct'] | default(omit) }}"
+    proxy_credential: "{{ item['proxy_credential'] | default(omit) }}"
+    ca_credential: "{{ item['ca_credential'] | default(omit) }}"
+    sync_timeout_seconds: "{{ item['sync_timeout_seconds'] | default(omit) }}"
+    install_requirements: "{{ item['install_requirements'] | default(omit) }}"
+    glodrik_url: "{{ glodrik_configuration_url | default(omit, true) }}"
+    glodrik_token: "{{ glodrik_configuration_token | default(omit, true) }}"
+    validate_certs: "{{ glodrik_configuration_validate_certs }}"
+    ca_path: "{{ glodrik_configuration_ca_path | default(omit, true) }}"
+    timeout: "{{ glodrik_configuration_timeout }}"
+  register: _glodrik_configuration_projects
+  loop: "{{ _glodrik_configuration_config['projects'] }}"
+  loop_control:
+    label: "{{ item['name'] }}"
+
+- name: Sync new projects
+  glodrik.platform.sync:
+    organization: "{{ item['item']['organization'] }}"
+    team: "{{ item['item']['team'] | default(omit) }}"
+    project: "{{ item['item']['name'] }}"
+    glodrik_url: "{{ glodrik_configuration_url | default(omit, true) }}"
+    glodrik_token: "{{ glodrik_configuration_token | default(omit, true) }}"
+    validate_certs: "{{ glodrik_configuration_validate_certs }}"
+    ca_path: "{{ glodrik_configuration_ca_path | default(omit, true) }}"
+    timeout: "{{ glodrik_configuration_timeout }}"
+  loop: "{{ _glodrik_configuration_projects['results'] }}"
+  loop_control:
+    label: "{{ item['item']['name'] }}"
+  when:
+    - item['item']['kind'] | default('git') == 'git'
+    - glodrik_configuration_sync | bool
+    - not item['object']['synced_at'] | default(false)
+
+...

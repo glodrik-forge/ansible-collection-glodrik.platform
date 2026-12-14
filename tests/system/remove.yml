@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 René Koch
+# SPDX-License-Identifier: GPL-3.0-or-later
+---
+- name: Remove everything
+  hosts: localhost
+  gather_facts: false
+  vars:
+    test_password: not-a-secret-12345
+    test_config: "{{ lookup('glodrik.platform.config', 'files', organization='Collection test') }}"
+    glodrik_configuration_organization: Collection test
+    glodrik_configuration_no_log: false
+  pre_tasks:
+    - name: Look for the organization
+      glodrik.platform.object_info:
+        kind: organization
+        name: Collection test
+      register: test_organization
+
+    - name: Clear the organization's defaults
+      glodrik.platform.organization:
+        name: Collection test
+        galaxy_credentials: []
+        default_credential: ""
+        default_execution_environment: ""
+      when: test_organization['objects'] | length > 0
+
+    - name: Clear the team's defaults
+      glodrik.platform.team:
+        organization: Collection test
+        name: Linux
+        default_credential: ""
+      when: test_organization['objects'] | length > 0
+
+    - name: Mark everything as absent
+      ansible.builtin.set_fact:
+        "glodrik_configuration_{{ item }}": "{{ test_config[item] | map('combine', {'state': 'absent'}) }}"
+      loop: "{{ test_config | dict2items | map(attribute='key') | difference(['absent', 'settings']) }}"
+  roles:
+    - glodrik.platform.glodrik_configuration
+...

@@ -1,0 +1,54 @@
+# SPDX-FileCopyrightText: 2026 René Koch
+# SPDX-License-Identifier: GPL-3.0-or-later
+---
+name: Bug report
+description: Report something that is not working in the glodrik.platform collection.
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        Search
+        [existing issues](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/issues?q=is%3Aissue)
+        before opening a new one. Remove API tokens, passwords, private URLs, and sensitive Ansible output
+        before posting.
+  - type: input
+    id: collection_version
+    attributes:
+      label: Collection version
+      description: Use the glodrik.platform entry from ansible-galaxy collection list if available.
+  - type: input
+    id: ansible_version
+    attributes:
+      label: ansible-core version
+      description: Use the ansible-core version from ansible --version if available.
+  - type: input
+    id: glodrik_version
+    attributes:
+      label: Glodrik version
+      description: Use Glodrik's release version or image tag if known.
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include the shortest set of steps that shows the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: Include the exact error message if one appeared.
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Logs, screenshots, or other details
+      description: Add relevant environment details or attach a small, redacted example.
+...
