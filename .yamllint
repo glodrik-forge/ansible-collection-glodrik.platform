@@ -7,6 +7,7 @@ extends: default
 
 ignore:
   - changelogs/changelog.yaml  # written by antsibull-changelog
+  - changelogs/.plugin-cache.yaml  # the same
   - .ansible/
   - tests/output/
   - .venv/
