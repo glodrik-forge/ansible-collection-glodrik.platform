@@ -1,0 +1,7 @@
+# SPDX-FileCopyrightText: 2026 René Koch
+# SPDX-License-Identifier: GPL-3.0-or-later
+---
+# For ansible-test: the modules need Python 3.9 or later.
+modules:
+  python_requires: ">=3.9"
+...

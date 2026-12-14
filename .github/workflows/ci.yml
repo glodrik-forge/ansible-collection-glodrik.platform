@@ -119,7 +119,6 @@ jobs:
         include:
           - ansible: "2.16"  # the one in Ansible Automation Platform; it needs an older Python
             python: "3.12"
-            skip: --skip-test future-import-boilerplate --skip-test metaclass-boilerplate  # for Python 2
     defaults:
       run:
         shell: bash
@@ -140,11 +139,7 @@ jobs:
           test "$ANSIBLE" = devel || source="ansible-core~=$ANSIBLE.0"
           pip install --quiet "$source"
       - name: ansible-test sanity
-        env:
-          SKIP: ${{ matrix.skip }}
-        run: |
-          read -ra skip <<< "$SKIP"
-          ansible-test sanity --docker default --color "${skip[@]}"
+        run: ansible-test sanity --docker default --color
       - name: ansible-test units
         run: ansible-test units --docker default --color
 
