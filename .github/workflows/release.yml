@@ -3,6 +3,8 @@
 ---
 # A release, run by hand with RELEASE_VERSION: waits for an approval (environment "release"), writes the version and
 # the changelog, commits and tags them, builds the collection and makes the GitHub release with it.
+# Then the same tarball goes to galaxy.ansible.com, in a job of its own: if only that fails, run the failed job again.
+# Its token (secret GALAXY_TOKEN) is in the environment "galaxy", which only main can use and needs no second approval.
 # The release commit goes to main with the environment's deploy key (secret DEPLOY_KEY), which main's ruleset lets
 # bypass the pull request and checks; the workflow's own token can't.
 name: Release
@@ -83,4 +85,48 @@ jobs:
           python3 .github/scripts/release.py notes "$RELEASE_VERSION" > "$RUNNER_TEMP/notes.md"
           gh release create "$RELEASE_VERSION" --verify-tag --latest --title "glodrik.platform $RELEASE_VERSION" \
           --notes-file "$RUNNER_TEMP/notes.md" "$RUNNER_TEMP/dist/glodrik-platform-$RELEASE_VERSION.tar.gz"
+
+  galaxy:
+    name: Publish to Ansible Galaxy
+    needs: release
+    runs-on: ubuntu-26.04
+    environment:
+      name: galaxy
+      url: https://galaxy.ansible.com/ui/repo/published/glodrik/platform/
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    defaults:
+      run:
+        shell: bash
+    env:
+      RELEASE_VERSION: ${{ inputs.RELEASE_VERSION }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+          ref: refs/tags/${{ inputs.RELEASE_VERSION }}
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.15"
+      - name: Install ansible-galaxy
+        run: |
+          python -m venv "$RUNNER_TEMP/lint"
+          "$RUNNER_TEMP/lint/bin/pip" install --quiet --require-hashes -r requirements-lint.txt
+      - name: Get the release's tarball
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          gh release download "$RELEASE_VERSION" --dir "$RUNNER_TEMP/dist"
+          --pattern "glodrik-platform-$RELEASE_VERSION.tar.gz"
+      - name: Publish it and wait for the import
+        env:
+          ANSIBLE_GALAXY_SERVER_LIST: galaxy
+          ANSIBLE_GALAXY_SERVER_GALAXY_URL: https://galaxy.ansible.com/
+          ANSIBLE_GALAXY_SERVER_GALAXY_TOKEN: ${{ secrets.GALAXY_TOKEN }}
+        run: |
+          test -n "$ANSIBLE_GALAXY_SERVER_GALAXY_TOKEN" \
+          || { echo "::error::The environment galaxy lacks GALAXY_TOKEN."; exit 1; }
+          "$RUNNER_TEMP/lint/bin/ansible-galaxy" collection publish --import-timeout 600 \
+          "$RUNNER_TEMP/dist/glodrik-platform-$RELEASE_VERSION.tar.gz"
 ...
