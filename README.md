@@ -14,12 +14,17 @@ packages or Ansible collections to install.
 
 ## :wrench: Install
 
-Replace `<release-tag>` with a tag from
-[GitHub Releases](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/releases).
+Install it from [Ansible Galaxy](https://galaxy.ansible.com/ui/repo/published/glodrik/platform/):
 
 ```sh
-ansible-galaxy collection install \
-  'git+https://github.com/glodrik-forge/ansible-collection-glodrik.platform.git,<release-tag>'
+ansible-galaxy collection install glodrik.platform
+```
+
+Or add it to your `requirements.yml` and run `ansible-galaxy collection install -r requirements.yml`:
+
+```yaml
+collections:
+  - name: glodrik.platform
 ```
 
 ## :rocket: Configure a team from its repository
@@ -147,7 +152,8 @@ Each kind has a tag: `ansible-playbook configure_glodrik.yml --tags templates,sc
 and teams), `library`, `remote_sources`, `projects`, `inventories`, `templates`, `schedules`,
 `notification_subscriptions`, `grants` and `remove`.
 
-All variables are in the [role's documentation](roles/glodrik_configuration/README.md).
+All variables are in the
+[role's documentation](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/README.md).
 
 ## :package: Modules
 
@@ -255,7 +261,10 @@ This collection is written with AI. Human authors decide what is built, and revi
 ## :handshake: Contributing and license
 
 Use the [issue chooser](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/issues/new/choose) to ask a
-question or report a problem. See [Contributing](CONTRIBUTING.md) to make changes and [Security](SECURITY.md) for private
-vulnerability reporting.
+question or report a problem. See
+[Contributing](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/CONTRIBUTING.md) to make
+changes and [Security](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/SECURITY.md) for
+private vulnerability reporting.
 
-This collection is licensed under the [GNU General Public License v3.0 or later](LICENSE).
+This collection is licensed under the
+[GNU General Public License v3.0 or later](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/LICENSE).
