@@ -13,6 +13,7 @@ Configures Glodrik as code, from variables and from files in git repositories
 | Role information                | Value           |
 |--------------------- |-----------------|
 | Last dev update      | 2026-12-14 |
+| Last release         | 2026-12-14 |
 | README update        | 2026-12-14 |
 | Version              | 1.0.0 |
 | Category             | Ansible |

@@ -1,5 +1,0 @@
-# SPDX-FileCopyrightText: 2026 René Koch
-# SPDX-License-Identifier: GPL-3.0-or-later
----
-release_summary: The first version - modules, plugins and a role that configure Glodrik as code.
-...

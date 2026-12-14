@@ -1,4 +1,127 @@
----
 ancestor: null
-releases: {}
-...
+releases:
+  1.0.0:
+    changes:
+      release_summary: The first version - modules, plugins and a role that configure
+        Glodrik as code.
+    fragments:
+    - first-version.yml
+    modules:
+    - description: Manage personal API tokens.
+      name: api_token
+      namespace: ''
+    - description: Manage credentials.
+      name: credential
+      namespace: ''
+    - description: Manage execution environments.
+      name: execution_environment
+      namespace: ''
+    - description: Export the configuration of an organization or a team.
+      name: export
+      namespace: ''
+    - description: Manage folders for templates.
+      name: folder
+      namespace: ''
+    - description: Manage gateways.
+      name: gateway
+      namespace: ''
+    - description: Manage roles of users, groups and teams.
+      name: grant
+      namespace: ''
+    - description: Manage inventories.
+      name: inventory
+      namespace: ''
+    - description: Manage groups of an inventory.
+      name: inventory_group
+      namespace: ''
+    - description: Manage hosts of an inventory.
+      name: inventory_host
+      namespace: ''
+    - description: Manage sources of an inventory.
+      name: inventory_source
+      namespace: ''
+    - description: Cancel a job.
+      name: job_cancel
+      namespace: ''
+    - description: Launch a template.
+      name: job_launch
+      namespace: ''
+    - description: Wait for a job.
+      name: job_wait
+      namespace: ''
+    - description: Manage collections and roles in the Library.
+      name: library_collection
+      namespace: ''
+    - description: Manage namespaces of the Library.
+      name: library_namespace
+      namespace: ''
+    - description: Publish a collection or a role in the Library.
+      name: library_publish
+      namespace: ''
+    - description: Manage remote sources of the Library.
+      name: library_remote_source
+      namespace: ''
+    - description: Manage what a notifier notifies about.
+      name: notification_subscription
+      namespace: ''
+    - description: Manage notifiers.
+      name: notifier
+      namespace: ''
+    - description: Get information about objects.
+      name: object_info
+      namespace: ''
+    - description: Manage organizations.
+      name: organization
+      namespace: ''
+    - description: Manage projects.
+      name: project
+      namespace: ''
+    - description: Manage reporting tokens.
+      name: report_token
+      namespace: ''
+    - description: Manage schedules.
+      name: schedule
+      namespace: ''
+    - description: Manage Glodrik's settings.
+      name: settings
+      namespace: ''
+    - description: Sync a project, an inventory source or a remote source.
+      name: sync
+      namespace: ''
+    - description: Manage teams.
+      name: team
+      namespace: ''
+    - description: Manage templates.
+      name: template
+      namespace: ''
+    - description: Manage users.
+      name: user
+      namespace: ''
+    - description: Manage groups of users.
+      name: user_group
+      namespace: ''
+    - description: Manage the webhook secrets of a project.
+      name: webhook_secret
+      namespace: ''
+    - description: Manage workers.
+      name: worker
+      namespace: ''
+    plugins:
+      filter:
+      - description: Turn a survey of AWX into one for Glodrik.
+        name: from_aap_survey
+        namespace: null
+      - description: Turn a schedule's rrule into a rule for Glodrik.
+        name: from_rrule
+        namespace: null
+      - description: Find what to remove from Glodrik.
+        name: unlisted
+        namespace: null
+      lookup:
+      - description: Read from Glodrik's API.
+        name: api
+        namespace: null
+      - description: Read Glodrik's configuration from directories.
+        name: config
+        namespace: null
+    release_date: '2026-12-14'

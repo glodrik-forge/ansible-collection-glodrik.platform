@@ -1,0 +1,210 @@
+objects:
+  role:
+    glodrik_configuration:
+      description: Validation of role glodrik_configuration
+      name: glodrik_configuration
+      version_added: null
+plugins:
+  become: {}
+  cache: {}
+  callback: {}
+  cliconf: {}
+  connection: {}
+  eda_event_filter: {}
+  eda_event_source: {}
+  filter:
+    from_aap_survey:
+      description: Turn a survey of AWX into one for Glodrik
+      name: from_aap_survey
+      version_added: 1.0.0
+    from_rrule:
+      description: Turn a schedule's rrule into a rule for Glodrik
+      name: from_rrule
+      version_added: 1.0.0
+    unlisted:
+      description: Find what to remove from Glodrik
+      name: unlisted
+      version_added: 1.0.0
+  httpapi: {}
+  inventory: {}
+  lookup:
+    api:
+      description: Read from Glodrik's API
+      name: api
+      version_added: 1.0.0
+    config:
+      description: Read Glodrik's configuration from directories
+      name: config
+      version_added: 1.0.0
+  module:
+    api_token:
+      description: Manage personal API tokens
+      name: api_token
+      namespace: ''
+      version_added: 1.0.0
+    credential:
+      description: Manage credentials
+      name: credential
+      namespace: ''
+      version_added: 1.0.0
+    execution_environment:
+      description: Manage execution environments
+      name: execution_environment
+      namespace: ''
+      version_added: 1.0.0
+    export:
+      description: Export the configuration of an organization or a team
+      name: export
+      namespace: ''
+      version_added: 1.0.0
+    folder:
+      description: Manage folders for templates
+      name: folder
+      namespace: ''
+      version_added: 1.0.0
+    gateway:
+      description: Manage gateways
+      name: gateway
+      namespace: ''
+      version_added: 1.0.0
+    grant:
+      description: Manage roles of users, groups and teams
+      name: grant
+      namespace: ''
+      version_added: 1.0.0
+    inventory:
+      description: Manage inventories
+      name: inventory
+      namespace: ''
+      version_added: 1.0.0
+    inventory_group:
+      description: Manage groups of an inventory
+      name: inventory_group
+      namespace: ''
+      version_added: 1.0.0
+    inventory_host:
+      description: Manage hosts of an inventory
+      name: inventory_host
+      namespace: ''
+      version_added: 1.0.0
+    inventory_source:
+      description: Manage sources of an inventory
+      name: inventory_source
+      namespace: ''
+      version_added: 1.0.0
+    job_cancel:
+      description: Cancel a job
+      name: job_cancel
+      namespace: ''
+      version_added: 1.0.0
+    job_launch:
+      description: Launch a template
+      name: job_launch
+      namespace: ''
+      version_added: 1.0.0
+    job_wait:
+      description: Wait for a job
+      name: job_wait
+      namespace: ''
+      version_added: 1.0.0
+    library_collection:
+      description: Manage collections and roles in the Library
+      name: library_collection
+      namespace: ''
+      version_added: 1.0.0
+    library_namespace:
+      description: Manage namespaces of the Library
+      name: library_namespace
+      namespace: ''
+      version_added: 1.0.0
+    library_publish:
+      description: Publish a collection or a role in the Library
+      name: library_publish
+      namespace: ''
+      version_added: 1.0.0
+    library_remote_source:
+      description: Manage remote sources of the Library
+      name: library_remote_source
+      namespace: ''
+      version_added: 1.0.0
+    notification_subscription:
+      description: Manage what a notifier notifies about
+      name: notification_subscription
+      namespace: ''
+      version_added: 1.0.0
+    notifier:
+      description: Manage notifiers
+      name: notifier
+      namespace: ''
+      version_added: 1.0.0
+    object_info:
+      description: Get information about objects
+      name: object_info
+      namespace: ''
+      version_added: 1.0.0
+    organization:
+      description: Manage organizations
+      name: organization
+      namespace: ''
+      version_added: 1.0.0
+    project:
+      description: Manage projects
+      name: project
+      namespace: ''
+      version_added: 1.0.0
+    report_token:
+      description: Manage reporting tokens
+      name: report_token
+      namespace: ''
+      version_added: 1.0.0
+    schedule:
+      description: Manage schedules
+      name: schedule
+      namespace: ''
+      version_added: 1.0.0
+    settings:
+      description: Manage Glodrik's settings
+      name: settings
+      namespace: ''
+      version_added: 1.0.0
+    sync:
+      description: Sync a project, an inventory source or a remote source
+      name: sync
+      namespace: ''
+      version_added: 1.0.0
+    team:
+      description: Manage teams
+      name: team
+      namespace: ''
+      version_added: 1.0.0
+    template:
+      description: Manage templates
+      name: template
+      namespace: ''
+      version_added: 1.0.0
+    user:
+      description: Manage users
+      name: user
+      namespace: ''
+      version_added: 1.0.0
+    user_group:
+      description: Manage groups of users
+      name: user_group
+      namespace: ''
+      version_added: 1.0.0
+    webhook_secret:
+      description: Manage the webhook secrets of a project
+      name: webhook_secret
+      namespace: ''
+      version_added: 1.0.0
+    worker:
+      description: Manage workers
+      name: worker
+      namespace: ''
+      version_added: 1.0.0
+  netconf: {}
+  shell: {}
+  strategy: {}
+  test: {}
+  vars: {}
+version: 1.0.0
