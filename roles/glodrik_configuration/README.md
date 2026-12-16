@@ -12,9 +12,9 @@ Configures Glodrik as code, from variables and from files in git repositories
 
 | Role information                | Value           |
 |--------------------- |-----------------|
-| Last dev update      | 2026-12-14 |
+| Last dev update      | 2026-12-16 |
 | Last release         | 2026-12-14 |
-| README update        | 2026-12-14 |
+| README update        | 2026-12-16 |
 | Version              | 1.0.0 |
 | Category             | Ansible |
 | Sub category         | Configuration |
@@ -446,7 +446,7 @@ Available variables are listed below, along with default values.
 <br>
 <b>glodrik_configuration_execution_environments:</b> The options of the module execution_environment.
 <br>
-<b>glodrik_configuration_gateways:</b> The options of the module gateway. A gateway that others are reached through comes before them.
+<b>glodrik_configuration_gateways:</b> The options of the module gateway. Members and gateways others are reached through come first.
 <br>
 <b>glodrik_configuration_notifiers:</b> The options of the module notifier.
 <br>

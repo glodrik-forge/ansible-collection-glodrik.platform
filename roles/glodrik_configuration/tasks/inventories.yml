@@ -11,6 +11,7 @@
     new_team: "{{ item['new_team'] | default(omit) }}"
     description: "{{ item['description'] | default(omit) }}"
     variables: "{{ item['variables'] | default(omit) }}"
+    gateway: "{{ item['gateway'] | default(omit) }}"
     glodrik_url: "{{ glodrik_configuration_url | default(omit, true) }}"
     glodrik_token: "{{ glodrik_configuration_token | default(omit, true) }}"
     validate_certs: "{{ glodrik_configuration_validate_certs }}"

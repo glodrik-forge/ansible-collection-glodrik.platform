@@ -134,11 +134,13 @@ class Export:
         return out
 
     def gateways(self):
-        """Those that others are reached through come first."""
+        """Those that others are reached through, and a group's members, come first."""
         todo = {x["id"]: x for x in self.mine("gateway")}
         done = []
         while todo:
-            ready = [x for x in todo.values() if x["via_id"] not in todo] or list(todo.values())
+            ready = [
+                x for x in todo.values() if x["via_id"] not in todo and not set(x.get("member_ids") or []) & todo.keys()
+            ] or list(todo.values())
             for x in ready:
                 done.append(x)
                 del todo[x["id"]]
