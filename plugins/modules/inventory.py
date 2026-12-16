@@ -25,6 +25,12 @@ options:
     description:
       - Its own variables. They replace all it has. Connection settings that Glodrik manages can't be in it.
     type: dict
+  gateway:
+    description:
+      - >-
+        The name of the gateway or gateway group for hosts that get none from themselves or their groups. An empty
+        text removes it.
+    type: str
   state:
     description:
       - Whether it should exist.
@@ -77,6 +83,7 @@ def main():
             **OWNER,
             "description": {"type": "str"},
             "variables": {"type": "dict"},
+            "gateway": {"type": "str"},
             "state": {"type": "str", "default": "present", "choices": ["present", "absent"]},
         },
     )

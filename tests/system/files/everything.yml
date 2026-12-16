@@ -72,6 +72,14 @@ gateways:
   - name: inner
     address: inner.example.com
     via: outer
+  - name: outer2
+    address: outer2.example.com
+  - name: outers
+    kind: group
+    members: [outer, outer2]
+  - name: deep
+    address: deep.example.com
+    via: outers
 notifiers:
   - name: Mail
     kind: email
@@ -101,6 +109,7 @@ remote_sources:
 inventories:
   - name: Servers
     team: Linux
+    gateway: outers
     variables:
       ntp:
         servers: [ntp1.example.com, ntp2.example.com]

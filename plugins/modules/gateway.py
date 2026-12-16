@@ -10,22 +10,39 @@ module: gateway
 short_description: Manage gateways
 version_added: "1.0.0"
 description:
-  - Creates, changes and removes gateways (jump hosts) in Glodrik.
+  - Creates, changes and removes gateways (jump hosts) and gateway groups in Glodrik.
+  - >-
+    A gateway group has gateways as members and is used like a gateway. Each job gets one member its worker reaches,
+    the one with the fewest running jobs.
 author:
   - René Koch (@scrat14)
 options:
+  kind:
+    description:
+      - V(gateway) for a gateway, V(group) for a gateway group. It can't change later.
+      - Glodrik takes V(gateway) for a new one.
+    type: str
+    choices:
+      - gateway
+      - group
   address:
     description:
-      - Its host name or IP address. Needed for a new gateway.
+      - Its host name or IP address. Needed for a new gateway, not for a group.
     type: str
   port:
     description:
-      - Its SSH port. Glodrik takes 2222 for a new gateway.
+      - Its SSH port. Glodrik takes 2222 for a new gateway. Not for a group.
     type: int
   via:
     description:
-      - The name of the gateway it's reached through. An empty text removes it.
+      - The name of the gateway or gateway group it's reached through. An empty text removes it. Not for a group.
     type: str
+  members:
+    description:
+      - The names of a group's gateways, in its organization. They replace all it has. Needed for a new group.
+      - Groups can't be members.
+    type: list
+    elements: str
   state:
     description:
       - Whether it should exist.
@@ -50,6 +67,15 @@ EXAMPLES = r"""
     organization: Platform
     name: DMZ
     address: gateway.dmz.example.com
+
+- name: Two gateways into the DMZ that share its hosts
+  glodrik.platform.gateway:
+    organization: Platform
+    name: DMZ pool
+    kind: group
+    members:
+      - DMZ
+      - DMZ 2
 """
 
 RETURN = r"""
@@ -67,16 +93,22 @@ from ansible_collections.glodrik.platform.plugins.module_utils.module import OWN
 
 
 def work(module):
-    return module.manage_owned("gateway", lambda existing, wanted, secrets: module.need(existing, "address"))
+    def prepare(existing, wanted, secrets):
+        group = (existing or {}).get("kind", module.params["kind"]) == "group"
+        module.need(existing, "members" if group else "address")
+
+    return module.manage_owned("gateway", prepare)
 
 
 def main():
     module = GlodrikModule(
         argument_spec={
             **OWNER,
+            "kind": {"type": "str", "choices": ["gateway", "group"]},
             "address": {"type": "str"},
             "port": {"type": "int"},
             "via": {"type": "str"},
+            "members": {"type": "list", "elements": "str"},
             "state": {"type": "str", "default": "present", "choices": ["present", "absent"]},
         },
     )

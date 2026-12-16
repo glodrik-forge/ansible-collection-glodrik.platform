@@ -110,9 +110,11 @@ FIELDS = {
         "client_certificate": Field(secret=True, flag="has_client_certificate"),
     },
     "gateway": {
+        "kind": Field(default="gateway", fixed=True),
         "address": Field(),
         "port": Field(default=2222),
         "via": Field("via_id", ref="gateway"),
+        "members": Field("member_ids", ref="gateway", many=True),
     },
     "execution_environment": {
         "description": Field(default=""),
@@ -143,6 +145,7 @@ FIELDS = {
     "inventory": {
         "description": Field(default=""),
         "variables": Field("vars"),
+        "gateway": Field("gateway_id", ref="gateway"),
     },
     "inventory_source": {
         "description": Field(default=""),
