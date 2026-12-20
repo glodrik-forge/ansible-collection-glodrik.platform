@@ -2,12 +2,24 @@
 
 **Topics**
 
+- <a href="#v1-1-0">v1\.1\.0</a>
+    - <a href="#minor-changes">Minor Changes</a>
 - <a href="#v1-0-0">v1\.0\.0</a>
     - <a href="#release-summary">Release Summary</a>
     - <a href="#new-plugins">New Plugins</a>
         - <a href="#filter">Filter</a>
         - <a href="#lookup">Lookup</a>
     - <a href="#new-modules">New Modules</a>
+
+<a id="v1-1-0"></a>
+## v1\.1\.0
+
+<a id="minor-changes"></a>
+### Minor Changes
+
+* gateway \- new options <code>kind</code> and <code>members</code> for gateway groups \(needs Glodrik 0\.2\.2 or later\)\.
+* glodrik\_configuration \- gateways take <code>kind</code> and <code>members</code>\, inventories <code>gateway</code>\; the export writes them\.
+* inventory \- new option <code>gateway</code>\, for hosts that get none from themselves or their groups \(needs Glodrik 0\.2\.2 or later\)\.
 
 <a id="v1-0-0"></a>
 ## v1\.0\.0

@@ -125,3 +125,15 @@ releases:
         name: config
         namespace: null
     release_date: '2026-12-14'
+  1.1.0:
+    changes:
+      minor_changes:
+      - gateway - new options ``kind`` and ``members`` for gateway groups (needs Glodrik
+        0.2.2 or later).
+      - glodrik_configuration - gateways take ``kind`` and ``members``, inventories
+        ``gateway``; the export writes them.
+      - inventory - new option ``gateway``, for hosts that get none from themselves
+        or their groups (needs Glodrik 0.2.2 or later).
+    fragments:
+    - gateway-groups.yml
+    release_date: '2026-12-20'
