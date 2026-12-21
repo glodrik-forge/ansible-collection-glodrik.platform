@@ -99,6 +99,14 @@ options:
       - branch
       - limit
       - extra_vars
+      - job_type
+      - job_tags
+      - skip_tags
+      - diff_mode
+      - verbosity
+      - forks
+      - timeout_seconds
+      - start_at_task
   delegate_hosts:
     description:
       - Hosts and groups outside the limit that tasks delegate to.
@@ -126,6 +134,48 @@ options:
     description:
       - How many seconds a job may run. 0 is no limit.
     type: int
+  job_type:
+    description:
+      - Whether a job changes the hosts (V(run)) or only shows what it would change (V(check), C(--check)).
+    type: str
+    choices:
+      - run
+      - check
+  job_tags:
+    description:
+      - Runs only the tasks with these tags (C(--tags)). An empty list runs all.
+    type: list
+    elements: str
+  skip_tags:
+    description:
+      - Skips the tasks with these tags (C(--skip-tags)).
+    type: list
+    elements: str
+  diff_mode:
+    description:
+      - Whether tasks show what they change in files and templates (C(--diff)).
+    type: bool
+  verbosity:
+    description:
+      - How much the output shows, from V(0) to V(5) (C(-v) to C(-vvvvv)).
+    type: int
+    choices: [0, 1, 2, 3, 4, 5]
+  forks:
+    description:
+      - How many hosts a job works on at the same time. V(0) is the project's C(ansible.cfg), else Ansible's 5.
+    type: int
+  start_at_task:
+    description:
+      - The name of the task to start at (C(--start-at-task)). An empty text starts at the first.
+    type: str
+  force_handlers:
+    description:
+      - Whether handlers run even on hosts where a task failed (C(--force-handlers)).
+    type: bool
+  become:
+    description:
+      - Whether every play becomes another user, such as root (C(--become)).
+    type: bool
   state:
     description:
       - Whether it should exist.
@@ -157,6 +207,23 @@ EXAMPLES = r"""
     credential: Ansible SSH key
     prompts:
       - limit
+
+- name: A check run of the web servers' tasks that asks how verbose to be
+  glodrik.platform.template:
+    organization: Platform
+    team: Linux
+    name: Check web servers
+    project: Linux playbooks
+    playbook: site.yml
+    inventory: Linux servers
+    limit: web
+    job_type: check
+    job_tags:
+      - nginx
+      - certificates
+    diff_mode: true
+    prompts:
+      - verbosity
 
 - name: A template with a survey
   glodrik.platform.template:
@@ -260,6 +327,14 @@ def main():
                     "branch",
                     "limit",
                     "extra_vars",
+                    "job_type",
+                    "job_tags",
+                    "skip_tags",
+                    "diff_mode",
+                    "verbosity",
+                    "forks",
+                    "timeout_seconds",
+                    "start_at_task",
                 ],
             },
             "delegate_hosts": {"type": "list", "elements": "str"},
@@ -268,6 +343,15 @@ def main():
             "extra_vars": {"type": "dict"},
             "survey": {"type": "dict"},
             "timeout_seconds": {"type": "int"},
+            "job_type": {"type": "str", "choices": ["run", "check"]},
+            "job_tags": {"type": "list", "elements": "str"},
+            "skip_tags": {"type": "list", "elements": "str"},
+            "diff_mode": {"type": "bool"},
+            "verbosity": {"type": "int", "choices": [0, 1, 2, 3, 4, 5]},
+            "forks": {"type": "int"},
+            "start_at_task": {"type": "str"},
+            "force_handlers": {"type": "bool"},
+            "become": {"type": "bool"},
             "state": {"type": "str", "default": "present", "choices": ["present", "absent"]},
         },
     )

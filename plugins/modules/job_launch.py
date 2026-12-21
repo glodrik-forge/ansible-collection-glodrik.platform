@@ -67,6 +67,44 @@ options:
     description:
       - The branch to use instead of the template's, if it prompts for it.
     type: str
+  job_type:
+    description:
+      - V(run) or V(check) instead of the template's job type, if it prompts for it.
+    type: str
+    choices:
+      - run
+      - check
+  job_tags:
+    description:
+      - The tags to run instead of the template's, if it prompts for it.
+    type: list
+    elements: str
+  skip_tags:
+    description:
+      - The tags to skip instead of the template's, if it prompts for it.
+    type: list
+    elements: str
+  diff_mode:
+    description:
+      - Whether tasks show what they change, instead of the template's setting, if it prompts for it.
+    type: bool
+  verbosity:
+    description:
+      - The verbosity, V(0) to V(5), instead of the template's, if it prompts for it.
+    type: int
+    choices: [0, 1, 2, 3, 4, 5]
+  forks:
+    description:
+      - The forks instead of the template's, if it prompts for it.
+    type: int
+  timeout_seconds:
+    description:
+      - How many seconds the job may run instead of the template's timeout, if it prompts for it. V(0) is no limit.
+    type: int
+  start_at_task:
+    description:
+      - The task to start at instead of the template's, if it prompts for it.
+    type: str
   wait:
     description:
       - Whether to wait until the job has finished. The task then fails if the job didn't succeed.
@@ -98,6 +136,15 @@ EXAMPLES = r"""
     team: Linux
     template: Servers/Patching/Update servers
     limit: web1.example.com
+
+- name: See what patching one server would change, with more output
+  glodrik.platform.job_launch:
+    organization: Platform
+    team: Linux
+    template: Servers/Patching/Update servers
+    limit: web1.example.com
+    job_type: check
+    verbosity: 2
 
 - name: Start a job with answers to its survey
   glodrik.platform.job_launch:
@@ -167,6 +214,14 @@ def main():
             "application_credentials": {"type": "list", "elements": "str"},
             "execution_environment": {"type": "str"},
             "branch": {"type": "str"},
+            "job_type": {"type": "str", "choices": ["run", "check"]},
+            "job_tags": {"type": "list", "elements": "str"},
+            "skip_tags": {"type": "list", "elements": "str"},
+            "diff_mode": {"type": "bool"},
+            "verbosity": {"type": "int", "choices": [0, 1, 2, 3, 4, 5]},
+            "forks": {"type": "int"},
+            "timeout_seconds": {"type": "int"},
+            "start_at_task": {"type": "str"},
             "wait": {"type": "bool", "default": True},
             "wait_timeout": {"type": "int", "default": 0},
             "wait_interval": {"type": "int", "default": 2},

@@ -4,7 +4,7 @@
 from __future__ import annotations
 
 import pytest
-from ansible_collections.glodrik.platform.plugins.module_utils.kinds import Field, identity, same
+from ansible_collections.glodrik.platform.plugins.module_utils.kinds import FIELDS, Field, identity, same
 
 
 @pytest.mark.parametrize(
@@ -34,3 +34,19 @@ def test_identity():
     assert identity("grants", {"group": "G"}, "O") == identity(
         "grants", {"group": "G", "scope_type": "organization"}, "O"
     )
+
+
+def test_joined():
+    field = Field(joined=True)
+    assert field.to_api(["a", "b"]) == "a,b"
+    assert field.from_api("a,b") == ["a", "b"]
+    assert field.from_api("") == []
+
+
+def test_names():
+    field = FIELDS["template"]["job_type"]
+    assert field.to_api("check") is True
+    assert field.from_api(False) == "run"
+    prompts = FIELDS["template"]["prompts"]
+    assert prompts.to_api(["limit", "job_type", "timeout_seconds"]) == ["limit", "check_mode", "timeout"]
+    assert prompts.from_api(["check_mode", "timeout"]) == ["job_type", "timeout_seconds"]
