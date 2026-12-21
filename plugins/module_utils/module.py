@@ -253,6 +253,8 @@ class GlodrikModule(AnsibleModule):
                 wanted[key] = self.ref(field.ref, value, org, team) if value else None
             elif field.clear and value in ("", 0, {}):
                 wanted[key] = None
+            elif field.joined or field.names:
+                wanted[key] = field.to_api(value)
             else:
                 wanted[key] = stripped(value) if field.strip else value
         return wanted, secrets

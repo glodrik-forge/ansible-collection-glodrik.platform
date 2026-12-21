@@ -13,7 +13,9 @@ class Field:
     key: the API's field (default: the option's name); ref: the option is the name of an object of this kind, the
     field its ID; many: a list of them; default: what the API takes if it's left out (the export leaves it out too);
     ordered: whether a list's order matters; strip: dicts whose empty keys mean nothing; secret: the API never
-    returns it, flag is the field that says it's set; fixed: only for new objects; clear: "" or 0 empties the field.
+    returns it, flag is the field that says it's set; fixed: only for new objects; clear: "" or 0 empties the field;
+    joined: a list that the API keeps as comma-separated text; names: {option's value: the API's}, for each element of
+    a list.
     """
 
     def __init__(
@@ -28,10 +30,34 @@ class Field:
         flag=None,
         fixed=False,
         clear=False,
+        joined=False,
+        names=None,
     ):
         self.key, self.ref, self.many, self.default = key, ref, many, default
         self.ordered, self.strip, self.secret, self.flag = ordered, strip, secret, flag
         self.fixed, self.clear = fixed, clear or (ref is not None and not many)
+        self.joined, self.names = joined, names or {}
+
+    def to_api(self, value):
+        """An option's value as the API's field, for one that is joined or has names."""
+        if isinstance(value, list):
+            value = [self.names.get(x, x) for x in value]
+            return ",".join(value) if self.joined else value
+        return self.names.get(value, value)
+
+    def from_api(self, value):
+        """The other way."""
+        back = {v: k for k, v in self.names.items()}
+        if self.joined:
+            value = [x for x in value.split(",") if x]
+        if isinstance(value, list):
+            return [back.get(x, x) for x in value]
+        return back.get(value, value)
+
+
+# Run options and prompts: the option's name if the API's is another.
+_RUN_NAMES = {"job_type": "check_mode", "timeout_seconds": "timeout"}
+_JOB_TYPE = {"run": False, "check": True}
 
 
 # kind: (path of the list, what messages call it)
@@ -190,13 +216,22 @@ FIELDS = {
         "application_credentials": Field("application_credential_ids", ref="credential", many=True),
         "execution_environment": Field("execution_environment_id", ref="execution_environment"),
         "limit": Field(),
-        "prompts": Field(),
+        "prompts": Field(names=_RUN_NAMES),
         "delegate_hosts": Field(),
         "strict_scope": Field(default=False),
         "allow_simultaneous": Field(default=False),
         "extra_vars": Field(),
         "survey": Field(strip=True, ordered=True, clear=True),
         "timeout_seconds": Field(default=0),
+        "job_type": Field("check_mode", default=False, names=_JOB_TYPE),
+        "job_tags": Field(default="", joined=True),
+        "skip_tags": Field(default="", joined=True),
+        "diff_mode": Field(default=False),
+        "verbosity": Field(default=0),
+        "forks": Field(default=0),
+        "start_at_task": Field(default=""),
+        "force_handlers": Field(default=False),
+        "become": Field(default=False),
     },
     "schedule": {
         "description": Field(default=""),
@@ -215,6 +250,14 @@ FIELDS = {
         "application_credentials": Field("application_credential_ids", ref="credential", many=True),
         "execution_environment": Field("execution_environment_id", ref="execution_environment"),
         "branch": Field(),
+        "job_type": Field("check_mode", names=_JOB_TYPE),
+        "job_tags": Field(joined=True),
+        "skip_tags": Field(joined=True),
+        "diff_mode": Field(),
+        "verbosity": Field(),
+        "forks": Field(),
+        "timeout_seconds": Field(),
+        "start_at_task": Field(),
     },
     "notifier": {
         "description": Field(default=""),

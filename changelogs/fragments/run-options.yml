@@ -1,0 +1,13 @@
+# SPDX-FileCopyrightText: 2026 René Koch
+# SPDX-License-Identifier: GPL-3.0-or-later
+---
+minor_changes:
+  - "template - new options ``job_type``, ``job_tags``, ``skip_tags``, ``diff_mode``, ``verbosity``, ``forks``,
+     ``start_at_task``, ``force_handlers`` and ``become``; ``prompts`` takes ``job_type``, ``job_tags``,
+     ``skip_tags``, ``diff_mode``, ``verbosity``, ``forks``, ``timeout_seconds`` and ``start_at_task`` (needs
+     Glodrik 0.2.3 or later)."
+  - "job_launch, schedule - new options ``job_type``, ``job_tags``, ``skip_tags``, ``diff_mode``, ``verbosity``,
+     ``forks``, ``timeout_seconds`` and ``start_at_task``, for templates that prompt for them (needs Glodrik 0.2.3
+     or later)."
+  - "glodrik_configuration - templates and schedules take the run options; the export writes them."
+...

@@ -204,6 +204,44 @@ options:
     description:
       - The branch to use instead of the template's.
     type: str
+  job_type:
+    description:
+      - V(run) or V(check) instead of the template's job type.
+    type: str
+    choices:
+      - run
+      - check
+  job_tags:
+    description:
+      - The tags to run instead of the template's.
+    type: list
+    elements: str
+  skip_tags:
+    description:
+      - The tags to skip instead of the template's.
+    type: list
+    elements: str
+  diff_mode:
+    description:
+      - Whether tasks show what they change, instead of the template's setting.
+    type: bool
+  verbosity:
+    description:
+      - The verbosity, V(0) to V(5), instead of the template's.
+    type: int
+    choices: [0, 1, 2, 3, 4, 5]
+  forks:
+    description:
+      - The forks instead of the template's.
+    type: int
+  timeout_seconds:
+    description:
+      - How many seconds the job may run instead of the template's timeout. V(0) is no limit.
+    type: int
+  start_at_task:
+    description:
+      - The task to start at instead of the template's.
+    type: str
   state:
     description:
       - Whether it should exist.
@@ -407,6 +445,14 @@ def main():
             "application_credentials": {"type": "list", "elements": "str"},
             "execution_environment": {"type": "str"},
             "branch": {"type": "str"},
+            "job_type": {"type": "str", "choices": ["run", "check"]},
+            "job_tags": {"type": "list", "elements": "str"},
+            "skip_tags": {"type": "list", "elements": "str"},
+            "diff_mode": {"type": "bool"},
+            "verbosity": {"type": "int", "choices": [0, 1, 2, 3, 4, 5]},
+            "forks": {"type": "int"},
+            "timeout_seconds": {"type": "int"},
+            "start_at_task": {"type": "str"},
             "state": {"type": "str", "default": "present", "choices": ["present", "absent"]},
         },
         mutually_exclusive=[("template", "project", "inventory_source", "remote_source")],

@@ -160,7 +160,16 @@ templates:
     limit: web
     vault_credentials: [Vault]
     application_credentials: [Deployment]
-    prompts: [limit]
+    prompts: [limit, job_type, job_tags, verbosity, timeout_seconds]
+    job_type: check
+    job_tags: [packages, kernel]
+    skip_tags: [reboot]
+    diff_mode: true
+    verbosity: 1
+    forks: 10
+    start_at_task: Update packages
+    force_handlers: true
+    become: true
     extra_vars:
       reboot: true
     survey: >-
@@ -187,6 +196,10 @@ schedules:
         - nth: 1
           weekday: sun
     limit: web2
+    job_type: run
+    job_tags: [packages]
+    verbosity: 2
+    timeout_seconds: 3600
     survey:
       ring: production
   - name: Hourly

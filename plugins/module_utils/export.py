@@ -82,6 +82,8 @@ class Export:
                 value = [x if x == "library" else self.name_of(field.ref, x, team) for x in value]
             elif field.ref:
                 value = self.name_of(field.ref, value, team)
+            elif field.joined or field.names:
+                value = field.from_api(value)
             out[option] = value
         return out
 
