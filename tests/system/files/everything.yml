@@ -52,6 +52,21 @@ credentials:
     kind: scm
     username: git
     password: "{{ test_password }}"
+  - name: Hosts CA
+    team: Linux
+    kind: ca
+    certificates: |
+      -----BEGIN CERTIFICATE-----
+      MIIBfzCCASWgAwIBAgITa/D1vDfLaoPhpTkIlOogM7DxljAKBggqhkjOPQQDAjAd
+      MRswGQYDVQQDDBJDb2xsZWN0aW9uIHRlc3QgQ0EwIBcNMjYxMjIyMTg0NjIxWhgP
+      MjEyNjExMjgxODQ2MjFaMB0xGzAZBgNVBAMMEkNvbGxlY3Rpb24gdGVzdCBDQTBZ
+      MBMGByqGSM49AgEGCCqGSM49AwEHA0IABBsskiFRJmRTW5nI6Sf7WNqO7R9et/XN
+      GmsYOFN6yVvXDRcQe5E834Q041EZQLcgkMjar/qbcuM4wvCjMoi7fkSjQjBAMB0G
+      A1UdDgQWBBQ2d/mxVUg7VAjK1nUgBl4o4L6RqzAPBgNVHRMBAf8EBTADAQH/MA4G
+      A1UdDwEB/wQEAwIBBjAKBggqhkjOPQQDAgNIADBFAiBlGfC4MBykzizoBxzKd20g
+      cAPMJ3MKNYDplD2rdUZ1kwIhANtiGzkpdKeyxivXa/qLFOeT82F5GJEnu21YH27g
+      bv+l
+      -----END CERTIFICATE-----
   - name: Vault
     kind: vault
     password: "{{ test_password }}"
@@ -127,6 +142,7 @@ inventory_hosts:
     port: 2200
     gateway: inner
     credential: Servers
+    host_request_token: present
   - name: web2
     inventory: Servers
     team: Linux
@@ -179,6 +195,16 @@ templates:
     force_handlers: true
     become: true
     webhook_enabled: true
+    host_requests_enabled: true
+    host_requests:
+      auth: certificate
+      ca: Hosts CA
+      match:
+        - field: san_dns
+          value: !unsafe "{{ glodrik_fqdn }}"
+        - field: subject_cn
+          value: !unsafe "{{ inventory_hostname }}.example.com"
+      reported_address: true
     extra_vars:
       reboot: true
     survey: >-

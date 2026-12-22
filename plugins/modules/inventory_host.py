@@ -64,6 +64,17 @@ options:
       - A host that a source's O(glodrik.platform.inventory_source#module:enabled_var) disables stays out of jobs
         either way.
     type: bool
+  host_request_token:
+    description:
+      - The host's token for host requests of templates that take tokens (needs Glodrik 0.2.3 or later).
+      - V(present) makes one if the host has none. V(new) makes a new one each time; the old one stops working.
+      - A token made is in the result's RV(host_request_token), only then. Jobs of such templates hand it to the host
+        as C(glodrik_host_request_token), too.
+      - A host that is removed loses its token, also if it's made again with the same name.
+    type: str
+    choices:
+      - present
+      - new
   state:
     description:
       - Whether it should exist.
@@ -98,6 +109,15 @@ EXAMPLES = r"""
     inventory: Linux servers
     name: web2.example.com
     enabled: false
+
+- name: A host that asks for its configuration with a token of its own
+  glodrik.platform.inventory_host:
+    organization: Platform
+    inventory: Linux servers
+    name: web3.example.com
+    host_request_token: present
+  register: glodrik_host
+  no_log: true
 """
 
 RETURN = r"""
@@ -109,9 +129,13 @@ object:
   description: It as Glodrik's API returns it. In check mode, as it would be.
   returned: when O(state=present)
   type: dict
+host_request_token:
+  description: The host's new token for host requests. Glodrik shows it only once, when it's made.
+  returned: when O(host_request_token) made one, not in check mode
+  type: str
 """
 
-from ansible_collections.glodrik.platform.plugins.module_utils.module import GlodrikModule, Planned
+from ansible_collections.glodrik.platform.plugins.module_utils.module import SECRET, GlodrikModule, Planned
 
 
 def work(module):
@@ -132,7 +156,24 @@ def work(module):
         wanted["address"] = wanted.get("address") or target
     elif existing["name"] != target:
         wanted["name"] = target
-    return module.ensure("inventory_host", existing, wanted, create={"name": target}, path=path)
+    result = module.ensure("inventory_host", existing, wanted, create={"name": target}, path=path)
+    if p["host_request_token"]:
+        token(module, result, path)
+    return result
+
+
+def token(module, result, path):
+    """A token for the host's host requests, if it has none or a new one is wanted."""
+    has = bool((result.get("object") or {}).get("host_request_token"))
+    if has and module.params["host_request_token"] == "present":
+        return
+    if not module.check_mode:
+        result["host_request_token"] = module.client.post(f"{path}/{result['id']}/host-request-token", {})["token"]
+        result["object"]["host_request_token"] = True
+    result["changed"] = True
+    diff = result.setdefault("diff", {"before": {}, "after": {}})
+    diff["before"]["host_request_token"] = SECRET if has else None
+    diff["after"]["host_request_token"] = SECRET + (" (new)" if has else "")
 
 
 def main():
@@ -149,6 +190,7 @@ def main():
             "credential": {"type": "str"},
             "gateway": {"type": "str"},
             "enabled": {"type": "bool"},
+            "host_request_token": {"type": "str", "choices": ["present", "new"], "no_log": False},
             "state": {"type": "str", "default": "present", "choices": ["present", "absent"]},
         },
     )

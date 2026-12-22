@@ -200,7 +200,8 @@ For a new Glodrik without a token, `api_token` makes one with the user name and 
 ## :outbox_tray: Export
 
 `export` returns the configuration of an organization or a team as the role reads it. It names the secrets, which you
-have to add.
+have to add. The filter `config_yaml` writes it as YAML with `!unsafe` in front of text with templates, such as
+`{{ inventory_hostname }}` in a host's variables, so that Ansible leaves them alone when the role reads the files.
 
 ```yaml
 - name: Export the team
@@ -211,7 +212,7 @@ have to add.
 
 - name: Write the files
   ansible.builtin.copy:
-    content: "{{ {item.key: item.value} | to_nice_yaml(indent=2, sort_keys=false) }}"
+    content: "{{ {item.key: item.value} | glodrik.platform.config_yaml }}"
     dest: "glodrik_config/{{ item.key }}.yml"
     mode: "0644"
   loop: "{{ glodrik_export.config | dict2items }}"

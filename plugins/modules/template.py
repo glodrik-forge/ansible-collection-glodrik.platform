@@ -125,6 +125,60 @@ options:
       - Whether other systems may launch it by webhook, with the secrets of M(glodrik.platform.webhook_secret). Its
         jobs then run for the template's team (needs Glodrik 0.2.3 or later).
     type: bool
+  host_requests_enabled:
+    description:
+      - Whether hosts of its inventory may ask for a run on themselves, with their token or a client certificate.
+        Their jobs run for the template's team (needs Glodrik 0.2.3 or later).
+    type: bool
+  host_requests:
+    description:
+      - How hosts prove who they are in their requests, and where their jobs connect to. Needs admin on the
+        template; what's left out stays (needs Glodrik 0.2.3 or later).
+      - The URL the hosts call is in the result's RV(host_requests).
+    type: dict
+    suboptions:
+      auth:
+        description:
+          - V(token) is a token of the host's own, from M(glodrik.platform.inventory_host)'s
+            O(glodrik.platform.inventory_host#module:host_request_token) or from a job of the template. V(certificate)
+            is a client certificate that O(host_requests.ca) signed.
+        type: str
+        choices:
+          - token
+          - certificate
+      ca:
+        description:
+          - The credential of kind C(ca) whose certificates sign the hosts' client certificates. An empty text
+            removes it.
+        type: str
+      match:
+        description:
+          - For client certificates, what names the host. A certificate is accepted if one of the rules matches.
+          - Glodrik starts with the C(san_dns) rule V({{ inventory_hostname }}).
+        type: list
+        elements: dict
+        suboptions:
+          field:
+            description:
+              - The certificate's field.
+            type: str
+            required: true
+            choices:
+              - san_dns
+              - san_ip
+              - subject_cn
+          value:
+            description:
+              - The value the field must have, with the host's variables as C({{ name }}), such as
+                V({{ glodrik_fqdn }}) or V({{ inventory_hostname }}.example.com).
+              - Mark it C(!unsafe) or escape the braces, so that Ansible leaves them to Glodrik.
+            type: str
+            required: true
+      reported_address:
+        description:
+          - Whether the job connects to the address the host reports in its request, else to the address the request
+            came from, instead of the inventory's. For that job only.
+        type: bool
   extra_vars:
     description:
       - Its extra variables. They replace all it has.
@@ -230,6 +284,22 @@ EXAMPLES = r"""
     prompts:
       - verbosity
 
+- name: A template that hosts with a client certificate run on themselves
+  glodrik.platform.template:
+    organization: Platform
+    team: Linux
+    name: Configure new servers
+    project: Linux playbooks
+    playbook: site.yml
+    inventory: Linux servers
+    host_requests_enabled: true
+    host_requests:
+      auth: certificate
+      ca: Server CA
+      match:
+        - field: san_dns
+          value: !unsafe "{{ glodrik_fqdn }}"
+
 - name: A template with a survey
   glodrik.platform.template:
     organization: Platform
@@ -253,6 +323,10 @@ EXAMPLES = r"""
 """
 
 RETURN = r"""
+host_requests:
+  description: Its host request settings, and in C(url) the URL the hosts call.
+  returned: when O(host_requests) is set
+  type: dict
 id:
   description: The ID.
   returned: when it exists, or existed before it was removed
@@ -263,6 +337,7 @@ object:
   type: dict
 """
 
+from ansible_collections.glodrik.platform.plugins.module_utils.kinds import HOST_REQUESTS, Field, same
 from ansible_collections.glodrik.platform.plugins.module_utils.module import GlodrikModule
 
 
@@ -291,14 +366,49 @@ def work(module):
         wanted["survey"] = normal_survey(module, wanted["survey"])
     folder = module.folder(moved, team)
     if existing is None:
-        return module.ensure("template", None, wanted, create={"team_id": team, "folder_id": folder, "name": target})
-    if existing["name"] != target:
-        wanted["name"] = target
-    if existing["folder_id"] != folder:
-        wanted["folder_id"] = folder
-        if folder is None:
-            wanted["team_id"] = team
-    return module.ensure("template", existing, wanted)
+        result = module.ensure("template", None, wanted, create={"team_id": team, "folder_id": folder, "name": target})
+    else:
+        if existing["name"] != target:
+            wanted["name"] = target
+        if existing["folder_id"] != folder:
+            wanted["folder_id"] = folder
+            if folder is None:
+                wanted["team_id"] = team
+        result = module.ensure("template", existing, wanted)
+    if p["host_requests"] is not None:
+        host_requests(module, result, org, team)
+    return result
+
+
+def host_requests(module, result, org, team):
+    """The template's host request settings, which have their own endpoint (admin on the template)."""
+    given = {k: v for k, v in module.params["host_requests"].items() if v is not None}
+    path = result["id"] and f"/templates/{result['id']}/host-requests"
+    current = module.client.get(path) if path else {**HOST_REQUESTS, "url": None}
+    if current["ca_id"]:
+        module.objects("credential", organization=org)  # its name, for the diff
+    wanted = {}
+    if "auth" in given:
+        wanted["auth"] = given["auth"]
+    if "ca" in given:
+        wanted["ca_id"] = module.ref("credential", given["ca"], org, team) if given["ca"] else None
+    if "match" in given:
+        wanted["match"] = [{"field": x["field"], "value": x["value"]} for x in given["match"]]
+    if "reported_address" in given:
+        wanted["reported_address"] = given["reported_address"]
+    change = {k: v for k, v in wanted.items() if not same(Field(), current.get(k), v)}
+    result["host_requests"] = current
+    if not change:
+        return
+    if path and not module.check_mode:
+        result["host_requests"] = module.client.patch(path, change)
+    else:
+        result["host_requests"] = {**current, **change}
+    result["changed"] = True
+    diff = result.setdefault("diff", {"before": {}, "after": {}})
+    before = module.shown({k: current.get(k) for k in change})
+    diff["before"]["host_requests"] = before
+    diff["after"]["host_requests"] = module.shown(change)
 
 
 def main():
@@ -346,6 +456,23 @@ def main():
             "strict_scope": {"type": "bool"},
             "allow_simultaneous": {"type": "bool"},
             "webhook_enabled": {"type": "bool"},
+            "host_requests_enabled": {"type": "bool"},
+            "host_requests": {
+                "type": "dict",
+                "options": {
+                    "auth": {"type": "str", "choices": ["token", "certificate"]},
+                    "ca": {"type": "str"},
+                    "match": {
+                        "type": "list",
+                        "elements": "dict",
+                        "options": {
+                            "field": {"type": "str", "required": True, "choices": ["san_dns", "san_ip", "subject_cn"]},
+                            "value": {"type": "str", "required": True},
+                        },
+                    },
+                    "reported_address": {"type": "bool"},
+                },
+            },
             "extra_vars": {"type": "dict"},
             "survey": {"type": "dict"},
             "timeout_seconds": {"type": "int"},

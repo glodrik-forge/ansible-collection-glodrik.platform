@@ -406,15 +406,15 @@ Available variables are listed below, along with default values.
 | [glodrik_configuration_remote_sources](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/defaults/main.yml#L122)   |  false  | list   | `[]`  | `None`  |  Remote sources of the Library to manage |
 | [glodrik_configuration_projects](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/defaults/main.yml#L127)   |  false  | list   | `[]`  | `None`  |  Projects to manage |
 | [glodrik_configuration_inventories](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/defaults/main.yml#L132)   |  false  | list   | `[]`  | `None`  |  Inventories to manage |
-| [glodrik_configuration_inventory_hosts](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/defaults/main.yml#L137)   |  false  | list   | `[]`  | `None`  |  Hosts of inventories to manage |
-| [glodrik_configuration_inventory_groups](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/defaults/main.yml#L142)   |  false  | list   | `[]`  | `None`  |  Groups of inventories to manage |
-| [glodrik_configuration_inventory_sources](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/defaults/main.yml#L147)   |  false  | list   | `[]`  | `None`  |  Sources of inventories to manage |
-| [glodrik_configuration_folders](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/defaults/main.yml#L152)   |  false  | list   | `[]`  | `None`  |  Folders for templates to manage |
-| [glodrik_configuration_templates](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/defaults/main.yml#L157)   |  false  | list   | `[]`  | `None`  |  Templates to manage |
-| [glodrik_configuration_schedules](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/defaults/main.yml#L162)   |  false  | list   | `[]`  | `None`  |  Schedules to manage |
-| [glodrik_configuration_webhook_secrets](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/defaults/main.yml#L169)   |  false  | list   | `[]`  | `None`  |  Webhook secrets of projects and templates to manage |
-| [glodrik_configuration_notification_subscriptions](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/defaults/main.yml#L174)   |  false  | list   | `[]`  | `None`  |  What notifiers notify about |
-| [glodrik_configuration_grants](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/defaults/main.yml#L179)   |  false  | list   | `[]`  | `None`  |  Roles of users and groups, and what teams share |
+| [glodrik_configuration_inventory_hosts](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/defaults/main.yml#L139)   |  false  | list   | `[]`  | `None`  |  Hosts of inventories to manage |
+| [glodrik_configuration_inventory_groups](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/defaults/main.yml#L144)   |  false  | list   | `[]`  | `None`  |  Groups of inventories to manage |
+| [glodrik_configuration_inventory_sources](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/defaults/main.yml#L149)   |  false  | list   | `[]`  | `None`  |  Sources of inventories to manage |
+| [glodrik_configuration_folders](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/defaults/main.yml#L154)   |  false  | list   | `[]`  | `None`  |  Folders for templates to manage |
+| [glodrik_configuration_templates](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/defaults/main.yml#L159)   |  false  | list   | `[]`  | `None`  |  Templates to manage |
+| [glodrik_configuration_schedules](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/defaults/main.yml#L164)   |  false  | list   | `[]`  | `None`  |  Schedules to manage |
+| [glodrik_configuration_webhook_secrets](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/defaults/main.yml#L171)   |  false  | list   | `[]`  | `None`  |  Webhook secrets of projects and templates to manage |
+| [glodrik_configuration_notification_subscriptions](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/defaults/main.yml#L176)   |  false  | list   | `[]`  | `None`  |  What notifiers notify about |
+| [glodrik_configuration_grants](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/defaults/main.yml#L181)   |  false  | list   | `[]`  | `None`  |  Roles of users and groups, and what teams share |
 <details>
 <summary><b>🖇️ Full descriptions for vars in defaults/main.yml</b></summary>
 <br>
@@ -470,7 +470,7 @@ Available variables are listed below, along with default values.
 <br>
 <b>glodrik_configuration_inventories:</b> The options of the module inventory.
 <br>
-<b>glodrik_configuration_inventory_hosts:</b> The options of the module inventory_host.
+<b>glodrik_configuration_inventory_hosts:</b> The options of the module inventory_host. Glodrik shows a host request token only once: the tokens
 <br>
 <b>glodrik_configuration_inventory_groups:</b> The options of the module inventory_group. Child groups come before their parents.
 <br>
@@ -625,6 +625,8 @@ Description of all tasks and used modules.
 | ---- | ------ | --------- |
 | Create inventories | glodrik.platform.inventory | False |
 | Create hosts | glodrik.platform.inventory_host | False |
+| Start the list of new host request tokens | ansible.builtin.set_fact | False |
+| Collect the new host request tokens | ansible.builtin.set_fact | True |
 | Create groups of hosts | glodrik.platform.inventory_group | False |
 | Create inventory sources | glodrik.platform.inventory_source | False |
 | Sync new inventory sources | glodrik.platform.sync | True |

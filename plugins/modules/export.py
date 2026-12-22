@@ -68,7 +68,7 @@ EXAMPLES = r"""
 
 - name: Write it to a file
   ansible.builtin.copy:
-    content: "{{ glodrik_export.config | to_nice_yaml(indent=2, sort_keys=false) }}"
+    content: "{{ glodrik_export.config | glodrik.platform.config_yaml }}"
     dest: glodrik_config/linux.yml
     mode: "0644"
 """

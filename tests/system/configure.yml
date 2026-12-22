@@ -24,4 +24,13 @@
             | select('search', '/api/webhooks/') | length == glodrik_configuration_new_webhook_secrets | length
           - glodrik_configuration_new_webhook_secrets | length in ([0] if test_again | default(false) else [3])
       when: not ansible_check_mode
+
+    - name: Check the new host request tokens
+      ansible.builtin.assert:
+        that:
+          - glodrik_configuration_new_host_request_tokens | map(attribute='token') | select | length
+            == glodrik_configuration_new_host_request_tokens | length
+          - glodrik_configuration_new_host_request_tokens | map(attribute='name') | list
+            == ([] if test_again | default(false) else ['web1'])
+      when: not ansible_check_mode
 ...

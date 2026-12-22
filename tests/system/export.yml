@@ -19,7 +19,7 @@
 
     - name: Write the export
       ansible.builtin.copy:
-        content: "{{ test_export['config'] | to_nice_yaml(indent=2, sort_keys=false) }}"
+        content: "{{ test_export['config'] | glodrik.platform.config_yaml }}"
         dest: "{{ test_directory }}/export.yml"
         mode: "0600"
       changed_when: false
