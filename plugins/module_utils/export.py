@@ -222,6 +222,8 @@ class Export:
             fields = self.options("template", x, x["team_id"])
             if settings := self.host_requests(x):
                 fields["host_requests"] = settings
+            defaults = [f"survey_password_defaults.{y}" for y in x.get("survey_password_defaults") or []]
+            self.note_secrets("template", "/".join([*x["folder_path"], x["name"]]), x["team_id"], defaults)
             out.append({"name": x["name"], **self.owner(x["team_id"]), **folder, **fields})
         return out
 

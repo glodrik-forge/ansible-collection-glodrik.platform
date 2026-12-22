@@ -8,7 +8,8 @@ DOCUMENTATION:
   description:
     - Turns the C(survey_spec) of a job template in AWX or Ansible Automation Platform into a survey for
       M(glodrik.platform.template), with all questions on one page.
-    - Defaults of password questions are left out, as AWX returns them encrypted.
+    - Defaults of password questions are left out, as they're set apart with
+      O(glodrik.platform.template#module:survey_password_defaults), and AWX returns them encrypted.
   author:
     - René Koch (@scrat14)
   options:

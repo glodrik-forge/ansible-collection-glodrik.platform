@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: 2026 René Koch
+# SPDX-License-Identifier: GPL-3.0-or-later
+---
+minor_changes:
+  - "template - new option ``survey_enabled``, to turn the survey off without deleting it (needs Glodrik 0.2.3 or
+     later)."
+  - "template - new option ``survey_password_defaults``, defaults of the survey's password questions by variable,
+     stored encrypted; with ``update_secrets`` (default true) they're set again at each run (needs Glodrik 0.2.3 or
+     later)."
+  - "glodrik_configuration - templates take ``survey_enabled`` and ``survey_password_defaults``; the export writes
+     ``survey_enabled`` and names the password defaults among the secrets to add."
+  - "from_aap_survey - leaves out every default of a password question, also one that isn't encrypted: set it with
+     the template's ``survey_password_defaults``."
+...

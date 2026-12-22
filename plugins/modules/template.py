@@ -188,6 +188,18 @@ options:
       - >-
         Its survey: a dict with C(pages), as the survey editor shows it. An empty dict removes it.
       - P(glodrik.platform.from_aap_survey#filter) makes one from a survey of AWX or Ansible Automation Platform.
+      - Defaults of password questions aren't part of it, see O(survey_password_defaults).
+    type: dict
+  survey_enabled:
+    description:
+      - Whether launches, schedules, webhooks and host requests ask its survey. Off, the survey stays as it is
+        (needs Glodrik 0.2.3 or later).
+    type: bool
+  survey_password_defaults:
+    description:
+      - Defaults of the survey's password questions, by variable. A launch that leaves such a question empty gets
+        its default (needs Glodrik 0.2.3 or later).
+      - Glodrik stores them encrypted and never returns them. Those left out stay; an empty text removes one.
     type: dict
   timeout_seconds:
     description:
@@ -245,6 +257,7 @@ options:
       - absent
 extends_documentation_fragment:
   - glodrik.platform.connection
+  - glodrik.platform.secrets
 attributes:
   check_mode:
     support: full
@@ -320,6 +333,12 @@ EXAMPLES = r"""
                 - small
                 - large
               default: small
+            - variable: root_password
+              label: Root password
+              type: password
+    survey_password_defaults:
+      root_password: "{{ vault_root_password }}"
+    update_secrets: false
 """
 
 RETURN = r"""
@@ -338,7 +357,7 @@ object:
 """
 
 from ansible_collections.glodrik.platform.plugins.module_utils.kinds import HOST_REQUESTS, Field, same
-from ansible_collections.glodrik.platform.plugins.module_utils.module import GlodrikModule
+from ansible_collections.glodrik.platform.plugins.module_utils.module import SECRET, SECRETS, GlodrikModule
 
 
 def normal_survey(module, survey):
@@ -377,7 +396,34 @@ def work(module):
         result = module.ensure("template", existing, wanted)
     if p["host_requests"] is not None:
         host_requests(module, result, org, team)
+    if p["survey_password_defaults"]:
+        password_defaults(module, result)
     return result
+
+
+def password_defaults(module, result):
+    """The defaults of the survey's password questions, which have their own endpoint and are never returned:
+    with update_secrets false, only those not set yet are set."""
+    made = result.get("object") or {}
+    have = set(made.get("survey_password_defaults") or [])
+    change = {}
+    for variable, value in module.params["survey_password_defaults"].items():
+        if value in (None, ""):
+            if variable in have:
+                change[variable] = None
+        elif variable not in have or module.params["update_secrets"]:
+            change[variable] = str(value)
+    if not change:
+        return
+    if result["id"] and not module.check_mode:
+        answer = module.client.patch(f"/templates/{result['id']}/survey/password-defaults", {"defaults": change})
+        made["survey_password_defaults"] = answer["names"]
+    result["changed"] = True
+    diff = result.setdefault("diff", {"before": {}, "after": {}})
+    diff["before"]["survey_password_defaults"] = {k: SECRET if k in have else None for k in change}
+    diff["after"]["survey_password_defaults"] = {
+        k: None if v is None else SECRET + (" (set again)" if k in have else "") for k, v in change.items()
+    }
 
 
 def host_requests(module, result, org, team):
@@ -475,6 +521,9 @@ def main():
             },
             "extra_vars": {"type": "dict"},
             "survey": {"type": "dict"},
+            "survey_enabled": {"type": "bool"},
+            "survey_password_defaults": {"type": "dict", "no_log": True},
+            **SECRETS,
             "timeout_seconds": {"type": "int"},
             "job_type": {"type": "str", "choices": ["run", "check"]},
             "job_tags": {"type": "list", "elements": "str"},

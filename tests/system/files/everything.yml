@@ -209,8 +209,12 @@ templates:
       reboot: true
     survey: >-
       {{ {'name': 'Updates', 'spec': [{'question_name': 'Ring', 'variable': 'ring', 'type': 'multiplechoice',
-      'choices': ['test', 'production'], 'default': 'test', 'required': true, 'min': 0, 'max': 1024}]}
+      'choices': ['test', 'production'], 'default': 'test', 'required': true, 'min': 0, 'max': 1024},
+      {'question_name': 'Root password', 'variable': 'root_password', 'type': 'password', 'default': '$encrypted$',
+      'required': true, 'min': 0, 'max': 1024}]}
       | glodrik.platform.from_aap_survey }}
+    survey_password_defaults:
+      root_password: "{{ test_password }}"
   # Uses the other team's credential: it must be shared before.
   - name: Deploy
     team: Web
@@ -219,6 +223,8 @@ templates:
     inventory: Servers
     limit: web
     credential: Shared
+    survey: {questions: [{variable: version}]}
+    survey_enabled: false
 schedules:
   - name: First Sunday
     template: Maintenance/Patching/Update servers
