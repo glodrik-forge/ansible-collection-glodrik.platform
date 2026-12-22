@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: 2026 René Koch
+# SPDX-License-Identifier: GPL-3.0-or-later
+---
+minor_changes:
+  - "inventory_host - new option ``enabled``, to leave a host out of jobs without removing it, also one that a source
+     reports (needs Glodrik 0.2.3 or later)."
+  - "inventory_source - new options ``enabled_var`` and ``enabled_value``: a host variable from the source that says
+     whether jobs include the host (needs Glodrik 0.2.3 or later)."
+  - "glodrik_configuration - inventory hosts take ``enabled``, inventory sources ``enabled_var`` and
+     ``enabled_value``; the export writes them."
+...

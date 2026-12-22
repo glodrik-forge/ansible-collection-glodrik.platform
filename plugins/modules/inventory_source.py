@@ -115,6 +115,18 @@ options:
     description:
       - How many seconds a sync may take. 0 is no limit.
     type: int
+  enabled_var:
+    description:
+      - >-
+        A host variable that the source reports, or a path into one such as V(runtime.powerState), that says whether
+        jobs include the host (needs Glodrik 0.2.3 or later). An empty text turns it off.
+    type: str
+  enabled_value:
+    description:
+      - >-
+        With O(enabled_var), the value that means enabled, such as V(poweredOn). Without one, a true value means
+        enabled: V(true), V(yes), V(on) or a number other than 0.
+    type: str
   position:
     description:
       - Its place among the inventory's sources, from 1. The variables of later sources win.
@@ -234,6 +246,8 @@ def main():
             "update_on_launch": {"type": "bool"},
             "update_cache_seconds": {"type": "int"},
             "timeout_seconds": {"type": "int"},
+            "enabled_var": {"type": "str"},
+            "enabled_value": {"type": "str"},
             "position": {"type": "int"},
             "state": {"type": "str", "default": "present", "choices": ["present", "absent"]},
         },

@@ -189,6 +189,8 @@ FIELDS = {
         "update_on_launch": Field(default=False),
         "update_cache_seconds": Field(default=0),
         "timeout_seconds": Field(default=300),
+        "enabled_var": Field(default=""),
+        "enabled_value": Field(default=""),
     },
     "inventory_host": {
         "address": Field(),
@@ -196,6 +198,7 @@ FIELDS = {
         "variables": Field("vars"),
         "credential": Field("credential_id", ref="credential"),
         "gateway": Field("gateway_id", ref="gateway"),
+        "enabled": Field(default=True),
     },
     "inventory_group": {
         "hosts": Field(),
