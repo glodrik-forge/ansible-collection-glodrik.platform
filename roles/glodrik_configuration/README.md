@@ -15,7 +15,7 @@ Configures Glodrik as code, from variables and from files in git repositories
 | Last dev update      | 2026-12-22 |
 | Last release         | 2026-12-14 |
 | README update        | 2026-12-22 |
-| Version              | 1.0.0 |
+| Version              | 1.1.0 |
 | Category             | Ansible |
 | Sub category         | Configuration |
 | Git Repository       | https://github.com/glodrik-forge/ansible-collection-glodrik.platform |
