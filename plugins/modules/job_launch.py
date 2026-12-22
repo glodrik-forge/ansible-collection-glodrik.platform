@@ -7,28 +7,53 @@ from __future__ import annotations
 
 DOCUMENTATION = r"""
 module: job_launch
-short_description: Launch a template
+short_description: Launch a template, or a job again
 version_added: "1.0.0"
 description:
   - Launches a template in Glodrik and waits for the job.
+  - >-
+    With O(relaunch), launches a finished job's template again, with the job's choices, on all its hosts or only on
+    those that failed (needs Glodrik 0.2.3 or later).
 author:
   - René Koch (@scrat14)
 options:
   organization:
     description:
       - The name of its organization.
+      - Required with O(template).
     type: str
-    required: true
   team:
     description:
       - The name of the team it belongs to.
+      - Required with O(template).
     type: str
-    required: true
   template:
     description:
       - The template with its folder, such as V(Servers/Patching/Update servers).
+      - One of O(template) and O(relaunch) is required.
     type: str
-    required: true
+  relaunch:
+    description:
+      - The ID of a job to launch again, such as RV(id) of an earlier task. The new job has the same limit, extra
+        variables, survey answers and other choices, so the options for them only go with O(template).
+    type: str
+  relaunch_hosts:
+    description:
+      - With O(relaunch), V(all) of the job's hosts, or only those that V(failed) or were unreachable. The job must
+        have finished. Nothing happens if no host failed.
+    type: str
+    choices:
+      - all
+      - failed
+    default: all
+  relaunch_revision:
+    description:
+      - With O(relaunch), the job's own commit (V(same)), or what a launch would run now (V(latest)).
+    type: str
+    choices:
+      - same
+      - latest
+    default: same
   limit:
     description:
       - The limit to use instead of the template's, if it prompts for it.
@@ -155,6 +180,20 @@ EXAMPLES = r"""
       server_size: large
     wait: false
   register: glodrik_create
+
+- name: Patch the servers, and once more those that failed
+  block:
+    - name: Patch the servers
+      glodrik.platform.job_launch:
+        organization: Platform
+        team: Linux
+        template: Servers/Patching/Update servers
+      register: glodrik_patch
+  rescue:
+    - name: Patch the servers that failed again
+      glodrik.platform.job_launch:
+        relaunch: "{{ glodrik_patch.id }}"
+        relaunch_hosts: failed
 """
 
 RETURN = r"""
@@ -177,10 +216,15 @@ hosts:
   elements: dict
 """
 
-from ansible_collections.glodrik.platform.plugins.module_utils.module import GlodrikModule
+from ansible_collections.glodrik.platform.plugins.module_utils.kinds import FIELDS
+from ansible_collections.glodrik.platform.plugins.module_utils.module import FINISHED, GlodrikModule
+
+CHOSEN = ("limit", "extra_vars", "survey", *FIELDS["choices"])
 
 
 def work(module):
+    if module.params["relaunch"]:
+        return relaunch(module)
     p = module.params
     org, team = module.place()
     template = module.template(p["template"], team)
@@ -191,7 +235,27 @@ def work(module):
     body.update({k: p[k] for k in ("limit", "extra_vars", "survey") if p[k] is not None})
     if module.check_mode:
         return {"changed": True}
-    job = module.client.post(f"/templates/{template['id']}/launch", body)
+    return started(module, module.client.post(f"/templates/{template['id']}/launch", body))
+
+
+def relaunch(module):
+    p = module.params
+    given = [x for x in CHOSEN if p[x] is not None]
+    if given:
+        module.fail(f"a relaunch takes the job's own choices: leave out {', '.join(given)}")
+    if p["relaunch_hosts"] == "failed":
+        job = module.client.get(f"/jobs/{p['relaunch']}")
+        hosts = module.client.get(f"/jobs/{job['id']}/hosts")
+        if job["status"] in FINISHED and not any(x["failed"] or x["unreachable"] for x in hosts):
+            return {"changed": False, "msg": f"no host failed or was unreachable in job {job['number']}"}
+    if module.check_mode:
+        return {"changed": True}
+    body = {"hosts": p["relaunch_hosts"], "revision": p["relaunch_revision"]}
+    return started(module, module.client.post(f"/jobs/{p['relaunch']}/relaunch", body))
+
+
+def started(module, job):
+    p = module.params
     result = {"changed": True, "id": job["id"], "job": job, "url": module.job_url(job)}
     if p["wait"]:
         result["job"] = module.wait_for_job(job, p["wait_timeout"], p["wait_interval"])
@@ -202,9 +266,12 @@ def work(module):
 def main():
     module = GlodrikModule(
         argument_spec={
-            "organization": {"type": "str", "required": True},
-            "team": {"type": "str", "required": True},
-            "template": {"type": "str", "required": True},
+            "organization": {"type": "str"},
+            "team": {"type": "str"},
+            "template": {"type": "str"},
+            "relaunch": {"type": "str"},
+            "relaunch_hosts": {"type": "str", "default": "all", "choices": ["all", "failed"]},
+            "relaunch_revision": {"type": "str", "default": "same", "choices": ["same", "latest"]},
             "limit": {"type": "str"},
             "extra_vars": {"type": "dict"},
             "survey": {"type": "dict"},
@@ -226,6 +293,9 @@ def main():
             "wait_timeout": {"type": "int", "default": 0},
             "wait_interval": {"type": "int", "default": 2},
         },
+        required_one_of=[("template", "relaunch")],
+        mutually_exclusive=[("template", "relaunch")],
+        required_by={"template": ("organization", "team")},
     )
     module.run(work)
 
