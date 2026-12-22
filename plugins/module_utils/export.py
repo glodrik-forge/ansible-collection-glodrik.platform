@@ -33,6 +33,7 @@ class Export:
             "namespaces": lambda: self.owned("namespace"),
             "remote_sources": lambda: self.owned("remote_source"),
             "schedules": self.schedules,
+            "webhook_secrets": self.webhook_secrets,
             "notifiers": lambda: self.owned("notifier"),
             "notification_subscriptions": self.subscriptions,
             "grants": self.grants,
@@ -262,6 +263,25 @@ class Export:
                     options = [f"survey.{y}" for y in x["secret_var_names"]]
                     self.note_secrets("schedule", x["name"], team, options)
             out.append(entry)
+        return out
+
+    def webhook_secrets(self):
+        """Their names, sources and credentials: Glodrik never shows a secret again."""
+        out = []
+        for x in self.mine("project"):
+            for y in self.module.client.get(f"/projects/{x['id']}/webhook-secrets")["secrets"]:
+                out.append({"name": y["name"], "project": x["name"], **self.owner(x["team_id"])})
+        for x in self.module.objects("template", organization=self.org):
+            if self.team not in (None, x["team_id"]):
+                continue
+            path = "/".join([*x["folder_path"], x["name"]])
+            for y in self.module.client.get(f"/templates/{x['id']}/webhook-secrets")["secrets"]:
+                entry = {"name": y["name"], "template": path, **self.owner(x["team_id"])}
+                if y["source"] != "generic":
+                    entry["source"] = y["source"]
+                if y["credential_id"]:
+                    entry["credential"] = self.name_of("credential", y["credential_id"], x["team_id"])
+                out.append(entry)
         return out
 
     def _scopes(self, kinds):

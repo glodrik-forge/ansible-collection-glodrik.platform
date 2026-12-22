@@ -14,4 +14,14 @@
     glodrik_configuration_no_log: false
   roles:
     - glodrik.platform.glodrik_configuration
+  post_tasks:
+    - name: Check the new webhook secrets
+      ansible.builtin.assert:
+        that:
+          - glodrik_configuration_new_webhook_secrets | map(attribute='secret') | select | length
+            == glodrik_configuration_new_webhook_secrets | length
+          - glodrik_configuration_new_webhook_secrets | map(attribute='webhook_url')
+            | select('search', '/api/webhooks/') | length == glodrik_configuration_new_webhook_secrets | length
+          - glodrik_configuration_new_webhook_secrets | length in ([0] if test_again | default(false) else [3])
+      when: not ansible_check_mode
 ...

@@ -161,6 +161,13 @@ glodrik_configuration_templates: []
 # description: The options of the module schedule.
 glodrik_configuration_schedules: []
 
+# title: Webhook secrets of projects and templates to manage
+# required: false
+# description: The options of the module webhook_secret. Glodrik makes the secret and shows it only once: the
+#   secrets made in a run are in the fact glodrik_configuration_new_webhook_secrets afterwards, each with
+#   organization, team, project or template, name, webhook_url and secret, to store wherever the callers need them.
+glodrik_configuration_webhook_secrets: []
+
 # title: What notifiers notify about
 # required: false
 # description: The options of the module notification_subscription.

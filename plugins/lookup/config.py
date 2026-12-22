@@ -20,7 +20,7 @@ description:
   - The kinds are C(organizations), C(users), C(teams), C(user_groups), C(credentials), C(execution_environments),
     C(gateways), C(notifiers), C(namespaces), C(library_files), C(remote_sources), C(projects), C(inventories),
     C(inventory_hosts), C(inventory_groups), C(inventory_sources), C(folders), C(templates), C(schedules),
-    C(notification_subscriptions) and C(grants).
+    C(webhook_secrets), C(notification_subscriptions) and C(grants).
 author:
   - René Koch (@scrat14)
 options:

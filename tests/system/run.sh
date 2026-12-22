@@ -25,7 +25,7 @@ unchanged() {
 
 play configure.yml --check
 play configure.yml
-unchanged configure.yml
+unchanged configure.yml -e test_again=true
 unchanged export.yml -e "test_directory=$work"
 play remove.yml
 unchanged remove.yml

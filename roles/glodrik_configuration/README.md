@@ -12,9 +12,9 @@ Configures Glodrik as code, from variables and from files in git repositories
 
 | Role information                | Value           |
 |--------------------- |-----------------|
-| Last dev update      | 2026-12-16 |
-| Last release         | 2026-12-20 |
-| README update        | 2026-12-20 |
+| Last dev update      | 2026-12-22 |
+| Last release         | 2026-12-14 |
+| README update        | 2026-12-22 |
 | Version              | 1.1.0 |
 | Category             | Ansible |
 | Sub category         | Configuration |
@@ -318,6 +318,15 @@ Configures Glodrik as code, from variables and from files in git repositories
   
   
 
+  - **glodrik_configuration_webhook_secrets**
+    - **Required**: False
+    - **Type**: list
+    - **Default**: none
+    - **Description**: Webhook secrets of projects and templates to manage
+  
+  
+  
+
   - **glodrik_configuration_notification_subscriptions**
     - **Required**: False
     - **Type**: list
@@ -403,8 +412,9 @@ Available variables are listed below, along with default values.
 | [glodrik_configuration_folders](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/defaults/main.yml#L152)   |  false  | list   | `[]`  | `None`  |  Folders for templates to manage |
 | [glodrik_configuration_templates](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/defaults/main.yml#L157)   |  false  | list   | `[]`  | `None`  |  Templates to manage |
 | [glodrik_configuration_schedules](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/defaults/main.yml#L162)   |  false  | list   | `[]`  | `None`  |  Schedules to manage |
-| [glodrik_configuration_notification_subscriptions](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/defaults/main.yml#L167)   |  false  | list   | `[]`  | `None`  |  What notifiers notify about |
-| [glodrik_configuration_grants](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/defaults/main.yml#L172)   |  false  | list   | `[]`  | `None`  |  Roles of users and groups, and what teams share |
+| [glodrik_configuration_webhook_secrets](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/defaults/main.yml#L169)   |  false  | list   | `[]`  | `None`  |  Webhook secrets of projects and templates to manage |
+| [glodrik_configuration_notification_subscriptions](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/defaults/main.yml#L174)   |  false  | list   | `[]`  | `None`  |  What notifiers notify about |
+| [glodrik_configuration_grants](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/defaults/main.yml#L179)   |  false  | list   | `[]`  | `None`  |  Roles of users and groups, and what teams share |
 <details>
 <summary><b>🖇️ Full descriptions for vars in defaults/main.yml</b></summary>
 <br>
@@ -472,6 +482,8 @@ Available variables are listed below, along with default values.
 <br>
 <b>glodrik_configuration_schedules:</b> The options of the module schedule.
 <br>
+<b>glodrik_configuration_webhook_secrets:</b> The options of the module webhook_secret. Glodrik makes the secret and shows it only once: the
+<br>
 <b>glodrik_configuration_notification_subscriptions:</b> The options of the module notification_subscription.
 <br>
 <b>glodrik_configuration_grants:</b> The options of the module grant.
@@ -513,8 +525,9 @@ Available variables are listed below, along with default values.
 | [glodrik_configuration_lists.folders](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/vars/main.yml#L25)   |  None  | str   | `{{ glodrik_configuration_folders }}`  | `None`  |  None |
 | [glodrik_configuration_lists.templates](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/vars/main.yml#L26)   |  None  | str   | `{{ glodrik_configuration_templates }}`  | `None`  |  None |
 | [glodrik_configuration_lists.schedules](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/vars/main.yml#L27)   |  None  | str   | `{{ glodrik_configuration_schedules }}`  | `None`  |  None |
-| [glodrik_configuration_lists.notification_subscriptions](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/vars/main.yml#L28)   |  None  | str   | `{{ glodrik_configuration_notification_subscriptions }}`  | `None`  |  None |
-| [glodrik_configuration_lists.grants](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/vars/main.yml#L29)   |  None  | str   | `{{ glodrik_configuration_grants }}`  | `None`  |  None |
+| [glodrik_configuration_lists.webhook_secrets](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/vars/main.yml#L28)   |  None  | str   | `{{ glodrik_configuration_webhook_secrets }}`  | `None`  |  None |
+| [glodrik_configuration_lists.notification_subscriptions](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/vars/main.yml#L29)   |  None  | str   | `{{ glodrik_configuration_notification_subscriptions }}`  | `None`  |  None |
+| [glodrik_configuration_lists.grants](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/vars/main.yml#L30)   |  None  | str   | `{{ glodrik_configuration_grants }}`  | `None`  |  None |
 <details>
 <summary><b>🖇️ Full Descriptions for vars in vars/main.yml</b></summary>
 <br>
@@ -559,6 +572,8 @@ Available variables are listed below, along with default values.
 <b>glodrik_configuration_lists.templates:</b> None
 <br>
 <b>glodrik_configuration_lists.schedules:</b> None
+<br>
+<b>glodrik_configuration_lists.webhook_secrets:</b> None
 <br>
 <b>glodrik_configuration_lists.notification_subscriptions:</b> None
 <br>
@@ -647,6 +662,7 @@ Description of all tasks and used modules.
 | Include tasks for roles on inventories | ansible.builtin.include_tasks | False |
 | Include tasks for templates | ansible.builtin.include_tasks | False |
 | Include tasks for schedules | ansible.builtin.include_tasks | False |
+| Include tasks for webhook secrets | ansible.builtin.include_tasks | False |
 | Include tasks for notification subscriptions | ansible.builtin.include_tasks | False |
 | Include tasks for roles on organizations, teams, folders and templates | ansible.builtin.include_tasks | False |
 | Include tasks for removal | ansible.builtin.include_tasks | False |
@@ -690,6 +706,7 @@ Description of all tasks and used modules.
 | ---- | ------ | --------- |
 | Read what exists | glodrik.platform.export | True |
 | Collect what to remove | ansible.builtin.set_fact | False |
+| Remove webhook secrets | glodrik.platform.webhook_secret | False |
 | Remove notification subscriptions | glodrik.platform.notification_subscription | False |
 | Remove schedules | glodrik.platform.schedule | False |
 | Remove templates | glodrik.platform.template | False |
@@ -737,6 +754,14 @@ Description of all tasks and used modules.
 | ---- | ------ | --------- |
 | Create users | glodrik.platform.user | False |
 | Create groups of users | glodrik.platform.user_group | False |
+
+#### File: tasks/webhook_secrets.yml
+
+| Name | Module | Has Conditions |
+| ---- | ------ | --------- |
+| Create webhook secrets | glodrik.platform.webhook_secret | False |
+| Start the list of new webhook secrets | ansible.builtin.set_fact | False |
+| Collect the new webhook secrets | ansible.builtin.set_fact | True |
 
 
 

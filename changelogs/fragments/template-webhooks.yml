@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: 2026 René Koch
+# SPDX-License-Identifier: GPL-3.0-or-later
+---
+minor_changes:
+  - "template - new option ``webhook_enabled``, to launch the template by webhook (needs Glodrik 0.2.3 or later)."
+  - "webhook_secret - new options ``template``, ``source`` and ``credential``, for the secrets of a template's
+     webhook and the credential that reports a job's result to the commit (needs Glodrik 0.2.3 or later)."
+  - "glodrik_configuration - templates take ``webhook_enabled``; the export writes it."
+  - "glodrik_configuration - new list ``webhook_secrets`` for the secrets of projects and templates; the secrets made
+     in a run are in the fact ``glodrik_configuration_new_webhook_secrets``. The export writes them without the
+     secret, and ``remove_unlisted`` takes ``webhook_secrets``."
+...

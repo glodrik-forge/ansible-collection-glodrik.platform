@@ -220,6 +220,7 @@ FIELDS = {
         "delegate_hosts": Field(),
         "strict_scope": Field(default=False),
         "allow_simultaneous": Field(default=False),
+        "webhook_enabled": Field(default=False),
         "extra_vars": Field(),
         "survey": Field(strip=True, ordered=True, clear=True),
         "timeout_seconds": Field(default=0),
@@ -357,6 +358,7 @@ CONFIG = {
     "folders": ("team", "path"),
     "templates": ("team", "folder", "name"),
     "schedules": ("team", "template", "project", "inventory_source", "remote_source", "name"),
+    "webhook_secrets": ("team", "project", "template", "name"),
     "notification_subscriptions": ("notifier", *_PLACE),
     "grants": (*_PLACE, "user", "group", "share_with"),
 }
