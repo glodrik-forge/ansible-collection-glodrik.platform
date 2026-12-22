@@ -173,7 +173,7 @@ class Export:
         for place, team, x in self._in_inventories("hosts"):
             fields = self.options("inventory_host", x, team)
             if x["sources"]:
-                fields = {k: v for k, v in fields.items() if k in ("credential", "gateway")}
+                fields = {k: v for k, v in fields.items() if k in ("credential", "gateway", "enabled")}
                 if not fields:
                     continue
             out.append({"name": x["name"], **place, **fields})

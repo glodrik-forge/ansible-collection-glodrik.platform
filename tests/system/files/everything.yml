@@ -130,6 +130,7 @@ inventory_hosts:
   - name: web2
     inventory: Servers
     team: Linux
+    enabled: false
 inventory_groups:
   - name: frontend
     inventory: Servers
@@ -146,6 +147,8 @@ inventory_sources:
     team: Linux
     project: Playbooks
     path: inventory/
+    enabled_var: runtime.powerState
+    enabled_value: poweredOn
 folders:
   - path: Empty
     team: Linux
