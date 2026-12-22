@@ -163,9 +163,10 @@ All variables are in the
 | --- | --- |
 | `organization`, `team`, `user`, `user_group`, `grant` | Who there is, and what they may do |
 | `credential`, `execution_environment`, `gateway` | What jobs run with |
-| `project`, `webhook_secret`, `sync` | Projects and their syncs |
+| `project`, `sync` | Projects and their syncs |
 | `inventory`, `inventory_host`, `inventory_group`, `inventory_source` | Inventories |
 | `folder`, `template`, `schedule` | Templates and their schedules |
+| `webhook_secret` | Webhooks that sync projects or launch templates |
 | `job_launch`, `job_wait`, `job_cancel` | Jobs |
 | `notifier`, `notification_subscription` | Notifications |
 | `library_namespace`, `library_publish`, `library_collection`, `library_remote_source` | The Library |

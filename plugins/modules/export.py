@@ -45,6 +45,7 @@ options:
       - folders
       - templates
       - schedules
+      - webhook_secrets
       - notifiers
       - notification_subscriptions
       - namespaces
@@ -120,6 +121,7 @@ def main():
                     "folders",
                     "templates",
                     "schedules",
+                    "webhook_secrets",
                     "notifiers",
                     "notification_subscriptions",
                     "namespaces",

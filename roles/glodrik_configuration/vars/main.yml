@@ -25,6 +25,7 @@ glodrik_configuration_lists:
   folders: "{{ glodrik_configuration_folders }}"
   templates: "{{ glodrik_configuration_templates }}"
   schedules: "{{ glodrik_configuration_schedules }}"
+  webhook_secrets: "{{ glodrik_configuration_webhook_secrets }}"
   notification_subscriptions: "{{ glodrik_configuration_notification_subscriptions }}"
   grants: "{{ glodrik_configuration_grants }}"
 

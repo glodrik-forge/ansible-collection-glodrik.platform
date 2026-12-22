@@ -138,6 +138,10 @@ argument_specs:
         type: "list"
         required: false
         description: "Schedules to manage"
+      glodrik_configuration_webhook_secrets:
+        type: "list"
+        required: false
+        description: "Webhook secrets of projects and templates to manage"
       glodrik_configuration_notification_subscriptions:
         type: "list"
         required: false

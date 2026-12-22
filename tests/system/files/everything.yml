@@ -47,6 +47,11 @@ credentials:
     connection:
       type: psrp
       auth: kerberos
+  - name: Git
+    team: Linux
+    kind: scm
+    username: git
+    password: "{{ test_password }}"
   - name: Vault
     kind: vault
     password: "{{ test_password }}"
@@ -170,6 +175,7 @@ templates:
     start_at_task: Update packages
     force_handlers: true
     become: true
+    webhook_enabled: true
     extra_vars:
       reboot: true
     survey: >-
@@ -211,6 +217,18 @@ schedules:
       frequency: hours
       interval: 2
     enabled: false
+webhook_secrets:
+  - name: Git server
+    project: Playbooks
+    team: Linux
+  - name: NetBox
+    template: Maintenance/Patching/Update servers
+    team: Linux
+  - name: GitLab
+    template: Maintenance/Patching/Update servers
+    team: Linux
+    source: gitlab
+    credential: Git
 notification_subscriptions:
   - notifier: Mail
     events: [failed]

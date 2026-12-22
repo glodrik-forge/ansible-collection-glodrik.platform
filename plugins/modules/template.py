@@ -120,6 +120,11 @@ options:
     description:
       - Whether its jobs may run at the same time.
     type: bool
+  webhook_enabled:
+    description:
+      - Whether other systems may launch it by webhook, with the secrets of M(glodrik.platform.webhook_secret). Its
+        jobs then run for the template's team (needs Glodrik 0.2.3 or later).
+    type: bool
   extra_vars:
     description:
       - Its extra variables. They replace all it has.
@@ -340,6 +345,7 @@ def main():
             "delegate_hosts": {"type": "list", "elements": "str"},
             "strict_scope": {"type": "bool"},
             "allow_simultaneous": {"type": "bool"},
+            "webhook_enabled": {"type": "bool"},
             "extra_vars": {"type": "dict"},
             "survey": {"type": "dict"},
             "timeout_seconds": {"type": "int"},

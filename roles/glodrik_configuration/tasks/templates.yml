@@ -53,6 +53,7 @@
     delegate_hosts: "{{ item['delegate_hosts'] | default(omit) }}"
     strict_scope: "{{ item['strict_scope'] | default(omit) }}"
     allow_simultaneous: "{{ item['allow_simultaneous'] | default(omit) }}"
+    webhook_enabled: "{{ item['webhook_enabled'] | default(omit) }}"
     extra_vars: "{{ item['extra_vars'] | default(omit) }}"
     survey: "{{ item['survey'] | default(omit) }}"
     timeout_seconds: "{{ item['timeout_seconds'] | default(omit) }}"
