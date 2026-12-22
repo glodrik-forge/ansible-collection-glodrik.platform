@@ -1,0 +1,37 @@
+# SPDX-FileCopyrightText: 2026 René Koch
+# SPDX-License-Identifier: GPL-3.0-or-later
+---
+DOCUMENTATION:
+  name: config_yaml
+  short_description: Write a configuration as YAML for the role
+  version_added: "1.2.0"
+  description:
+    - Returns a configuration as the text of a YAML file that P(glodrik.platform.config#lookup) reads.
+    - Text with a template, such as C({{ inventory_hostname }}) in a host's variables or a template's certificate
+      rules, gets C(!unsafe), so that Ansible doesn't evaluate it when the role reads the file.
+      C(ansible.builtin.to_nice_yaml) leaves that out.
+  author:
+    - René Koch (@scrat14)
+  options:
+    _input:
+      description:
+        - The configuration, such as M(glodrik.platform.export)'s RV(glodrik.platform.export#module:config) or a part of
+          it.
+      type: dict
+      required: true
+
+EXAMPLES: |
+  - name: Write the export, a file for each kind
+    ansible.builtin.copy:
+      content: "{{ {item.key: item.value} | glodrik.platform.config_yaml }}"
+      dest: "glodrik_config/{{ item.key }}.yml"
+      mode: "0644"
+    loop: "{{ glodrik_export.config | dict2items }}"
+    loop_control:
+      label: "{{ item.key }}"
+
+RETURN:
+  _value:
+    description: The YAML text.
+    type: str
+...

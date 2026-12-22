@@ -5,7 +5,7 @@
 
 from __future__ import annotations
 
-from .kinds import FIELDS, stripped
+from .kinds import FIELDS, HOST_REQUESTS, stripped
 
 
 class Export:
@@ -174,8 +174,10 @@ class Export:
             fields = self.options("inventory_host", x, team)
             if x["sources"]:
                 fields = {k: v for k, v in fields.items() if k in ("credential", "gateway", "enabled")}
-                if not fields:
-                    continue
+            if x.get("host_request_token"):
+                fields["host_request_token"] = "present"
+            if x["sources"] and not fields:
+                continue
             out.append({"name": x["name"], **place, **fields})
         return out
 
@@ -218,8 +220,18 @@ class Export:
                 continue
             folder = {"folder": "/".join(x["folder_path"])} if x["folder_path"] else {}
             fields = self.options("template", x, x["team_id"])
+            if settings := self.host_requests(x):
+                fields["host_requests"] = settings
             out.append({"name": x["name"], **self.owner(x["team_id"]), **folder, **fields})
         return out
+
+    def host_requests(self, template):
+        """A template's host request settings that aren't a new template's."""
+        found = self.module.client.get(f"/templates/{template['id']}/host-requests")
+        if found["ca_id"]:
+            found["ca"] = self.name_of("credential", found["ca_id"], template["team_id"])
+        keys = ("auth", "ca", "match", "reported_address")
+        return {k: found[k] for k in keys if found.get(k) != HOST_REQUESTS.get(k)}
 
     def path_of(self, scope_type, id):
         """(name or path, team's name) of a place, None if it isn't to be exported."""

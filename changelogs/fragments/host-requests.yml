@@ -1,0 +1,16 @@
+# SPDX-FileCopyrightText: 2026 René Koch
+# SPDX-License-Identifier: GPL-3.0-or-later
+---
+minor_changes:
+  - "template - new options ``host_requests_enabled`` and ``host_requests`` (auth, CA, certificate rules, reported
+     address), for hosts that ask for a run on themselves (needs Glodrik 0.2.3 or later)."
+  - "inventory_host - new option ``host_request_token``, to give a host a token for host requests; the token made is
+     in the result's ``host_request_token`` (needs Glodrik 0.2.3 or later)."
+  - "glodrik_configuration - templates take ``host_requests_enabled`` and ``host_requests``, hosts
+     ``host_request_token``; the tokens made in a run are in the fact
+     ``glodrik_configuration_new_host_request_tokens``. The export writes them, a host's token as ``present``."
+bugfixes:
+  - "export - text with templates, such as ``{{ inventory_hostname }}`` in a host's variables, came back evaluated when
+     the role read the written files. Write them with the new filter ``glodrik.platform.config_yaml`` instead of
+     ``to_nice_yaml``: it marks such text ``!unsafe``."
+...

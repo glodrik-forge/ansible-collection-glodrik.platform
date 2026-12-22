@@ -224,6 +224,7 @@ FIELDS = {
         "strict_scope": Field(default=False),
         "allow_simultaneous": Field(default=False),
         "webhook_enabled": Field(default=False),
+        "host_requests_enabled": Field(default=False),
         "extra_vars": Field(),
         "survey": Field(strip=True, ordered=True, clear=True),
         "timeout_seconds": Field(default=0),
@@ -307,6 +308,14 @@ FIELDS = {
         "library_jobs": Field(clear=True),
         "library_threads": Field(clear=True),
     },
+}
+
+# A new template's host request settings (GET /templates/{id}/host-requests).
+HOST_REQUESTS = {
+    "auth": "token",
+    "ca_id": None,
+    "match": [{"field": "san_dns", "value": "{{ inventory_hostname }}"}],
+    "reported_address": False,
 }
 
 

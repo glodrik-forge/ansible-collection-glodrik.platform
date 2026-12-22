@@ -34,14 +34,34 @@
     credential: "{{ item['credential'] | default(omit) }}"
     gateway: "{{ item['gateway'] | default(omit) }}"
     enabled: "{{ item['enabled'] | default(omit) }}"
+    host_request_token: "{{ item['host_request_token'] | default(omit) }}"
     glodrik_url: "{{ glodrik_configuration_url | default(omit, true) }}"
     glodrik_token: "{{ glodrik_configuration_token | default(omit, true) }}"
     validate_certs: "{{ glodrik_configuration_validate_certs }}"
     ca_path: "{{ glodrik_configuration_ca_path | default(omit, true) }}"
     timeout: "{{ glodrik_configuration_timeout }}"
+  register: _glodrik_configuration_inventory_hosts
   loop: "{{ _glodrik_configuration_config['inventory_hosts'] }}"
   loop_control:
     label: "{{ item['inventory'] }}: {{ item['name'] }}"
+  no_log: "{{ glodrik_configuration_no_log }}"
+
+- name: Start the list of new host request tokens
+  ansible.builtin.set_fact:
+    glodrik_configuration_new_host_request_tokens: []
+
+- name: Collect the new host request tokens
+  ansible.builtin.set_fact:
+    glodrik_configuration_new_host_request_tokens: >-
+      {{ glodrik_configuration_new_host_request_tokens
+      + [{'organization': item['item']['organization'], 'team': item['item']['team'] | default(none),
+      'inventory': item['item']['inventory'], 'name': item['item']['new_name'] | default(item['item']['name']),
+      'token': item['host_request_token']}] }}
+  loop: "{{ _glodrik_configuration_inventory_hosts['results'] }}"
+  loop_control:
+    label: "{{ item['item']['inventory'] }}: {{ item['item']['name'] }}"
+  when: item['host_request_token'] | default(none) is not none
+  no_log: "{{ glodrik_configuration_no_log }}"
 
 - name: Create groups of hosts
   glodrik.platform.inventory_group:

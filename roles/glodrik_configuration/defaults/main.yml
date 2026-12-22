@@ -133,7 +133,9 @@ glodrik_configuration_inventories: []
 
 # title: Hosts of inventories to manage
 # required: false
-# description: The options of the module inventory_host.
+# description: The options of the module inventory_host. Glodrik shows a host request token only once: the tokens
+#   made in a run are in the fact glodrik_configuration_new_host_request_tokens afterwards, each with organization,
+#   team, inventory, name and token, to put on the hosts.
 glodrik_configuration_inventory_hosts: []
 
 # title: Groups of inventories to manage
