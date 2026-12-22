@@ -78,6 +78,7 @@ def test_from_aap_survey_types():
     assert converted(type="integer", default="5")["default"] == 5
     assert converted(type="float", default="0.5")["default"] == 0.5
     assert "default" not in converted(type="password", default="$encrypted$")
+    assert "default" not in converted(type="password", default="plain")  # set apart: survey_password_defaults
     choice = converted(type="multiplechoice", choices="a\nb", default="a")
     assert (choice["type"], choice["choices"], choice["default"]) == ("choice", ["a", "b"], "a")
     assert "max" not in choice

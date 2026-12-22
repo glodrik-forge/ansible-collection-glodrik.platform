@@ -58,6 +58,9 @@
     host_requests: "{{ item['host_requests'] | default(omit) }}"
     extra_vars: "{{ item['extra_vars'] | default(omit) }}"
     survey: "{{ item['survey'] | default(omit) }}"
+    survey_enabled: "{{ item['survey_enabled'] | default(omit) }}"
+    survey_password_defaults: "{{ item['survey_password_defaults'] | default(omit) }}"
+    update_secrets: "{{ item['update_secrets'] | default(glodrik_configuration_update_secrets) }}"
     timeout_seconds: "{{ item['timeout_seconds'] | default(omit) }}"
     job_type: "{{ item['job_type'] | default(omit) }}"
     job_tags: "{{ item['job_tags'] | default(omit) }}"
@@ -76,5 +79,6 @@
   loop: "{{ _glodrik_configuration_config['templates'] }}"
   loop_control:
     label: "{{ item['name'] }}"
+  no_log: "{{ glodrik_configuration_no_log }}"
 
 ...

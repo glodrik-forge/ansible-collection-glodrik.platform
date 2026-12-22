@@ -39,8 +39,9 @@ def from_aap_survey(spec):
             default = _lines(default)
         elif kind in ("integer", "float") and isinstance(default, str) and default.strip():
             default = int(default) if kind == "integer" else float(default)
-        # AWX encrypts a password's default: it can't be read back.
-        if default not in (None, "", []) and not (kind == "password" and str(default).startswith("$encrypted$")):
+        # A password's default isn't part of Glodrik's survey (the template's survey_password_defaults), and AWX
+        # returns it encrypted anyway.
+        if default not in (None, "", []) and kind != "password":
             out["default"] = default
         if kind not in CHOICES:
             # AWX has these limits on every question it saved, also where they mean nothing.

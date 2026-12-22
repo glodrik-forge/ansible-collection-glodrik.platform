@@ -227,6 +227,7 @@ FIELDS = {
         "host_requests_enabled": Field(default=False),
         "extra_vars": Field(),
         "survey": Field(strip=True, ordered=True, clear=True),
+        "survey_enabled": Field(default=True),
         "timeout_seconds": Field(default=0),
         "job_type": Field("check_mode", default=False, names=_JOB_TYPE),
         "job_tags": Field(default="", joined=True),
