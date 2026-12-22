@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: 2026 René Koch
+# SPDX-License-Identifier: GPL-3.0-or-later
+---
+minor_changes:
+  - "job_launch - new options ``relaunch``, ``relaunch_hosts`` and ``relaunch_revision``, to launch a job again on
+     all its hosts or only on those that failed, with its own or the latest commit; ``organization``, ``team`` and
+     ``template`` are only needed for a template (needs Glodrik 0.2.3 or later)."
+...
