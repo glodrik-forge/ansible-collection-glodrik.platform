@@ -19,6 +19,7 @@
     cert_validity_hours: "{{ _glodrik_configuration_values['cert_validity_hours'] | default(omit) }}"
     worker_offline_seconds: "{{ _glodrik_configuration_values['worker_offline_seconds'] | default(omit) }}"
     no_worker_timeout_seconds: "{{ _glodrik_configuration_values['no_worker_timeout_seconds'] | default(omit) }}"
+    fact_cache_hours: "{{ _glodrik_configuration_values['fact_cache_hours'] | default(omit) }}"
     test_run_max_mb: "{{ _glodrik_configuration_values['test_run_max_mb'] | default(omit) }}"
     library_max_mb: "{{ _glodrik_configuration_values['library_max_mb'] | default(omit) }}"
     event_retention_days: "{{ _glodrik_configuration_values['event_retention_days'] | default(omit) }}"

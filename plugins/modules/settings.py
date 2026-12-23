@@ -92,6 +92,12 @@ options:
     description:
       - After how many seconds a job fails that no worker can take.
     type: float
+  fact_cache_hours:
+    description:
+      - >-
+        How many hours after they were gathered jobs of templates with the fact cache get a host's facts; V(0) is
+        always (needs Glodrik 0.2.3 or later).
+    type: float
   test_run_max_mb:
     description:
       - The largest upload of a test run, in MB.
@@ -231,6 +237,7 @@ def main():
             "cert_validity_hours": {"type": "float"},
             "worker_offline_seconds": {"type": "float"},
             "no_worker_timeout_seconds": {"type": "float"},
+            "fact_cache_hours": {"type": "float"},
             "test_run_max_mb": {"type": "float"},
             "library_max_mb": {"type": "float"},
             "event_retention_days": {"type": "int"},
