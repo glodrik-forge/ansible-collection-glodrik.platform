@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: 2026 René Koch
+# SPDX-License-Identifier: GPL-3.0-or-later
+---
+minor_changes:
+  - "template - new option ``fact_cache``, whether its jobs get the facts that earlier jobs gathered and store what
+     they gather (needs Glodrik 0.2.3 or later)."
+  - "settings - new option ``fact_cache_hours``, how long jobs get a host's stored facts (needs Glodrik 0.2.3 or
+     later)."
+  - "glodrik_configuration - templates take ``fact_cache`` and the settings ``fact_cache_hours``; the export writes
+     ``fact_cache`` when it's off."
+...

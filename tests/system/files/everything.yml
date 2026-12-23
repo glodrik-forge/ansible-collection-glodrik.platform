@@ -241,6 +241,7 @@ templates:
     credential: Shared
     survey: {questions: [{variable: version}]}
     survey_enabled: false
+    fact_cache: false
 schedules:
   - name: First Sunday
     template: Maintenance/Patching/Update servers

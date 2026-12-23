@@ -123,6 +123,13 @@ options:
     description:
       - Whether its jobs may run at the same time.
     type: bool
+  fact_cache:
+    description:
+      - >-
+        Whether its jobs get the facts that earlier jobs gathered and store what they gather (needs Glodrik 0.2.3 or
+        later). Glodrik takes V(true) for a new template. How long jobs get facts is
+        M(glodrik.platform.settings)'s O(glodrik.platform.settings#module:fact_cache_hours).
+    type: bool
   webhook_enabled:
     description:
       - Whether other systems may launch it by webhook, with the secrets of M(glodrik.platform.webhook_secret). Its
@@ -516,6 +523,7 @@ def main():
             "delegate_hosts": {"type": "list", "elements": "str"},
             "strict_scope": {"type": "bool"},
             "allow_simultaneous": {"type": "bool"},
+            "fact_cache": {"type": "bool"},
             "webhook_enabled": {"type": "bool"},
             "host_requests_enabled": {"type": "bool"},
             "host_requests": {

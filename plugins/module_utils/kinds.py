@@ -227,6 +227,7 @@ FIELDS = {
         "delegate_hosts": Field(),
         "strict_scope": Field(default=False),
         "allow_simultaneous": Field(default=False),
+        "fact_cache": Field(default=True),
         "webhook_enabled": Field(default=False),
         "host_requests_enabled": Field(default=False),
         "extra_vars": Field(),
