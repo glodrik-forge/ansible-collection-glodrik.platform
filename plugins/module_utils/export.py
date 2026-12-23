@@ -353,5 +353,7 @@ class Export:
                     who = {"group": x["group_name"], "role": x["role"]}
                 else:
                     who = {"user": x["username"], "role": x["role"]}
+                if x.get("removes"):
+                    who["removes"] = x["removes"]
                 out.append({**self._scope_options(scope_type, id), **who})
         return out
