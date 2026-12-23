@@ -65,6 +65,23 @@ options:
       - >-
         For V(project): the file or directory in the project. V(/) is the whole project.
     type: str
+  branch:
+    description:
+      - >-
+        For V(project): another branch, tag or commit than the project's, if the project allows a branch per template
+        (needs Glodrik 0.2.3 or later). Each sync then syncs it first. Not with O(sync_after_project). An empty text
+        goes back to the project's.
+    type: str
+  limit:
+    description:
+      - >-
+        The hosts it holds, as an Ansible limit (needs Glodrik 0.2.3 or later). An empty text is all.
+    type: str
+  verbosity:
+    description:
+      - How verbose C(ansible-inventory) is, V(0) to V(5) (needs Glodrik 0.2.3 or later).
+    type: int
+    choices: [0, 1, 2, 3, 4, 5]
   options:
     description:
       - >-
@@ -158,6 +175,16 @@ EXAMPLES = r"""
     path: inventory/production
     sync_after_project: true
 
+- name: Only the web servers, from the files of a test branch
+  glodrik.platform.inventory_source:
+    organization: Platform
+    inventory: Test servers
+    name: Git test branch
+    project: Linux inventory
+    path: inventory/production
+    branch: test
+    limit: web
+
 - name: Hosts from NetBox
   glodrik.platform.inventory_source:
     organization: Platform
@@ -235,6 +262,9 @@ def main():
             "kind": {"type": "str", "choices": ["project", "netbox", "foreman", "aws", "checkmk"]},
             "project": {"type": "str"},
             "path": {"type": "str"},
+            "branch": {"type": "str"},
+            "limit": {"type": "str"},
+            "verbosity": {"type": "int", "choices": [0, 1, 2, 3, 4, 5]},
             "options": {"type": "dict"},
             "credentials": {"type": "list", "elements": "str"},
             "vault_credentials": {"type": "list", "elements": "str"},
