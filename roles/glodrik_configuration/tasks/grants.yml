@@ -12,6 +12,7 @@
     group: "{{ item['group'] | default(omit) }}"
     share_with: "{{ item['share_with'] | default(omit) }}"
     role: "{{ item['role'] | default(omit) }}"
+    removes: "{{ item['removes'] | default(omit) }}"
     glodrik_url: "{{ glodrik_configuration_url | default(omit, true) }}"
     glodrik_token: "{{ glodrik_configuration_token | default(omit, true) }}"
     validate_certs: "{{ glodrik_configuration_validate_certs }}"

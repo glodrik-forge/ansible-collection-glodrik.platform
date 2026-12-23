@@ -12,6 +12,7 @@ version_added: "1.0.0"
 description:
   - Gives a user or a group a role on something in Glodrik, changes it and takes it away.
   - It also shares what one team owns with another team.
+  - It can take permissions away from a user or a group, even where they have a role further down.
 author:
   - René Koch (@scrat14)
 options:
@@ -61,6 +62,8 @@ options:
   role:
     description:
       - The role. Needed with O(user) and O(group) unless O(state=absent).
+      - V(removal) only takes away the permissions in O(removes) (needs Glodrik 0.2.3 or later).
+      - A removal stays a removal and a role a role. To switch, remove it first.
     type: str
     choices:
       - viewer
@@ -69,6 +72,23 @@ options:
       - tester
       - editor
       - admin
+      - removal
+  removes:
+    description:
+      - The permissions taken away from the user or group, here and on everything in there (needs Glodrik 0.2.3 or
+        later). They count even where the user or group has a role further down, but not for organization or team
+        admins.
+      - Without V(view) nothing is left.
+      - Needed with O(role=removal). An empty list gives everything back; left out, what the grant takes away stays
+        as it is.
+    type: list
+    elements: str
+    choices:
+      - view
+      - use
+      - run
+      - test
+      - edit
   state:
     description:
       - Whether it should exist.
@@ -111,6 +131,17 @@ EXAMPLES = r"""
     scope_team: Linux
     scope_name: Linux servers
     share_with: Databases
+
+- name: An operator of the team who may not run templates in one folder
+  glodrik.platform.grant:
+    organization: Platform
+    scope_type: folder
+    scope_team: Linux
+    scope_name: Servers/Production
+    user: carla
+    role: removal
+    removes:
+      - run
 """
 
 RETURN = r"""
@@ -154,8 +185,11 @@ def work(module):
         module.fail("role is required")
     if existing is not None:
         existing["name"] = existing["username"] or existing["group_name"] or existing["grantee_team_name"]
+    wanted = {"role": role}
+    if p["removes"] is not None:
+        wanted["removes"] = p["removes"]
     create = {"scope_type": p["scope_type"], "scope_id": scope, key: who}
-    return module.ensure("grant", existing, {"role": role}, create=create, path="/grants")
+    return module.ensure("grant", existing, wanted, create=create, path="/grants")
 
 
 def main():
@@ -183,11 +217,13 @@ def main():
             "user": {"type": "str"},
             "group": {"type": "str"},
             "share_with": {"type": "str"},
-            "role": {"type": "str", "choices": ["viewer", "use", "operator", "tester", "editor", "admin"]},
+            "role": {"type": "str", "choices": ["viewer", "use", "operator", "tester", "editor", "admin", "removal"]},
+            "removes": {"type": "list", "elements": "str", "choices": ["view", "use", "run", "test", "edit"]},
             "state": {"type": "str", "default": "present", "choices": ["present", "absent"]},
         },
-        mutually_exclusive=[("user", "group", "share_with")],
+        mutually_exclusive=[("user", "group", "share_with"), ("share_with", "removes")],
         required_one_of=[("user", "group", "share_with")],
+        required_if=[("role", "removal", ("removes",))],
     )
     module.run(work)
 

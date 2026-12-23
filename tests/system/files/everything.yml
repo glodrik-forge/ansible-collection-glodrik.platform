@@ -301,6 +301,13 @@ grants:
     scope_team: Linux
     user: collection-test
     role: operator
+    removes: [test]
+  - scope_type: folder
+    scope_name: Maintenance/Patching
+    scope_team: Linux
+    group: Admins
+    role: removal
+    removes: [run, edit]
   - scope_type: credential
     scope_name: Shared
     scope_team: Linux

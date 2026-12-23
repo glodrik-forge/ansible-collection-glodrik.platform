@@ -120,6 +120,9 @@ FIELDS = {
         "description": Field(default=""),
         "directory_groups": Field(),
     },
+    "grant": {
+        "removes": Field(),
+    },
     "credential": {
         "kind": Field(default="ssh", fixed=True),
         "username": Field(default=""),
