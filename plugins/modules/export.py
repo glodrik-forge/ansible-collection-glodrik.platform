@@ -12,6 +12,8 @@ version_added: "1.0.0"
 description:
   - Returns what an organization or a team has in Glodrik, in the form that the collection's modules and roles take.
   - Secrets aren't in it, as Glodrik never returns them. RV(secrets) names what has some.
+  - What Glodrik makes itself isn't in it either, as every organization and team gets it anyway, such as the
+    management execution environment and the Run commands template with its project.
 author:
   - René Koch (@scrat14)
 options:

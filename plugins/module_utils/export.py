@@ -51,8 +51,8 @@ class Export:
         return self.module.objects(kind, organization=self.org)
 
     def mine(self, kind):
-        """Those to export: the team's, or without a team all of the organization."""
-        found = [x for x in self.all(kind) if not x.get("built_in")]
+        """Those to export: the team's, or without a team all of the organization; not what comes with Glodrik."""
+        found = [x for x in self.all(kind) if not x.get("built_in") and x.get("kind") != "built_in"]
         return [x for x in found if self.team is None or x["team_id"] == self.team]
 
     def name_of(self, kind, id, team):
