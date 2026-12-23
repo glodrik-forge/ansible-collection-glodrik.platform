@@ -1,0 +1,7 @@
+# SPDX-FileCopyrightText: 2026 René Koch
+# SPDX-License-Identifier: GPL-3.0-or-later
+---
+bugfixes:
+  - "export - leaves out the project of Glodrik's Run commands templates too, which glodrik_configuration couldn't
+     configure again (``kind must be one of: git, local``)."
+...
