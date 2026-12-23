@@ -134,6 +134,7 @@ FIELDS = {
         "ssh_key_passphrase": Field(secret=True, flag="has_ssh_key_passphrase"),
         "become_password": Field(secret=True, flag="has_become_password"),
         "client_certificate": Field(secret=True, flag="has_client_certificate"),
+        "ask_at_launch": Field(),
     },
     "gateway": {
         "kind": Field(default="gateway", fixed=True),
@@ -178,6 +179,9 @@ FIELDS = {
         "kind": Field(default="project", fixed=True),
         "project": Field("project_id", ref="project"),
         "path": Field(),
+        "branch": Field(clear=True),
+        "limit": Field(default=""),
+        "verbosity": Field(default=0),
         "options": Field(),
         "credentials": Field("credential_ids", ref="credential", many=True),
         "vault_credentials": Field("vault_credential_ids", ref="credential", many=True),

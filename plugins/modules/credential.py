@@ -76,6 +76,19 @@ options:
       - >-
         For Windows: a client certificate with its private key, in PEM format.
     type: str
+  ask_at_launch:
+    description:
+      - >-
+        For V(ssh): the secrets that each launch by hand enters instead of storing them (needs Glodrik 0.2.3 or
+        later). Leave them out of the other options; a stored one is removed. Schedules, webhooks, host requests and
+        test runs can't launch jobs that use the credential. Enter them with M(glodrik.platform.job_launch)'s
+        O(glodrik.platform.job_launch#module:credential_secrets).
+    type: list
+    elements: str
+    choices:
+      - password
+      - become_password
+      - ssh_key_passphrase
   certificates:
     description:
       - >-
@@ -219,6 +232,17 @@ EXAMPLES = r"""
       type: psrp
       auth: kerberos
 
+- name: A login whose password each launch enters
+  glodrik.platform.credential:
+    organization: Platform
+    team: Linux
+    name: Admin login
+    kind: ssh
+    username: admin
+    ask_at_launch:
+      - password
+      - become_password
+
 - name: A token for git, left alone once it's there
   glodrik.platform.credential:
     organization: Platform
@@ -301,6 +325,11 @@ def main():
             "ssh_key_passphrase": {"type": "str", "no_log": True},
             "become_password": {"type": "str", "no_log": True},
             "client_certificate": {"type": "str", "no_log": True},
+            "ask_at_launch": {
+                "type": "list",
+                "elements": "str",
+                "choices": ["password", "become_password", "ssh_key_passphrase"],
+            },
             "certificates": {"type": "str"},
             "platform": {"type": "str", "choices": ["unix", "windows"]},
             "connection": {

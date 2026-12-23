@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: 2026 René Koch
+# SPDX-License-Identifier: GPL-3.0-or-later
+---
+minor_changes:
+  - "template - ``inventory`` is only needed when ``prompts`` doesn't have ``inventory``; an empty text removes it,
+     and each launch and schedule chooses one (needs Glodrik 0.2.3 or later)."
+  - "credential - new option ``ask_at_launch``, the secrets of a machine credential that each launch enters instead
+     of storing them: ``password``, ``become_password`` and ``ssh_key_passphrase`` (needs Glodrik 0.2.3 or later)."
+  - "job_launch - new option ``credential_secrets``, the secrets that the job's machine credentials prompt on launch
+     for, by credential name; for a launch and a relaunch (needs Glodrik 0.2.3 or later)."
+  - "inventory_source - new options ``branch``, ``limit`` and ``verbosity`` (needs Glodrik 0.2.3 or later)."
+  - "glodrik_configuration - credentials take ``ask_at_launch``, inventory sources ``branch``, ``limit`` and
+     ``verbosity``, templates may leave out ``inventory``; the export writes them."
+...

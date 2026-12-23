@@ -33,6 +33,11 @@ credentials:
     kind: ssh
     username: deploy
     password: "{{ test_password }}"
+  - name: Admin
+    team: Linux
+    kind: ssh
+    username: admin
+    ask_at_launch: [password, become_password]
   - name: Deployment
     team: Linux
     kind: environment
@@ -114,6 +119,7 @@ projects:
   - name: Playbooks
     team: Linux
     url: https://git.example.com/linux/playbooks.git
+    allow_branch_override: true
 remote_sources:
   - name: Galaxy
     kind: galaxy
@@ -163,6 +169,9 @@ inventory_sources:
     team: Linux
     project: Playbooks
     path: inventory/
+    branch: test
+    limit: web
+    verbosity: 2
     enabled_var: runtime.powerState
     enabled_value: poweredOn
 folders:
@@ -215,6 +224,13 @@ templates:
       | glodrik.platform.from_aap_survey }}
     survey_password_defaults:
       root_password: "{{ test_password }}"
+  - name: Reboot
+    team: Linux
+    project: Playbooks
+    playbook: reboot.yml
+    limit: all
+    credential: Admin
+    prompts: [inventory]
   # Uses the other team's credential: it must be shared before.
   - name: Deploy
     team: Web

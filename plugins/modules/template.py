@@ -60,7 +60,10 @@ options:
     type: str
   inventory:
     description:
-      - The inventory. Needed for a new template.
+      - The inventory. Needed for a new template, unless O(prompts) has V(inventory).
+      - >-
+        An empty text removes it, if O(prompts) has V(inventory): each launch and schedule then chooses one (needs
+        Glodrik 0.2.3 or later). Webhooks and host requests need it.
     type: str
   limit:
     description:
@@ -280,6 +283,17 @@ EXAMPLES = r"""
     prompts:
       - limit
 
+- name: A template whose inventory each launch chooses
+  glodrik.platform.template:
+    organization: Platform
+    team: Linux
+    name: Reboot servers
+    project: Linux playbooks
+    playbook: reboot.yml
+    limit: all
+    prompts:
+      - inventory
+
 - name: A check run of the web servers' tasks that asks how verbose to be
   glodrik.platform.template:
     organization: Platform
@@ -379,7 +393,8 @@ def work(module):
     moved = place if p["new_folder"] is None else p["new_folder"]
     target = p["new_name"] or p["name"]
     existing = existing or module.template(f"{moved}/{target}", team)
-    module.need(existing, "project", "playbook", "inventory", "limit")
+    chosen = "inventory" in (p["prompts"] or ())  # a launch chooses it: the template may have none
+    module.need(existing, "project", "playbook", "limit", *(() if chosen else ("inventory",)))
     wanted = module.values("template", org, team)[0]
     if wanted.get("survey"):
         wanted["survey"] = normal_survey(module, wanted["survey"])
