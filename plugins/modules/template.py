@@ -63,7 +63,7 @@ options:
       - The inventory. Needed for a new template, unless O(prompts) has V(inventory).
       - >-
         An empty text removes it, if O(prompts) has V(inventory): each launch and schedule then chooses one (needs
-        Glodrik 0.2.3 or later). Webhooks and host requests need it.
+        Glodrik 0.3.0 or later). Webhooks and host requests need it.
     type: str
   limit:
     description:
@@ -126,24 +126,24 @@ options:
   fact_cache:
     description:
       - >-
-        Whether its jobs get the facts that earlier jobs gathered and store what they gather (needs Glodrik 0.2.3 or
+        Whether its jobs get the facts that earlier jobs gathered and store what they gather (needs Glodrik 0.3.0 or
         later). Glodrik takes V(true) for a new template. How long jobs get facts is
         M(glodrik.platform.settings)'s O(glodrik.platform.settings#module:fact_cache_hours).
     type: bool
   webhook_enabled:
     description:
       - Whether other systems may launch it by webhook, with the secrets of M(glodrik.platform.webhook_secret). Its
-        jobs then run for the template's team (needs Glodrik 0.2.3 or later).
+        jobs then run for the template's team (needs Glodrik 0.3.0 or later).
     type: bool
   host_requests_enabled:
     description:
       - Whether hosts of its inventory may ask for a run on themselves, with their token or a client certificate.
-        Their jobs run for the template's team (needs Glodrik 0.2.3 or later).
+        Their jobs run for the template's team (needs Glodrik 0.3.0 or later).
     type: bool
   host_requests:
     description:
       - How hosts prove who they are in their requests, and where their jobs connect to. Needs admin on the
-        template; what's left out stays (needs Glodrik 0.2.3 or later).
+        template; what's left out stays (needs Glodrik 0.3.0 or later).
       - The URL the hosts call is in the result's RV(host_requests).
     type: dict
     suboptions:
@@ -203,12 +203,12 @@ options:
   survey_enabled:
     description:
       - Whether launches, schedules, webhooks and host requests ask its survey. Off, the survey stays as it is
-        (needs Glodrik 0.2.3 or later).
+        (needs Glodrik 0.3.0 or later).
     type: bool
   survey_password_defaults:
     description:
       - Defaults of the survey's password questions, by variable. A launch that leaves such a question empty gets
-        its default (needs Glodrik 0.2.3 or later).
+        its default (needs Glodrik 0.3.0 or later).
       - Glodrik stores them encrypted and never returns them. Those left out stay; an empty text removes one.
     type: dict
   timeout_seconds:

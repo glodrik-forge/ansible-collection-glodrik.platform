@@ -13,7 +13,7 @@ description:
   - Launches a template in Glodrik and waits for the job.
   - >-
     With O(relaunch), launches a finished job's template again, with the job's choices, on all its hosts or only on
-    those that failed (needs Glodrik 0.2.3 or later).
+    those that failed (needs Glodrik 0.3.0 or later).
 author:
   - René Koch (@scrat14)
 options:
@@ -134,7 +134,7 @@ options:
     description:
       - >-
         The secrets that the job's machine credentials prompt on launch for, by credential name (or ID, if two have
-        the same name) and secret: V(password), V(become_password) or V(ssh_key_passphrase) (needs Glodrik 0.2.3 or
+        the same name) and secret: V(password), V(become_password) or V(ssh_key_passphrase) (needs Glodrik 0.3.0 or
         later). Each one they prompt for is needed, also for a relaunch: a job forgets them when it ends.
       - >-
         The credentials are those of the inventory's hosts and groups and the one for hosts without their own, see

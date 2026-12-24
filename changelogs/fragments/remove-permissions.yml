@@ -3,6 +3,6 @@
 ---
 minor_changes:
   - "grant - new option ``removes``, the permissions taken away from a user or group, and the role ``removal``, which
-     only takes them away (needs Glodrik 0.2.3 or later)."
+     only takes them away (needs Glodrik 0.3.0 or later)."
   - "glodrik_configuration - grants take ``removes``; the export writes them."
 ...

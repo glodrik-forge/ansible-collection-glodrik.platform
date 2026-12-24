@@ -12,7 +12,7 @@ version_added: "1.0.0"
 description:
   - Creates and removes the secrets that git servers sync a project with when somebody pushes.
   - >-
-    Creates, changes and removes the secrets that other systems launch a template with (needs Glodrik 0.2.3 or
+    Creates, changes and removes the secrets that other systems launch a template with (needs Glodrik 0.3.0 or
     later). The template's O(glodrik.platform.template#module:webhook_enabled) turns its webhook on.
 author:
   - René Koch (@scrat14)
