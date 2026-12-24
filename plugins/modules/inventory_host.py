@@ -60,13 +60,13 @@ options:
     type: str
   enabled:
     description:
-      - Whether jobs include it. A disabled host stays in the inventory (needs Glodrik 0.2.3 or later).
+      - Whether jobs include it. A disabled host stays in the inventory (needs Glodrik 0.3.0 or later).
       - A host that a source's O(glodrik.platform.inventory_source#module:enabled_var) disables stays out of jobs
         either way.
     type: bool
   host_request_token:
     description:
-      - The host's token for host requests of templates that take tokens (needs Glodrik 0.2.3 or later).
+      - The host's token for host requests of templates that take tokens (needs Glodrik 0.3.0 or later).
       - V(present) makes one if the host has none. V(new) makes a new one each time; the old one stops working.
       - A token made is in the result's RV(host_request_token), only then. Jobs of such templates hand it to the host
         as C(glodrik_host_request_token), too.

@@ -15,7 +15,7 @@ description:
     source or a remote source of the Library.
   - >-
     A schedule runs for the team that owns its target, or for the organization. What it chooses for a template's
-    prompts must be the team's to use. Before Glodrik 0.2.3, it ran with the permissions of the user who changed it
+    prompts must be the team's to use. Before Glodrik 0.3.0, it ran with the permissions of the user who changed it
     last.
 author:
   - René Koch (@scrat14)

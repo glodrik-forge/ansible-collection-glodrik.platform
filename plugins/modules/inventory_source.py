@@ -69,17 +69,17 @@ options:
     description:
       - >-
         For V(project): another branch, tag or commit than the project's, if the project allows a branch per template
-        (needs Glodrik 0.2.3 or later). Each sync then syncs it first. Not with O(sync_after_project). An empty text
+        (needs Glodrik 0.3.0 or later). Each sync then syncs it first. Not with O(sync_after_project). An empty text
         goes back to the project's.
     type: str
   limit:
     description:
       - >-
-        The hosts it holds, as an Ansible limit (needs Glodrik 0.2.3 or later). An empty text is all.
+        The hosts it holds, as an Ansible limit (needs Glodrik 0.3.0 or later). An empty text is all.
     type: str
   verbosity:
     description:
-      - How verbose C(ansible-inventory) is, V(0) to V(5) (needs Glodrik 0.2.3 or later).
+      - How verbose C(ansible-inventory) is, V(0) to V(5) (needs Glodrik 0.3.0 or later).
     type: int
     choices: [0, 1, 2, 3, 4, 5]
   options:
@@ -136,7 +136,7 @@ options:
     description:
       - >-
         A host variable that the source reports, or a path into one such as V(runtime.powerState), that says whether
-        jobs include the host (needs Glodrik 0.2.3 or later). An empty text turns it off.
+        jobs include the host (needs Glodrik 0.3.0 or later). An empty text turns it off.
     type: str
   enabled_value:
     description:

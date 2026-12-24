@@ -96,7 +96,7 @@ options:
     description:
       - >-
         How many hours after they were gathered jobs of templates with the fact cache get a host's facts; V(0) is
-        always (needs Glodrik 0.2.3 or later).
+        always (needs Glodrik 0.3.0 or later).
     type: float
   test_run_max_mb:
     description:

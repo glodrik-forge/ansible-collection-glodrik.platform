@@ -62,7 +62,7 @@ options:
   role:
     description:
       - The role. Needed with O(user) and O(group) unless O(state=absent).
-      - V(removal) only takes away the permissions in O(removes) (needs Glodrik 0.2.3 or later).
+      - V(removal) only takes away the permissions in O(removes) (needs Glodrik 0.3.0 or later).
       - A removal stays a removal and a role a role. To switch, remove it first.
     type: str
     choices:
@@ -75,7 +75,7 @@ options:
       - removal
   removes:
     description:
-      - The permissions taken away from the user or group, here and on everything in there (needs Glodrik 0.2.3 or
+      - The permissions taken away from the user or group, here and on everything in there (needs Glodrik 0.3.0 or
         later). They count even where the user or group has a role further down, but not for organization or team
         admins.
       - Without V(view) nothing is left.
