@@ -31,6 +31,12 @@ options:
         The name of the gateway or gateway group for hosts that get none from themselves or their groups. An empty
         text removes it.
     type: str
+  zone:
+    description:
+      - >-
+        The worker zone of hosts that get none from themselves or their groups (needs Glodrik 0.3.0 or later). An
+        empty text removes it: the main zone.
+    type: str
   state:
     description:
       - Whether it should exist.
@@ -84,6 +90,7 @@ def main():
             "description": {"type": "str"},
             "variables": {"type": "dict"},
             "gateway": {"type": "str"},
+            "zone": {"type": "str"},
             "state": {"type": "str", "default": "present", "choices": ["present", "absent"]},
         },
     )

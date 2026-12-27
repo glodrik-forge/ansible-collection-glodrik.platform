@@ -78,7 +78,14 @@ KINDS = {
     "namespace": ("/namespaces", "namespace"),
     "remote_source": ("/remote-sources", "remote source"),
     "worker": ("/workers", "worker"),
+    "zone": ("/zones", "zone"),
 }
+
+# Kinds of the whole installation, by name: no organization, no team.
+GLOBAL = ("zone",)
+
+# Lists of a configuration with entries of the whole installation: no organization.
+NO_ORGANIZATION = ("organizations", "users", "zones")
 
 # Kinds owned by an organization or one of its teams.
 OWNED = (
@@ -176,6 +183,7 @@ FIELDS = {
         "description": Field(default=""),
         "variables": Field("vars"),
         "gateway": Field("gateway_id", ref="gateway"),
+        "zone": Field("zone_id", ref="zone"),
     },
     "inventory_source": {
         "description": Field(default=""),
@@ -200,6 +208,7 @@ FIELDS = {
         "enabled_value": Field(default=""),
         "machine_credential": Field("credential_id", ref="credential"),
         "gateway": Field("gateway_id", ref="gateway"),
+        "zone": Field("zone_id", ref="zone"),
     },
     "inventory_host": {
         "address": Field(),
@@ -207,6 +216,7 @@ FIELDS = {
         "variables": Field("vars"),
         "credential": Field("credential_id", ref="credential"),
         "gateway": Field("gateway_id", ref="gateway"),
+        "zone": Field("zone_id", ref="zone"),
         "enabled": Field(default=True),
     },
     "inventory_group": {
@@ -216,6 +226,7 @@ FIELDS = {
         "priority": Field(),
         "credential": Field("credential_id", ref="credential"),
         "gateway": Field("gateway_id", ref="gateway"),
+        "zone": Field("zone_id", ref="zone"),
     },
     "template": {
         "description": Field(default=""),
@@ -298,6 +309,7 @@ FIELDS = {
         "credential": Field("credential_id", ref="credential"),
         "proxy_credential": Field("proxy_credential_id", ref="credential"),
         "ca_credential": Field("ca_credential_id", ref="credential"),
+        "zone": Field("zone_id", ref="zone"),
         "skip_tls_verify": Field(default=False),
         "proxy_direct": Field(default=False),
         "collections": Field(strip=True),
@@ -318,6 +330,9 @@ FIELDS = {
         "parallel_jobs": Field(clear=True),
         "library_jobs": Field(clear=True),
         "library_threads": Field(clear=True),
+    },
+    "zone": {
+        "description": Field(default=""),
     },
 }
 
@@ -364,6 +379,7 @@ _PLACE = ("scope_type", "scope_team", "scope_name")
 CONFIG = {
     "organizations": ("name",),
     "users": ("username",),
+    "zones": ("name",),
     "teams": ("name",),
     "user_groups": ("name",),
     "credentials": _OWNED,
@@ -386,7 +402,16 @@ CONFIG = {
     "grants": (*_PLACE, "user", "group", "share_with"),
 }
 # Lists whose entries aren't a team's.
-NO_TEAM = ("organizations", "users", "teams", "user_groups", "library_files", "notification_subscriptions", "grants")
+NO_TEAM = (
+    "organizations",
+    "users",
+    "zones",
+    "teams",
+    "user_groups",
+    "library_files",
+    "notification_subscriptions",
+    "grants",
+)
 
 
 def identity(kind, entry, organization=None):
@@ -396,6 +421,6 @@ def identity(kind, entry, organization=None):
         values[CONFIG[kind].index("scope_type")] = entry.get("scope_type") or "organization"
     if kind == "schedules" and entry.get("inventory_source"):
         values.append(entry.get("inventory"))
-    if kind not in ("organizations", "users"):
+    if kind not in NO_ORGANIZATION:
         values.append(entry.get("organization") or organization)
     return tuple(str(x).strip("/") if x is not None else None for x in values)

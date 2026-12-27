@@ -38,6 +38,15 @@
   tags:
     - users
 
+- name: Include tasks for worker zones
+  ansible.builtin.include_tasks:
+    file: zones.yml
+    apply:
+      tags:
+        - zones
+  tags:
+    - zones
+
 - name: Include tasks for credentials
   ansible.builtin.include_tasks:
     file: credentials.yml

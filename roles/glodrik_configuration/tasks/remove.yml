@@ -312,6 +312,19 @@
   loop_control:
     label: "{{ item['name'] }}"
 
+- name: Remove worker zones
+  glodrik.platform.zone:
+    name: "{{ item['name'] }}"
+    state: absent
+    glodrik_url: "{{ glodrik_configuration_url | default(omit, true) }}"
+    glodrik_token: "{{ glodrik_configuration_token | default(omit, true) }}"
+    validate_certs: "{{ glodrik_configuration_validate_certs }}"
+    ca_path: "{{ glodrik_configuration_ca_path | default(omit, true) }}"
+    timeout: "{{ glodrik_configuration_timeout }}"
+  loop: "{{ _glodrik_configuration_removals['zones'] }}"
+  loop_control:
+    label: "{{ item['name'] }}"
+
 - name: Remove users
   glodrik.platform.user:
     username: "{{ item['username'] }}"

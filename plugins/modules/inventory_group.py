@@ -69,6 +69,12 @@ options:
     description:
       - The gateway its hosts are reached through. An empty text removes it.
     type: str
+  zone:
+    description:
+      - >-
+        The worker zone of its hosts that have none of their own (needs Glodrik 0.3.0 or later). An empty text
+        removes it.
+    type: str
   state:
     description:
       - Whether it should exist.
@@ -149,6 +155,7 @@ def main():
             "priority": {"type": "int"},
             "credential": {"type": "str"},
             "gateway": {"type": "str"},
+            "zone": {"type": "str"},
             "state": {"type": "str", "default": "present", "choices": ["present", "absent"]},
         },
     )

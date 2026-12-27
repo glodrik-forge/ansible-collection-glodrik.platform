@@ -12,9 +12,9 @@ Configures Glodrik as code, from variables and from files in git repositories
 
 | Role information                | Value           |
 |--------------------- |-----------------|
-| Last dev update      | 2026-12-22 |
+| Last dev update      | 2026-12-27 |
 | Last release         | 2026-12-14 |
-| README update        | 2026-12-22 |
+| README update        | 2026-12-27 |
 | Version              | 1.1.0 |
 | Category             | Ansible |
 | Sub category         | Configuration |
@@ -170,6 +170,15 @@ Configures Glodrik as code, from variables and from files in git repositories
     - **Type**: list
     - **Default**: none
     - **Description**: Users to manage
+  
+  
+  
+
+  - **glodrik_configuration_zones**
+    - **Required**: False
+    - **Type**: list
+    - **Default**: none
+    - **Description**: Worker zones to manage
   
   
   
@@ -396,25 +405,26 @@ Available variables are listed below, along with default values.
 | [glodrik_configuration_organizations](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/defaults/main.yml#L72)   |  false  | list   | `[]`  | `None`  |  Organizations to manage |
 | [glodrik_configuration_teams](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/defaults/main.yml#L77)   |  false  | list   | `[]`  | `None`  |  Teams to manage |
 | [glodrik_configuration_users](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/defaults/main.yml#L82)   |  false  | list   | `[]`  | `None`  |  Users to manage |
-| [glodrik_configuration_user_groups](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/defaults/main.yml#L87)   |  false  | list   | `[]`  | `None`  |  Groups of users to manage |
-| [glodrik_configuration_credentials](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/defaults/main.yml#L92)   |  false  | list   | `[]`  | `None`  |  Credentials to manage |
-| [glodrik_configuration_execution_environments](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/defaults/main.yml#L97)   |  false  | list   | `[]`  | `None`  |  Execution environments to manage |
-| [glodrik_configuration_gateways](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/defaults/main.yml#L102)   |  false  | list   | `[]`  | `None`  |  Gateways to manage |
-| [glodrik_configuration_notifiers](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/defaults/main.yml#L107)   |  false  | list   | `[]`  | `None`  |  Notifiers to manage |
-| [glodrik_configuration_namespaces](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/defaults/main.yml#L112)   |  false  | list   | `[]`  | `None`  |  Namespaces of the Library to manage |
-| [glodrik_configuration_library_files](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/defaults/main.yml#L117)   |  false  | list   | `[]`  | `None`  |  Tarballs of collections and roles to publish in the Library |
-| [glodrik_configuration_remote_sources](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/defaults/main.yml#L122)   |  false  | list   | `[]`  | `None`  |  Remote sources of the Library to manage |
-| [glodrik_configuration_projects](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/defaults/main.yml#L127)   |  false  | list   | `[]`  | `None`  |  Projects to manage |
-| [glodrik_configuration_inventories](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/defaults/main.yml#L132)   |  false  | list   | `[]`  | `None`  |  Inventories to manage |
-| [glodrik_configuration_inventory_hosts](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/defaults/main.yml#L139)   |  false  | list   | `[]`  | `None`  |  Hosts of inventories to manage |
-| [glodrik_configuration_inventory_groups](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/defaults/main.yml#L144)   |  false  | list   | `[]`  | `None`  |  Groups of inventories to manage |
-| [glodrik_configuration_inventory_sources](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/defaults/main.yml#L149)   |  false  | list   | `[]`  | `None`  |  Sources of inventories to manage |
-| [glodrik_configuration_folders](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/defaults/main.yml#L154)   |  false  | list   | `[]`  | `None`  |  Folders for templates to manage |
-| [glodrik_configuration_templates](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/defaults/main.yml#L159)   |  false  | list   | `[]`  | `None`  |  Templates to manage |
-| [glodrik_configuration_schedules](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/defaults/main.yml#L164)   |  false  | list   | `[]`  | `None`  |  Schedules to manage |
-| [glodrik_configuration_webhook_secrets](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/defaults/main.yml#L171)   |  false  | list   | `[]`  | `None`  |  Webhook secrets of projects and templates to manage |
-| [glodrik_configuration_notification_subscriptions](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/defaults/main.yml#L176)   |  false  | list   | `[]`  | `None`  |  What notifiers notify about |
-| [glodrik_configuration_grants](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/defaults/main.yml#L181)   |  false  | list   | `[]`  | `None`  |  Roles of users and groups, and what teams share |
+| [glodrik_configuration_zones](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/defaults/main.yml#L87)   |  false  | list   | `[]`  | `None`  |  Worker zones to manage |
+| [glodrik_configuration_user_groups](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/defaults/main.yml#L92)   |  false  | list   | `[]`  | `None`  |  Groups of users to manage |
+| [glodrik_configuration_credentials](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/defaults/main.yml#L97)   |  false  | list   | `[]`  | `None`  |  Credentials to manage |
+| [glodrik_configuration_execution_environments](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/defaults/main.yml#L102)   |  false  | list   | `[]`  | `None`  |  Execution environments to manage |
+| [glodrik_configuration_gateways](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/defaults/main.yml#L107)   |  false  | list   | `[]`  | `None`  |  Gateways to manage |
+| [glodrik_configuration_notifiers](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/defaults/main.yml#L112)   |  false  | list   | `[]`  | `None`  |  Notifiers to manage |
+| [glodrik_configuration_namespaces](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/defaults/main.yml#L117)   |  false  | list   | `[]`  | `None`  |  Namespaces of the Library to manage |
+| [glodrik_configuration_library_files](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/defaults/main.yml#L122)   |  false  | list   | `[]`  | `None`  |  Tarballs of collections and roles to publish in the Library |
+| [glodrik_configuration_remote_sources](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/defaults/main.yml#L127)   |  false  | list   | `[]`  | `None`  |  Remote sources of the Library to manage |
+| [glodrik_configuration_projects](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/defaults/main.yml#L132)   |  false  | list   | `[]`  | `None`  |  Projects to manage |
+| [glodrik_configuration_inventories](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/defaults/main.yml#L137)   |  false  | list   | `[]`  | `None`  |  Inventories to manage |
+| [glodrik_configuration_inventory_hosts](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/defaults/main.yml#L144)   |  false  | list   | `[]`  | `None`  |  Hosts of inventories to manage |
+| [glodrik_configuration_inventory_groups](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/defaults/main.yml#L149)   |  false  | list   | `[]`  | `None`  |  Groups of inventories to manage |
+| [glodrik_configuration_inventory_sources](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/defaults/main.yml#L154)   |  false  | list   | `[]`  | `None`  |  Sources of inventories to manage |
+| [glodrik_configuration_folders](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/defaults/main.yml#L159)   |  false  | list   | `[]`  | `None`  |  Folders for templates to manage |
+| [glodrik_configuration_templates](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/defaults/main.yml#L164)   |  false  | list   | `[]`  | `None`  |  Templates to manage |
+| [glodrik_configuration_schedules](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/defaults/main.yml#L169)   |  false  | list   | `[]`  | `None`  |  Schedules to manage |
+| [glodrik_configuration_webhook_secrets](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/defaults/main.yml#L176)   |  false  | list   | `[]`  | `None`  |  Webhook secrets of projects and templates to manage |
+| [glodrik_configuration_notification_subscriptions](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/defaults/main.yml#L181)   |  false  | list   | `[]`  | `None`  |  What notifiers notify about |
+| [glodrik_configuration_grants](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/defaults/main.yml#L186)   |  false  | list   | `[]`  | `None`  |  Roles of users and groups, and what teams share |
 <details>
 <summary><b>🖇️ Full descriptions for vars in defaults/main.yml</b></summary>
 <br>
@@ -449,6 +459,8 @@ Available variables are listed below, along with default values.
 <b>glodrik_configuration_teams:</b> The options of the module team.
 <br>
 <b>glodrik_configuration_users:</b> The options of the module user.
+<br>
+<b>glodrik_configuration_zones:</b> The options of the module zone. They belong to the whole installation.
 <br>
 <b>glodrik_configuration_user_groups:</b> The options of the module user_group.
 <br>
@@ -508,26 +520,27 @@ Available variables are listed below, along with default values.
 | [glodrik_configuration_lists.settings](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/vars/main.yml#L8)   |  None  | str   | `{{ glodrik_configuration_settings }}`  | `None`  |  None |
 | [glodrik_configuration_lists.organizations](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/vars/main.yml#L9)   |  None  | str   | `{{ glodrik_configuration_organizations }}`  | `None`  |  None |
 | [glodrik_configuration_lists.users](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/vars/main.yml#L10)   |  None  | str   | `{{ glodrik_configuration_users }}`  | `None`  |  None |
-| [glodrik_configuration_lists.teams](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/vars/main.yml#L11)   |  None  | str   | `{{ glodrik_configuration_teams }}`  | `None`  |  None |
-| [glodrik_configuration_lists.user_groups](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/vars/main.yml#L12)   |  None  | str   | `{{ glodrik_configuration_user_groups }}`  | `None`  |  None |
-| [glodrik_configuration_lists.credentials](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/vars/main.yml#L13)   |  None  | str   | `{{ glodrik_configuration_credentials }}`  | `None`  |  None |
-| [glodrik_configuration_lists.execution_environments](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/vars/main.yml#L14)   |  None  | str   | `{{ glodrik_configuration_execution_environments }}`  | `None`  |  None |
-| [glodrik_configuration_lists.gateways](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/vars/main.yml#L15)   |  None  | str   | `{{ glodrik_configuration_gateways }}`  | `None`  |  None |
-| [glodrik_configuration_lists.notifiers](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/vars/main.yml#L16)   |  None  | str   | `{{ glodrik_configuration_notifiers }}`  | `None`  |  None |
-| [glodrik_configuration_lists.namespaces](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/vars/main.yml#L17)   |  None  | str   | `{{ glodrik_configuration_namespaces }}`  | `None`  |  None |
-| [glodrik_configuration_lists.library_files](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/vars/main.yml#L18)   |  None  | str   | `{{ glodrik_configuration_library_files }}`  | `None`  |  None |
-| [glodrik_configuration_lists.remote_sources](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/vars/main.yml#L19)   |  None  | str   | `{{ glodrik_configuration_remote_sources }}`  | `None`  |  None |
-| [glodrik_configuration_lists.projects](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/vars/main.yml#L20)   |  None  | str   | `{{ glodrik_configuration_projects }}`  | `None`  |  None |
-| [glodrik_configuration_lists.inventories](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/vars/main.yml#L21)   |  None  | str   | `{{ glodrik_configuration_inventories }}`  | `None`  |  None |
-| [glodrik_configuration_lists.inventory_hosts](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/vars/main.yml#L22)   |  None  | str   | `{{ glodrik_configuration_inventory_hosts }}`  | `None`  |  None |
-| [glodrik_configuration_lists.inventory_groups](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/vars/main.yml#L23)   |  None  | str   | `{{ glodrik_configuration_inventory_groups }}`  | `None`  |  None |
-| [glodrik_configuration_lists.inventory_sources](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/vars/main.yml#L24)   |  None  | str   | `{{ glodrik_configuration_inventory_sources }}`  | `None`  |  None |
-| [glodrik_configuration_lists.folders](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/vars/main.yml#L25)   |  None  | str   | `{{ glodrik_configuration_folders }}`  | `None`  |  None |
-| [glodrik_configuration_lists.templates](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/vars/main.yml#L26)   |  None  | str   | `{{ glodrik_configuration_templates }}`  | `None`  |  None |
-| [glodrik_configuration_lists.schedules](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/vars/main.yml#L27)   |  None  | str   | `{{ glodrik_configuration_schedules }}`  | `None`  |  None |
-| [glodrik_configuration_lists.webhook_secrets](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/vars/main.yml#L28)   |  None  | str   | `{{ glodrik_configuration_webhook_secrets }}`  | `None`  |  None |
-| [glodrik_configuration_lists.notification_subscriptions](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/vars/main.yml#L29)   |  None  | str   | `{{ glodrik_configuration_notification_subscriptions }}`  | `None`  |  None |
-| [glodrik_configuration_lists.grants](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/vars/main.yml#L30)   |  None  | str   | `{{ glodrik_configuration_grants }}`  | `None`  |  None |
+| [glodrik_configuration_lists.zones](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/vars/main.yml#L11)   |  None  | str   | `{{ glodrik_configuration_zones }}`  | `None`  |  None |
+| [glodrik_configuration_lists.teams](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/vars/main.yml#L12)   |  None  | str   | `{{ glodrik_configuration_teams }}`  | `None`  |  None |
+| [glodrik_configuration_lists.user_groups](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/vars/main.yml#L13)   |  None  | str   | `{{ glodrik_configuration_user_groups }}`  | `None`  |  None |
+| [glodrik_configuration_lists.credentials](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/vars/main.yml#L14)   |  None  | str   | `{{ glodrik_configuration_credentials }}`  | `None`  |  None |
+| [glodrik_configuration_lists.execution_environments](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/vars/main.yml#L15)   |  None  | str   | `{{ glodrik_configuration_execution_environments }}`  | `None`  |  None |
+| [glodrik_configuration_lists.gateways](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/vars/main.yml#L16)   |  None  | str   | `{{ glodrik_configuration_gateways }}`  | `None`  |  None |
+| [glodrik_configuration_lists.notifiers](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/vars/main.yml#L17)   |  None  | str   | `{{ glodrik_configuration_notifiers }}`  | `None`  |  None |
+| [glodrik_configuration_lists.namespaces](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/vars/main.yml#L18)   |  None  | str   | `{{ glodrik_configuration_namespaces }}`  | `None`  |  None |
+| [glodrik_configuration_lists.library_files](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/vars/main.yml#L19)   |  None  | str   | `{{ glodrik_configuration_library_files }}`  | `None`  |  None |
+| [glodrik_configuration_lists.remote_sources](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/vars/main.yml#L20)   |  None  | str   | `{{ glodrik_configuration_remote_sources }}`  | `None`  |  None |
+| [glodrik_configuration_lists.projects](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/vars/main.yml#L21)   |  None  | str   | `{{ glodrik_configuration_projects }}`  | `None`  |  None |
+| [glodrik_configuration_lists.inventories](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/vars/main.yml#L22)   |  None  | str   | `{{ glodrik_configuration_inventories }}`  | `None`  |  None |
+| [glodrik_configuration_lists.inventory_hosts](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/vars/main.yml#L23)   |  None  | str   | `{{ glodrik_configuration_inventory_hosts }}`  | `None`  |  None |
+| [glodrik_configuration_lists.inventory_groups](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/vars/main.yml#L24)   |  None  | str   | `{{ glodrik_configuration_inventory_groups }}`  | `None`  |  None |
+| [glodrik_configuration_lists.inventory_sources](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/vars/main.yml#L25)   |  None  | str   | `{{ glodrik_configuration_inventory_sources }}`  | `None`  |  None |
+| [glodrik_configuration_lists.folders](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/vars/main.yml#L26)   |  None  | str   | `{{ glodrik_configuration_folders }}`  | `None`  |  None |
+| [glodrik_configuration_lists.templates](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/vars/main.yml#L27)   |  None  | str   | `{{ glodrik_configuration_templates }}`  | `None`  |  None |
+| [glodrik_configuration_lists.schedules](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/vars/main.yml#L28)   |  None  | str   | `{{ glodrik_configuration_schedules }}`  | `None`  |  None |
+| [glodrik_configuration_lists.webhook_secrets](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/vars/main.yml#L29)   |  None  | str   | `{{ glodrik_configuration_webhook_secrets }}`  | `None`  |  None |
+| [glodrik_configuration_lists.notification_subscriptions](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/vars/main.yml#L30)   |  None  | str   | `{{ glodrik_configuration_notification_subscriptions }}`  | `None`  |  None |
+| [glodrik_configuration_lists.grants](https://github.com/glodrik-forge/ansible-collection-glodrik.platform/blob/main/roles/glodrik_configuration/vars/main.yml#L31)   |  None  | str   | `{{ glodrik_configuration_grants }}`  | `None`  |  None |
 <details>
 <summary><b>🖇️ Full Descriptions for vars in vars/main.yml</b></summary>
 <br>
@@ -538,6 +551,8 @@ Available variables are listed below, along with default values.
 <b>glodrik_configuration_lists.organizations:</b> None
 <br>
 <b>glodrik_configuration_lists.users:</b> None
+<br>
+<b>glodrik_configuration_lists.zones:</b> None
 <br>
 <b>glodrik_configuration_lists.teams:</b> None
 <br>
@@ -646,6 +661,7 @@ Description of all tasks and used modules.
 | Include tasks for settings | ansible.builtin.include_tasks | False |
 | Include tasks for organizations and teams | ansible.builtin.include_tasks | False |
 | Include tasks for users and groups | ansible.builtin.include_tasks | False |
+| Include tasks for worker zones | ansible.builtin.include_tasks | False |
 | Include tasks for credentials | ansible.builtin.include_tasks | False |
 | Include tasks for roles on credentials | ansible.builtin.include_tasks | False |
 | Include tasks for execution environments | ansible.builtin.include_tasks | False |
@@ -726,6 +742,7 @@ Description of all tasks and used modules.
 | Remove grants | glodrik.platform.grant | False |
 | Remove credentials | glodrik.platform.credential | False |
 | Remove groups of users | glodrik.platform.user_group | False |
+| Remove worker zones | glodrik.platform.zone | False |
 | Remove users | glodrik.platform.user | False |
 | Remove teams | glodrik.platform.team | False |
 | Remove organizations | glodrik.platform.organization | False |
@@ -764,6 +781,12 @@ Description of all tasks and used modules.
 | Create webhook secrets | glodrik.platform.webhook_secret | False |
 | Start the list of new webhook secrets | ansible.builtin.set_fact | False |
 | Collect the new webhook secrets | ansible.builtin.set_fact | True |
+
+#### File: tasks/zones.yml
+
+| Name | Module | Has Conditions |
+| ---- | ------ | --------- |
+| Create worker zones | glodrik.platform.zone | False |
 
 
 

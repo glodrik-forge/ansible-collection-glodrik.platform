@@ -17,10 +17,10 @@ description:
   - With C(defaults), a file sets options for all entries of a kind in the same file.
   - The files may use variables and values encrypted with Ansible Vault. Ansible evaluates templates in them when it
     configures Glodrik. Mark those that a playbook should evaluate later as C(!unsafe), such as in a host's variables.
-  - The kinds are C(organizations), C(users), C(teams), C(user_groups), C(credentials), C(execution_environments),
-    C(gateways), C(notifiers), C(namespaces), C(library_files), C(remote_sources), C(projects), C(inventories),
-    C(inventory_hosts), C(inventory_groups), C(inventory_sources), C(folders), C(templates), C(schedules),
-    C(webhook_secrets), C(notification_subscriptions) and C(grants).
+  - The kinds are C(organizations), C(users), C(zones), C(teams), C(user_groups), C(credentials),
+    C(execution_environments), C(gateways), C(notifiers), C(namespaces), C(library_files), C(remote_sources),
+    C(projects), C(inventories), C(inventory_hosts), C(inventory_groups), C(inventory_sources), C(folders),
+    C(templates), C(schedules), C(webhook_secrets), C(notification_subscriptions) and C(grants).
 author:
   - René Koch (@scrat14)
 options:
@@ -80,7 +80,7 @@ import yaml
 from ansible.errors import AnsibleLookupError
 from ansible.parsing.plugin_docs import read_docstring
 from ansible.plugins.lookup import LookupBase
-from ansible_collections.glodrik.platform.plugins.module_utils.kinds import CONFIG, NO_TEAM, identity
+from ansible_collections.glodrik.platform.plugins.module_utils.kinds import CONFIG, NO_ORGANIZATION, NO_TEAM, identity
 
 FRAGMENT = "glodrik.platform."
 # The modules whose names aren't the singular of their list's.
@@ -173,7 +173,7 @@ class LookupModule(LookupBase):
 
     def _complete(self, kind, entry):
         organization, team = self.get_option("organization"), self.get_option("team")
-        if organization and kind not in ("organizations", "users"):
+        if organization and kind not in NO_ORGANIZATION:
             entry.setdefault("organization", organization)
         if team and kind not in NO_TEAM:
             entry.setdefault("team", team)
