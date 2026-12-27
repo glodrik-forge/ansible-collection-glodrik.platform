@@ -198,6 +198,8 @@ FIELDS = {
         "timeout_seconds": Field(default=300),
         "enabled_var": Field(default=""),
         "enabled_value": Field(default=""),
+        "machine_credential": Field("credential_id", ref="credential"),
+        "gateway": Field("gateway_id", ref="gateway"),
     },
     "inventory_host": {
         "address": Field(),

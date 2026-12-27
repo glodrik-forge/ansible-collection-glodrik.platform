@@ -113,6 +113,8 @@
     timeout_seconds: "{{ item['timeout_seconds'] | default(omit) }}"
     enabled_var: "{{ item['enabled_var'] | default(omit) }}"
     enabled_value: "{{ item['enabled_value'] | default(omit) }}"
+    machine_credential: "{{ item['machine_credential'] | default(omit) }}"
+    gateway: "{{ item['gateway'] | default(omit) }}"
     position: "{{ item['position'] | default(omit) }}"
     glodrik_url: "{{ glodrik_configuration_url | default(omit, true) }}"
     glodrik_token: "{{ glodrik_configuration_token | default(omit, true) }}"

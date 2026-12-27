@@ -144,6 +144,18 @@ options:
         With O(enabled_var), the value that means enabled, such as V(poweredOn). Without one, a true value means
         enabled: V(true), V(yes), V(on) or a number other than 0.
     type: str
+  machine_credential:
+    description:
+      - >-
+        The machine credential of the hosts it reports that get none from themselves or their groups (needs Glodrik
+        0.3.0 or later). V(glodrik_credential) in its variables wins. An empty text removes it.
+    type: str
+  gateway:
+    description:
+      - >-
+        The gateway or gateway group of the hosts it reports that get none from themselves or their groups (needs
+        Glodrik 0.3.0 or later). V(glodrik_gateway) in its variables wins. An empty text removes it.
+    type: str
   position:
     description:
       - Its place among the inventory's sources, from 1. The variables of later sources win.
@@ -278,6 +290,8 @@ def main():
             "timeout_seconds": {"type": "int"},
             "enabled_var": {"type": "str"},
             "enabled_value": {"type": "str"},
+            "machine_credential": {"type": "str"},
+            "gateway": {"type": "str"},
             "position": {"type": "int"},
             "state": {"type": "str", "default": "present", "choices": ["present", "absent"]},
         },
