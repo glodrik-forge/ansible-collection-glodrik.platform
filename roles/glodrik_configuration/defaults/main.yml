@@ -81,6 +81,11 @@ glodrik_configuration_teams: []
 # description: The options of the module user.
 glodrik_configuration_users: []
 
+# title: Worker zones to manage
+# required: false
+# description: The options of the module zone. They belong to the whole installation.
+glodrik_configuration_zones: []
+
 # title: Groups of users to manage
 # required: false
 # description: The options of the module user_group.

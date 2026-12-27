@@ -37,4 +37,5 @@ action_groups:
     - user_group
     - webhook_secret
     - worker
+    - zone
 ...

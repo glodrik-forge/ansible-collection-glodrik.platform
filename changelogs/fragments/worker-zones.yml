@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 René Koch
+# SPDX-License-Identifier: GPL-3.0-or-later
+---
+minor_changes:
+  - "zone - new module for Glodrik's worker zones (needs Glodrik 0.3.0 or later); the role's list ``zones``, the tag
+     ``zones``, and the export's kind ``zones``."
+  - "inventory, inventory_host, inventory_group - the option ``zone``, the worker zone whose workers run the jobs of
+     the hosts."
+  - "inventory_source, library_remote_source - the option ``zone``, the worker zone their syncs run in."
+...

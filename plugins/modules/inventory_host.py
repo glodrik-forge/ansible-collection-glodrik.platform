@@ -11,7 +11,7 @@ short_description: Manage hosts of an inventory
 version_added: "1.0.0"
 description:
   - Creates, changes and removes hosts of an inventory in Glodrik.
-  - For a host that an inventory source reports, only O(credential), O(gateway) and O(enabled) can change.
+  - For a host that an inventory source reports, only O(credential), O(gateway), O(zone) and O(enabled) can change.
 author:
   - René Koch (@scrat14)
 options:
@@ -57,6 +57,12 @@ options:
   gateway:
     description:
       - The gateway it's reached through. An empty text removes it.
+    type: str
+  zone:
+    description:
+      - >-
+        The worker zone whose workers run its jobs (needs Glodrik 0.3.0 or later). An empty text removes it: its
+        groups', else the inventory's.
     type: str
   enabled:
     description:
@@ -189,6 +195,7 @@ def main():
             "variables": {"type": "dict"},
             "credential": {"type": "str"},
             "gateway": {"type": "str"},
+            "zone": {"type": "str"},
             "enabled": {"type": "bool"},
             "host_request_token": {"type": "str", "choices": ["present", "new"], "no_log": False},
             "state": {"type": "str", "default": "present", "choices": ["present", "absent"]},

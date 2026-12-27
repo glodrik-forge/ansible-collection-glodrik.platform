@@ -8,6 +8,7 @@ glodrik_configuration_lists:
   settings: "{{ glodrik_configuration_settings }}"
   organizations: "{{ glodrik_configuration_organizations }}"
   users: "{{ glodrik_configuration_users }}"
+  zones: "{{ glodrik_configuration_zones }}"
   teams: "{{ glodrik_configuration_teams }}"
   user_groups: "{{ glodrik_configuration_user_groups }}"
   credentials: "{{ glodrik_configuration_credentials }}"

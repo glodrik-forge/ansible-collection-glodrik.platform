@@ -5,7 +5,7 @@
 
 from __future__ import annotations
 
-from .kinds import FIELDS, HOST_REQUESTS, stripped
+from .kinds import FIELDS, GLOBAL, HOST_REQUESTS, stripped
 
 
 class Export:
@@ -18,6 +18,7 @@ class Export:
     def run(self, kinds=None):
         makers = {
             "organizations": self.organizations,
+            "zones": self.zones,
             "teams": self.team_list,
             "user_groups": self.user_groups,
             "credentials": lambda: self.owned("credential"),
@@ -57,6 +58,8 @@ class Export:
 
     def name_of(self, kind, id, team):
         """What names the object from the team's point of view: its name, or its ID where that isn't enough."""
+        if kind in GLOBAL:
+            return next((x["name"] for x in self.module.objects(kind) if x["id"] == id), id)
         own = next((x for x in self.all(kind) if x["id"] == id), None)
         if own is None:
             return id
@@ -103,6 +106,12 @@ class Export:
         org = next(x for x in self.module.objects("organization") if x["id"] == self.org)
         fields = {**self.options("organization", org, None), **self.options("organization_defaults", org, None)}
         return [{"name": org["name"], **fields}]
+
+    def zones(self):
+        """The installation's worker zones, with the whole organization's export."""
+        if self.team is not None:
+            return []
+        return [{"name": x["name"], **self.options("zone", x, None)} for x in self.module.objects("zone")]
 
     def team_list(self):
         out = []
@@ -173,7 +182,7 @@ class Export:
         for place, team, x in self._in_inventories("hosts"):
             fields = self.options("inventory_host", x, team)
             if x["sources"]:
-                fields = {k: v for k, v in fields.items() if k in ("credential", "gateway", "enabled")}
+                fields = {k: v for k, v in fields.items() if k in ("credential", "gateway", "zone", "enabled")}
             if x.get("host_request_token"):
                 fields["host_request_token"] = "present"
             if x["sources"] and not fields:

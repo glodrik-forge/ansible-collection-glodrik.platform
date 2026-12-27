@@ -11,7 +11,7 @@ import time
 from ansible.module_utils.basic import AnsibleModule, env_fallback
 
 from .client import Client, GlodrikError
-from .kinds import FIELDS, KINDS, OWNED, same, stripped
+from .kinds import FIELDS, GLOBAL, KINDS, OWNED, same, stripped
 
 UUID_RE = re.compile(r"^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$")
 FINISHED = ("successful", "failed", "error", "canceled")
@@ -153,6 +153,9 @@ class GlodrikModule(AnsibleModule):
         if UUID_RE.match(name):
             return name
         label = KINDS[kind][1]
+        if kind in GLOBAL:
+            found = [x for x in self.objects(kind) if x["name"] == name]
+            return found[0]["id"] if found else self.missing(label, name)
         if isinstance(org, Planned):
             return Planned(name)
         found = [x for x in self.objects(kind, organization=org) if x["name"] == name]

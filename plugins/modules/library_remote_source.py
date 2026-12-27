@@ -50,6 +50,12 @@ options:
     description:
       - The CA credential for the server's certificate. An empty text removes it.
     type: str
+  zone:
+    description:
+      - >-
+        The worker zone its syncs run in, for a server only that zone reaches (needs Glodrik 0.3.0 or later). An
+        empty text removes it: the main zone.
+    type: str
   skip_tls_verify:
     description:
       - Whether to accept any TLS certificate of the server.
@@ -195,6 +201,7 @@ def main():
             "credential": {"type": "str"},
             "proxy_credential": {"type": "str"},
             "ca_credential": {"type": "str"},
+            "zone": {"type": "str"},
             "skip_tls_verify": {"type": "bool"},
             "proxy_direct": {"type": "bool"},
             "collections": {

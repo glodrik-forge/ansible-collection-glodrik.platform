@@ -11,6 +11,9 @@ users:
   - username: collection-test
     full_name: Collection test
     password: "{{ test_password }}"
+zones:
+  - name: collection-test-dmz
+    description: Made by the system test of glodrik.platform
 teams:
   - name: Linux
     default_credential: Servers
@@ -132,10 +135,12 @@ remote_sources:
     kind: git
     project: Playbooks
     roles: [{name: collection_test.web}]
+    zone: collection-test-dmz
 inventories:
   - name: Servers
     team: Linux
     gateway: outers
+    zone: collection-test-dmz
     variables:
       ntp:
         servers: [ntp1.example.com, ntp2.example.com]
@@ -153,11 +158,13 @@ inventory_hosts:
     inventory: Servers
     team: Linux
     enabled: false
+    zone: collection-test-dmz
 inventory_groups:
   - name: frontend
     inventory: Servers
     team: Linux
     hosts: [web1]
+    zone: collection-test-dmz
   - name: web
     inventory: Servers
     team: Linux
@@ -176,6 +183,7 @@ inventory_sources:
     enabled_value: poweredOn
     machine_credential: Servers
     gateway: inner
+    zone: collection-test-dmz
 folders:
   - path: Empty
     team: Linux

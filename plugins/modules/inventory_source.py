@@ -156,6 +156,12 @@ options:
         The gateway or gateway group of the hosts it reports that get none from themselves or their groups (needs
         Glodrik 0.3.0 or later). V(glodrik_gateway) in its variables wins. An empty text removes it.
     type: str
+  zone:
+    description:
+      - >-
+        The worker zone its syncs run in, for a server only that zone reaches (needs Glodrik 0.3.0 or later). Not
+        its hosts' zone: V(glodrik_zone) in its variables sets that. An empty text removes it: the main zone.
+    type: str
   position:
     description:
       - Its place among the inventory's sources, from 1. The variables of later sources win.
@@ -292,6 +298,7 @@ def main():
             "enabled_value": {"type": "str"},
             "machine_credential": {"type": "str"},
             "gateway": {"type": "str"},
+            "zone": {"type": "str"},
             "position": {"type": "int"},
             "state": {"type": "str", "default": "present", "choices": ["present", "absent"]},
         },

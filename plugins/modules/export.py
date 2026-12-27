@@ -33,6 +33,7 @@ options:
     elements: str
     choices:
       - organizations
+      - zones
       - teams
       - user_groups
       - grants
@@ -109,6 +110,7 @@ def main():
                 "elements": "str",
                 "choices": [
                     "organizations",
+                    "zones",
                     "teams",
                     "user_groups",
                     "grants",

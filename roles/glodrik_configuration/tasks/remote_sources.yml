@@ -16,6 +16,7 @@
     credential: "{{ item['credential'] | default(omit) }}"
     proxy_credential: "{{ item['proxy_credential'] | default(omit) }}"
     ca_credential: "{{ item['ca_credential'] | default(omit) }}"
+    zone: "{{ item['zone'] | default(omit) }}"
     skip_tls_verify: "{{ item['skip_tls_verify'] | default(omit) }}"
     proxy_direct: "{{ item['proxy_direct'] | default(omit) }}"
     collections: "{{ item['collections'] | default(omit) }}"

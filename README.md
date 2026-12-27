@@ -113,9 +113,9 @@ A file has a list for each kind of object. The entries have the options of the k
 | `gateways` | `gateway` | | `schedules` | `schedule` |
 | `namespaces` | `library_namespace` | | `notifiers` | `notifier` |
 | `remote_sources` | `library_remote_source` | | `notification_subscriptions` | `notification_subscription` |
-| `library_files` | `library_publish` | | | |
+| `library_files` | `library_publish` | | `zones` | `zone` |
 
-`settings` has the options of the module `settings`, for the whole installation. The same lists can be role variables
+`settings` has the options of the module `settings`, for the whole installation; `zones` belong to it too. The same lists can be role variables
 with the prefix `glodrik_configuration_`, such as `glodrik_configuration_templates`.
 
 - **Owner.** Entries belong to the role's organization and team. An entry with `team: ""` belongs to the organization,
@@ -148,7 +148,7 @@ and report a change. With `glodrik_configuration_update_secrets: false`, they ar
 ### Parts of the configuration
 
 Each kind has a tag: `ansible-playbook configure_glodrik.yml --tags templates,schedules`. The tags are `settings`,
-`organizations`, `users`, `credentials`, `execution_environments`, `gateways`, `notifiers`, `defaults` (of organizations
+`organizations`, `users`, `zones`, `credentials`, `execution_environments`, `gateways`, `notifiers`, `defaults` (of organizations
 and teams), `library`, `remote_sources`, `projects`, `inventories`, `templates`, `schedules`,
 `notification_subscriptions`, `grants` and `remove`.
 
@@ -170,7 +170,7 @@ All variables are in the
 | `job_launch`, `job_wait`, `job_cancel` | Jobs |
 | `notifier`, `notification_subscription` | Notifications |
 | `library_namespace`, `library_publish`, `library_collection`, `library_remote_source` | The Library |
-| `settings`, `worker`, `api_token`, `report_token` | The installation and tokens |
+| `settings`, `worker`, `zone`, `api_token`, `report_token` | The installation and tokens |
 | `object_info`, `export` | What there is |
 
 The lookup `glodrik.platform.api` returns the answer to any GET request of the API.
@@ -227,7 +227,7 @@ have to add. The filter `config_yaml` writes it as YAML with `!unsafe` in front 
 | Organization, team, user | `organizations`, `teams`, `users`. Roles go to groups: `user_groups` and `grants` |
 | Credential | `credentials`. Own credential types become the kind `environment`, with variables and files |
 | Hub repositories and remotes | `namespaces`, `library_files` and `remote_sources` |
-| Instance groups and hop nodes for other networks | `gateways` |
+| Instance groups and hop nodes for other networks | `gateways`, or `zones` where only the other network may connect to Glodrik |
 | Project | `projects` |
 | Inventory, host, group, inventory source | `inventories`, `inventory_hosts`, `inventory_groups`, `inventory_sources` |
 | Job template | `templates` of a team, in folders instead of labels |
